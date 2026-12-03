@@ -14,6 +14,8 @@ import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockControllerBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockSealBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.LandingPadBlock;
+import micdoodle8.mods.galacticraft.core.blocks.NasaWorkbenchBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
@@ -393,6 +395,15 @@ public final class GCBlocks {
                     .mapColor(MapColor.WOOD)
                     .sound(SoundType.WOOD)
                     .strength(2.5F)));
+
+    public static final DeferredBlock<LandingPadBlock> LANDING_PAD = registerBlock("landing_pad",
+            () -> new LandingPadBlock(metalDecoProps().noOcclusion(),
+                    LandingPadBlock.PadType.ROCKET, GCBlockEntities.LANDING_PAD));
+    public static final DeferredBlock<LandingPadBlock> BUGGY_PAD = registerBlock("buggy_pad",
+            () -> new LandingPadBlock(metalDecoProps().noOcclusion(),
+                    LandingPadBlock.PadType.BUGGY, GCBlockEntities.LANDING_PAD));
+    public static final DeferredBlock<NasaWorkbenchBlock> NASA_WORKBENCH = registerBlock("nasa_workbench",
+            () -> new NasaWorkbenchBlock(machineProps(), GCBlockEntities.NASA_WORKBENCH));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

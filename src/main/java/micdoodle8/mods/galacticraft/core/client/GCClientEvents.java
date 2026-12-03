@@ -19,6 +19,7 @@ import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ExtendedInventoryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.FuelLoaderScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.NasaWorkbenchScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenCollectorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenDecompressorScreen;
@@ -85,6 +86,7 @@ public final class GCClientEvents {
         event.register(GCMenus.OXYGEN_DECOMPRESSOR.get(), OxygenDecompressorScreen::new);
         event.register(GCMenus.OXYGEN_DISTRIBUTOR.get(), OxygenDistributorScreen::new);
         event.register(GCMenus.OXYGEN_SEALER.get(), OxygenSealerScreen::new);
+        event.register(GCMenus.NASA_WORKBENCH.get(), NasaWorkbenchScreen::new);
     }
 
     @SubscribeEvent

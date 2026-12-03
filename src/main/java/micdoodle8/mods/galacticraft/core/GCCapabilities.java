@@ -38,6 +38,8 @@ public final class GCCapabilities {
 
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.REFINERY.get(), (be, side) -> be.getFluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.FUEL_LOADER.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.LANDING_PAD.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, GCBlockEntities.NASA_WORKBENCH.get(), (be, side) -> be.getInventory());
 
         registerOxygenMachine(event, GCBlockEntities.OXYGEN_COLLECTOR.get(), true);
         registerOxygenMachine(event, GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), false);
