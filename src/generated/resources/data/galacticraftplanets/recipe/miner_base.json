@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t2"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "TPT",
+    "WCW",
+    "TPT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:miner_base"
+  }
+}

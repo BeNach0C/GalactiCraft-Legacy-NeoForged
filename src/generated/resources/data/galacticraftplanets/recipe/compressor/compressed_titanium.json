@@ -1,0 +1,16 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "item": "galacticraftplanets:titanium_ingot"
+    },
+    {
+      "item": "galacticraftplanets:titanium_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:compressed_titanium"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftplanets:beam_core"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    " B ",
+    "TWT",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:beam_reflector"
+  }
+}

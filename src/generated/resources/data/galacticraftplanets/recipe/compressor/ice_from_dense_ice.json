@@ -1,0 +1,16 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "item": "galacticraftplanets:dense_ice"
+    },
+    {
+      "item": "galacticraftplanets:dense_ice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:ice"
+  }
+}

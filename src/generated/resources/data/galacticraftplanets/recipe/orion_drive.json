@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftplanets:beam_core"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "DBD",
+    "TWT",
+    "DBD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:orion_drive"
+  }
+}

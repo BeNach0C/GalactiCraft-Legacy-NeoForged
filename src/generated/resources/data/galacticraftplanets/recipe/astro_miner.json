@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "O": {
+      "item": "galacticraftplanets:orion_drive"
+    },
+    "P": {
+      "item": "galacticraftcore:heavy_plating"
+    },
+    "T": {
+      "item": "galacticraftplanets:beam_core"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "OCO",
+    "OWO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:astro_miner"
+  }
+}

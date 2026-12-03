@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftplanets:beam_core"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "TBT",
+    "EWE",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:short_range_telepad"
+  }
+}

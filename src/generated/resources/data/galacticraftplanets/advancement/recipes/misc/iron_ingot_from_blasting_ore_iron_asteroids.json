@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ore_iron_asteroids": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftplanets:ore_iron_asteroids"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftplanets:iron_ingot_from_blasting_ore_iron_asteroids"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ore_iron_asteroids"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftplanets:iron_ingot_from_blasting_ore_iron_asteroids"
+    ]
+  }
+}
