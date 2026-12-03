@@ -72,9 +72,6 @@ neoForge {
         "${mod_id}" {
             sourceSet(project.sourceSets.main)
         }
-        "galacticraftplanets" {
-            sourceSet(project.sourceSets.main)
-        }
     }
 
     unitTest {

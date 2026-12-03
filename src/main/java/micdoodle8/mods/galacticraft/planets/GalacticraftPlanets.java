@@ -18,6 +18,7 @@ import micdoodle8.mods.galacticraft.planets.mars.MarsEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsFluids;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
+import micdoodle8.mods.galacticraft.planets.mars.worldgen.MarsStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -35,6 +36,7 @@ public class GalacticraftPlanets {
         MarsItems.register(modEventBus);
         MarsBlockEntities.register(modEventBus);
         MarsEntities.register(modEventBus);
+        MarsStructures.register(modEventBus);
         MarsCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
         LOGGER.info("Galacticraft Legacy Planets (NeoForge 1.21.1) initialized.");
