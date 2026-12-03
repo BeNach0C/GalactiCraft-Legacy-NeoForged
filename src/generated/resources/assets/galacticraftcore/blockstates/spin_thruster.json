@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,reversed=false": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 90
+    },
+    "facing=east,reversed=true": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 90
+    },
+    "facing=north,reversed=false": {
+      "model": "galacticraftcore:block/spin_thruster"
+    },
+    "facing=north,reversed=true": {
+      "model": "galacticraftcore:block/spin_thruster"
+    },
+    "facing=south,reversed=false": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 180
+    },
+    "facing=south,reversed=true": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 180
+    },
+    "facing=west,reversed=false": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 270
+    },
+    "facing=west,reversed=true": {
+      "model": "galacticraftcore:block/spin_thruster",
+      "y": 270
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T17:55:38.485346061	Loot Tables
+// 1.21.1	2026-12-03T18:14:48.612341331	Loot Tables
 b303b5bd324e1a631d3dff8e0ae283ea9f01a868 data/galacticraftcore/loot_table/blocks/air_lock_controller.json
 f941ce888e1646561be0898b20e72eac5b1ba87b data/galacticraftcore/loot_table/blocks/air_lock_frame.json
 265be42666579af08382639f63399750f878170c data/galacticraftcore/loot_table/blocks/aluminum_wire.json
@@ -58,6 +58,8 @@ a4c9a820868e7479c115e6d2ca44c32bd3a0ceb3 data/galacticraftcore/loot_table/blocks
 3adb2848828f07c59855289403bb99474e2e8a06 data/galacticraftcore/loot_table/blocks/space_glass_strong_tin.json
 60ae05cd425e3ff210eea12e01c7e21bfa2d94e2 data/galacticraftcore/loot_table/blocks/space_glass_vanilla.json
 809854d9a4788e6d0c3ed01978507b5fa3fbe4d2 data/galacticraftcore/loot_table/blocks/space_glass_vanilla_tin.json
+607cd83db0658f2a4661bf4b2ce2d3daee1bbdf9 data/galacticraftcore/loot_table/blocks/space_station_base.json
+fd1d3f6932b82d9eb22f7929435dd1c067c6c05a data/galacticraftcore/loot_table/blocks/spin_thruster.json
 24c1c4497e8660b330bb415ce0728b124d82d737 data/galacticraftcore/loot_table/blocks/tin_slab_1.json
 1b79c709ad50e060a01517fbf4ae4de35fb5637a data/galacticraftcore/loot_table/blocks/tin_slab_2.json
 539378b8cfe5c477f83a9b0e3a6f644b2e032c30 data/galacticraftcore/loot_table/blocks/tin_stairs_1.json

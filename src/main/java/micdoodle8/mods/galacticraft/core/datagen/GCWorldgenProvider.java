@@ -14,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
+import micdoodle8.mods.galacticraft.core.dimension.OrbitChunkGenerator;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -237,6 +238,23 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 Constants.rl("moon"),
                 0.1F,
                 new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
+
+        context.register(GCDimensions.OVERWORLD_ORBIT_TYPE, new DimensionType(
+                OptionalLong.empty(),
+                true,
+                false,
+                false,
+                false,
+                1.0,
+                false,
+                false,
+                -64,
+                384,
+                384,
+                BlockTags.INFINIBURN_OVERWORLD,
+                Constants.rl("overworld_orbit"),
+                0.1F,
+                new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
     }
 
     private static void bootstrapBiomes(BootstrapContext<Biome> context) {
@@ -260,6 +278,23 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         .build())
                 .mobSpawnSettings(new MobSpawnSettings.Builder().build())
                 .generationSettings(gen.build())
+                .build());
+
+        BiomeGenerationSettings.Builder orbitGen = new BiomeGenerationSettings.Builder(
+                context.lookup(Registries.PLACED_FEATURE),
+                context.lookup(Registries.CONFIGURED_CARVER));
+        context.register(GCDimensions.ORBIT_BIOME, new Biome.BiomeBuilder()
+                .hasPrecipitation(false)
+                .temperature(0.0F)
+                .downfall(0.0F)
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .fogColor(0x000000)
+                        .skyColor(0x000000)
+                        .waterColor(0x3F76E4)
+                        .waterFogColor(0x050533)
+                        .build())
+                .mobSpawnSettings(new MobSpawnSettings.Builder().build())
+                .generationSettings(orbitGen.build())
                 .build());
     }
 
@@ -300,5 +335,9 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 new NoiseBasedChunkGenerator(
                         new FixedBiomeSource(biomes.getOrThrow(GCDimensions.MOON_BIOME)),
                         noiseSettings.getOrThrow(GCDimensions.MOON_NOISE_SETTINGS))));
+
+        context.register(GCDimensions.OVERWORLD_ORBIT_LEVEL_STEM, new LevelStem(
+                dimTypes.getOrThrow(GCDimensions.OVERWORLD_ORBIT_TYPE),
+                new OrbitChunkGenerator(biomes.getOrThrow(GCDimensions.ORBIT_BIOME))));
     }
 }

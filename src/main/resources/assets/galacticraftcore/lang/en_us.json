@@ -996,5 +996,7 @@
   "entity.galacticraftcore.buggy": "Moon Buggy",
   "container.galacticraftcore.nasa_workbench": "NASA Workbench",
   "key.galacticraftcore.open_celestial_map": "Open Celestial Map",
-  "gui.galacticraftcore.celestial_selection": "Celestial Selection"
+  "gui.galacticraftcore.celestial_selection": "Celestial Selection",
+  "block.galacticraftcore.space_station_base": "Space Station Base",
+  "block.galacticraftcore.spin_thruster": "Spin Thruster"
 }

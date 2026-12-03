@@ -618,6 +618,18 @@ public class GCRecipeProvider extends RecipeProvider {
                 .requires(GCItems.CHEESE_SLICE.get())
                 .unlockedBy("has_cheese_slice", has(GCItems.CHEESE_SLICE.get()))
                 .save(output);
+
+        // Phase 5 Spin Thruster
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.SPIN_THRUSTER.get())
+                .pattern("YWZ")
+                .pattern("PXP")
+                .define('Y', GCItems.FUEL_CANISTER.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('Z', GCItems.ROCKET_ENGINE_T1.get())
+                .define('P', GCTags.Items.PLATES_STEEL)
+                .define('X', GCTags.Items.INGOTS_METEORIC_IRON)
+                .unlockedBy("has_rocket_engine_t1", has(GCItems.ROCKET_ENGINE_T1.get()))
+                .save(output);
     }
 
     private void compressorRecipes(RecipeOutput output) {
