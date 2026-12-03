@@ -13,8 +13,12 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.core.dimension.OrbitChunkGenerator;
+import micdoodle8.mods.galacticraft.core.worldgen.GCStructures;
+import micdoodle8.mods.galacticraft.core.worldgen.MoonDungeonStructure;
+import micdoodle8.mods.galacticraft.core.worldgen.MoonVillageStructure;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -27,6 +31,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
@@ -54,6 +59,11 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -116,7 +126,9 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
             .add(Registries.DIMENSION_TYPE, GCWorldgenProvider::bootstrapDimensionTypes)
             .add(Registries.BIOME, GCWorldgenProvider::bootstrapBiomes)
             .add(Registries.NOISE_SETTINGS, GCWorldgenProvider::bootstrapNoiseSettings)
-            .add(Registries.LEVEL_STEM, GCWorldgenProvider::bootstrapLevelStems);
+            .add(Registries.LEVEL_STEM, GCWorldgenProvider::bootstrapLevelStems)
+            .add(Registries.STRUCTURE, GCWorldgenProvider::bootstrapStructures)
+            .add(Registries.STRUCTURE_SET, GCWorldgenProvider::bootstrapStructureSets);
 
     public GCWorldgenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, BUILDER, Set.of(Constants.MOD_ID_CORE));
@@ -266,6 +278,13 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
         gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_CHEESE_MOON_PF);
         gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_SAPPHIRE_MOON_PF);
 
+        MobSpawnSettings.Builder moonSpawns = new MobSpawnSettings.Builder()
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_ZOMBIE.get(), 80, 1, 3))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_SKELETON.get(), 80, 1, 3))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_SPIDER.get(), 60, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_CREEPER.get(), 50, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_ENDERMAN.get(), 10, 1, 2));
+
         context.register(GCDimensions.MOON_BIOME, new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
                 .temperature(0.0F)
@@ -276,7 +295,7 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         .waterColor(0x3F76E4)
                         .waterFogColor(0x050533)
                         .build())
-                .mobSpawnSettings(new MobSpawnSettings.Builder().build())
+                .mobSpawnSettings(moonSpawns.build())
                 .generationSettings(gen.build())
                 .build());
 
@@ -339,5 +358,32 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
         context.register(GCDimensions.OVERWORLD_ORBIT_LEVEL_STEM, new LevelStem(
                 dimTypes.getOrThrow(GCDimensions.OVERWORLD_ORBIT_TYPE),
                 new OrbitChunkGenerator(biomes.getOrThrow(GCDimensions.ORBIT_BIOME))));
+    }
+
+    private static void bootstrapStructures(BootstrapContext<Structure> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+        HolderSet<Biome> moonBiomes = HolderSet.direct(biomes.getOrThrow(GCDimensions.MOON_BIOME));
+
+        context.register(GCStructures.MOON_DUNGEON_KEY, new MoonDungeonStructure(
+                new Structure.StructureSettings(
+                        moonBiomes, java.util.Map.of(),
+                        GenerationStep.Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.NONE)));
+
+        context.register(GCStructures.MOON_VILLAGE_KEY, new MoonVillageStructure(
+                new Structure.StructureSettings(
+                        moonBiomes, java.util.Map.of(),
+                        GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN)));
+    }
+
+    private static void bootstrapStructureSets(BootstrapContext<StructureSet> context) {
+        HolderGetter<Structure> structures = context.lookup(Registries.STRUCTURE);
+
+        context.register(GCStructures.MOON_DUNGEON_SET, new StructureSet(
+                structures.getOrThrow(GCStructures.MOON_DUNGEON_KEY),
+                new RandomSpreadStructurePlacement(24, 8, RandomSpreadType.LINEAR, 14357617)));
+
+        context.register(GCStructures.MOON_VILLAGE_SET, new StructureSet(
+                structures.getOrThrow(GCStructures.MOON_VILLAGE_KEY),
+                new RandomSpreadStructurePlacement(28, 10, RandomSpreadType.LINEAR, 14357619)));
     }
 }

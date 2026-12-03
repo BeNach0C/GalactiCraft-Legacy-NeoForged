@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import com.mojang.logging.LogUtils;
 import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
+import micdoodle8.mods.galacticraft.core.worldgen.GCStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -32,6 +33,7 @@ public class GalacticraftCore {
         GCMenus.register(modEventBus);
         GCRecipes.register(modEventBus);
         GCChunkGenerators.register(modEventBus);
+        GCStructures.register(modEventBus);
         GCCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(GCDimensions.MOON);
         OxygenAtmosphereManager.registerVacuumDimension(GCDimensions.OVERWORLD_ORBIT);
