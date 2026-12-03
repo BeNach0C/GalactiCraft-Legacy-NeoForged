@@ -126,7 +126,7 @@ public class GCEnergyStorage implements IEnergyStorage {
      *
      * @return total energy transferred this tick.
      */
-    public static int distribute(List<IEnergyStorage> sources, List<IEnergyStorage> sinks, int maxPerTick) {
+    public static int distribute(List<? extends IEnergyStorage> sources, List<? extends IEnergyStorage> sinks, int maxPerTick) {
         if (sources.isEmpty() || sinks.isEmpty() || maxPerTick <= 0) {
             return 0;
         }
