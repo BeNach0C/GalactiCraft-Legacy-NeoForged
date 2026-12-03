@@ -19,6 +19,8 @@ import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ExtendedInventoryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.FuelLoaderScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.OxygenCollectorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.OxygenStorageModuleScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
 import net.minecraft.client.KeyMapping;
@@ -60,6 +62,8 @@ public final class GCClientEvents {
         event.register(GCMenus.REFINERY.get(), RefineryScreen::new);
         event.register(GCMenus.FUEL_LOADER.get(), FuelLoaderScreen::new);
         event.register(GCMenus.EXTENDED_INVENTORY.get(), ExtendedInventoryScreen::new);
+        event.register(GCMenus.OXYGEN_COLLECTOR.get(), OxygenCollectorScreen::new);
+        event.register(GCMenus.OXYGEN_STORAGE_MODULE.get(), OxygenStorageModuleScreen::new);
     }
 
     @SubscribeEvent

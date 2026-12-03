@@ -21,6 +21,8 @@ import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.Direction;
@@ -278,6 +280,20 @@ public final class GCBlocks {
                     (pos, state) -> new FuelLoaderBlockEntity(
                             GCBlockEntities.FUEL_LOADER.get(), pos, state, GCMenus.FUEL_LOADER),
                     GCBlockEntities.FUEL_LOADER));
+
+    // Phase 3 Oxygen Machines
+    public static final DeferredBlock<AbstractMachineBlock<OxygenCollectorBlockEntity>> OXYGEN_COLLECTOR =
+            registerBlock("oxygen_collector", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenCollectorBlockEntity(
+                            GCBlockEntities.OXYGEN_COLLECTOR.get(), pos, state, GCMenus.OXYGEN_COLLECTOR),
+                    GCBlockEntities.OXYGEN_COLLECTOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenStorageModuleBlockEntity>> OXYGEN_STORAGE_MODULE =
+            registerBlock("oxygen_storage_module", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenStorageModuleBlockEntity(
+                            GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), pos, state, GCMenus.OXYGEN_STORAGE_MODULE),
+                    GCBlockEntities.OXYGEN_STORAGE_MODULE));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
