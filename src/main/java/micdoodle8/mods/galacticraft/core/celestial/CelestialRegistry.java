@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
+import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
@@ -60,6 +61,17 @@ public final class CelestialRegistry {
             0.0F,
             false,
             Constants.rl("textures/gui/celestialbodies/earth.png")));
+
+    public static final CelestialBody.Planet MARS = register(new CelestialBody.Planet(
+            Constants.rl(Constants.MOD_ID_PLANETS, "mars"),
+            "Mars",
+            SOL.id(),
+            MarsDimensions.MARS,
+            2,
+            0.38F,
+            false,
+            1.25F,
+            Constants.rl(Constants.MOD_ID_PLANETS, "textures/gui/planets/mars.png")));
 
     private CelestialRegistry() {
     }

@@ -1,0 +1,28 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.planets;
+
+import com.mojang.logging.LogUtils;
+import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
+import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import org.slf4j.Logger;
+
+@Mod(Constants.MOD_ID_PLANETS)
+public class GalacticraftPlanets {
+    public static final String MOD_ID = Constants.MOD_ID_PLANETS;
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public GalacticraftPlanets(IEventBus modEventBus, ModContainer modContainer) {
+        OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
+        LOGGER.info("Galacticraft Legacy Planets (NeoForge 1.21.1) initialized.");
+    }
+}

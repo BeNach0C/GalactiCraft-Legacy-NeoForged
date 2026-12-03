@@ -24,3 +24,33 @@ A faithful NeoForge 1.21.1 port of Galacticraft Legacy (1.12.2).
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[mods]]
+    modId="galacticraftplanets"
+    version="${mod_version}"
+    displayName="Galacticraft Legacy Planets"
+    authors="${mod_authors}"
+    description='''
+Planets, rockets, and progression module for Galacticraft Legacy (Mars, Asteroids, Venus).
+    '''
+
+[[dependencies.galacticraftplanets]]
+    modId="galacticraftcore"
+    type="required"
+    versionRange="[4.0.7,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.galacticraftplanets]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.galacticraftplanets]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
