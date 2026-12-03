@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:block_meteoric_iron_gc"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "galacticraftcore:meteoric_iron_ingot"
+  }
+}

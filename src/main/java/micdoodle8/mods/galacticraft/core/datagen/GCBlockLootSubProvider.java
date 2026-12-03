@@ -1,0 +1,68 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core.datagen;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.GCItems;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+
+public class GCBlockLootSubProvider extends BlockLootSubProvider {
+    public GCBlockLootSubProvider(HolderLookup.Provider registries) {
+        super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+    }
+
+    @Override
+    protected void generate() {
+        dropSelf(GCBlocks.DECO_BLOCK_0.get());
+        dropSelf(GCBlocks.DECO_BLOCK_1.get());
+
+        dropSelf(GCBlocks.ORE_COPPER.get());
+        dropSelf(GCBlocks.ORE_TIN.get());
+        dropSelf(GCBlocks.ORE_ALUMINUM.get());
+        add(GCBlocks.ORE_SILICON.get(), block -> createOreDrop(block, GCItems.RAW_SILICON.get()));
+
+        dropSelf(GCBlocks.BLOCK_COPPER.get());
+        dropSelf(GCBlocks.BLOCK_TIN.get());
+        dropSelf(GCBlocks.BLOCK_ALUMINUM.get());
+        dropSelf(GCBlocks.BLOCK_METEORIC_IRON.get());
+        dropSelf(GCBlocks.BLOCK_SILICON.get());
+
+        dropSelf(GCBlocks.TIN_STAIRS_1.get());
+        dropSelf(GCBlocks.TIN_STAIRS_2.get());
+        add(GCBlocks.TIN_SLAB_1.get(), this::createSlabItemTable);
+        add(GCBlocks.TIN_SLAB_2.get(), this::createSlabItemTable);
+        dropSelf(GCBlocks.TIN_WALL_1.get());
+        dropSelf(GCBlocks.TIN_WALL_2.get());
+
+        dropSelf(GCBlocks.SPACE_GLASS_CLEAR.get());
+        dropSelf(GCBlocks.SPACE_GLASS_VANILLA.get());
+        dropSelf(GCBlocks.SPACE_GLASS_STRONG.get());
+        dropSelf(GCBlocks.SPACE_GLASS_CLEAR_TIN.get());
+        dropSelf(GCBlocks.SPACE_GLASS_VANILLA_TIN.get());
+        dropSelf(GCBlocks.SPACE_GLASS_STRONG_TIN.get());
+
+        dropSelf(GCBlocks.GLOWSTONE_TORCH.get());
+        dropSelf(GCBlocks.CHEESE_BLOCK.get());
+        add(GCBlocks.FALLEN_METEOR.get(), block -> createOreDrop(block, GCItems.METEORIC_IRON_RAW.get()));
+    }
+
+    @Override
+    protected Iterable<Block> getKnownBlocks() {
+        return GCBlocks.BLOCKS.getEntries().stream()
+                .map(DeferredHolder::get)
+                .filter(block -> !(block instanceof LiquidBlock) && block != GCBlocks.GLOWSTONE_WALL_TORCH.get())
+                .collect(Collectors.toList());
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "galacticraftcore:block/tin_slab_2"
+    },
+    "type=double": {
+      "model": "galacticraftcore:block/deco_block_1"
+    },
+    "type=top": {
+      "model": "galacticraftcore:block/tin_slab_2_top"
+    }
+  }
+}

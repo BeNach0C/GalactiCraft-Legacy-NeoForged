@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ore_aluminum_gc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:ore_aluminum_gc"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:ingot_aluminum_from_blasting_ore_aluminum_gc"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ore_aluminum_gc"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:ingot_aluminum_from_blasting_ore_aluminum_gc"
+    ]
+  }
+}

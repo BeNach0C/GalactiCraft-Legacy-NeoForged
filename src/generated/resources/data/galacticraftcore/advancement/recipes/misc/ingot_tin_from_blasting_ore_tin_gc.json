@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ore_tin_gc": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:ore_tin_gc"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:ingot_tin_from_blasting_ore_tin_gc"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ore_tin_gc"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:ingot_tin_from_blasting_ore_tin_gc"
+    ]
+  }
+}

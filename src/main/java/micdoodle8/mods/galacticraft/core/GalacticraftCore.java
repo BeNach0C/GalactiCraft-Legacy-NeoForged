@@ -13,12 +13,17 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import org.slf4j.Logger;
 
-@Mod(GalacticraftCore.MOD_ID)
+@Mod(Constants.MOD_ID_CORE)
 public class GalacticraftCore {
-    public static final String MOD_ID = "galacticraftcore";
+    public static final String MOD_ID = Constants.MOD_ID_CORE;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GalacticraftCore(IEventBus modEventBus, ModContainer modContainer) {
-        LOGGER.info("Galacticraft Legacy (NeoForge 1.21.1) skeleton initialized.");
+        GCArmorMaterials.register(modEventBus);
+        GCFluids.register(modEventBus);
+        GCBlocks.register(modEventBus);
+        GCItems.register(modEventBus);
+        GCCreativeTabs.register(modEventBus);
+        LOGGER.info("Galacticraft Legacy Core (NeoForge 1.21.1) initialized.");
     }
 }

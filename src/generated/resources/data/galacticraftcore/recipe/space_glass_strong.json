@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:space_glass_clear"
+    },
+    {
+      "tag": "c:plates/aluminum"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:space_glass_strong"
+  }
+}

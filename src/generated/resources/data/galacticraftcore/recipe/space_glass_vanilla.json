@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "tag": "c:plates/tin"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:space_glass_vanilla"
+  }
+}

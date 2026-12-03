@@ -1,0 +1,164 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class GCItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Constants.MOD_ID_CORE);
+    private static final List<DeferredItem<? extends Item>> TAB_ITEMS = new ArrayList<>();
+
+    private static final FoodProperties CHEESE_FOOD = new FoodProperties.Builder()
+            .nutrition(1).saturationModifier(0.1F).build();
+    private static final FoodProperties DEHYDRATED_APPLE_FOOD = new FoodProperties.Builder()
+            .nutrition(4).saturationModifier(0.3F).build();
+    private static final FoodProperties DEHYDRATED_CARROT_FOOD = new FoodProperties.Builder()
+            .nutrition(3).saturationModifier(0.6F).build();
+    private static final FoodProperties DEHYDRATED_MELON_FOOD = new FoodProperties.Builder()
+            .nutrition(2).saturationModifier(0.3F).build();
+    private static final FoodProperties DEHYDRATED_POTATO_FOOD = new FoodProperties.Builder()
+            .nutrition(1).saturationModifier(0.3F).build();
+
+    // ItemBasic flattened items (Legacy meta 0..20)
+    public static final DeferredItem<Item> SOLAR_MODULE_0 = registerBasic("solar_module_0");
+    public static final DeferredItem<Item> SOLAR_MODULE_1 = registerBasic("solar_module_1");
+    public static final DeferredItem<Item> RAW_SILICON = registerBasic("raw_silicon");
+    public static final DeferredItem<Item> INGOT_COPPER = registerBasic("ingot_copper");
+    public static final DeferredItem<Item> INGOT_TIN = registerBasic("ingot_tin");
+    public static final DeferredItem<Item> INGOT_ALUMINUM = registerBasic("ingot_aluminum");
+    public static final DeferredItem<Item> COMPRESSED_COPPER = registerBasic("compressed_copper");
+    public static final DeferredItem<Item> COMPRESSED_TIN = registerBasic("compressed_tin");
+    public static final DeferredItem<Item> COMPRESSED_ALUMINUM = registerBasic("compressed_aluminum");
+    public static final DeferredItem<Item> COMPRESSED_STEEL = registerBasic("compressed_steel");
+    public static final DeferredItem<Item> COMPRESSED_BRONZE = registerBasic("compressed_bronze");
+    public static final DeferredItem<Item> COMPRESSED_IRON = registerBasic("compressed_iron");
+    public static final DeferredItem<Item> WAFER_SOLAR = registerBasic("wafer_solar");
+    public static final DeferredItem<Item> WAFER_BASIC = registerBasic("wafer_basic");
+    public static final DeferredItem<Item> WAFER_ADVANCED = registerBasic("wafer_advanced");
+    public static final DeferredItem<Item> DEHYDRATED_APPLE = registerItem("dehydrated_apple",
+            () -> new Item(new Item.Properties().food(DEHYDRATED_APPLE_FOOD)));
+    public static final DeferredItem<Item> DEHYDRATED_CARROT = registerItem("dehydrated_carrot",
+            () -> new Item(new Item.Properties().food(DEHYDRATED_CARROT_FOOD)));
+    public static final DeferredItem<Item> DEHYDRATED_MELON = registerItem("dehydrated_melon",
+            () -> new Item(new Item.Properties().food(DEHYDRATED_MELON_FOOD)));
+    public static final DeferredItem<Item> DEHYDRATED_POTATO = registerItem("dehydrated_potato",
+            () -> new Item(new Item.Properties().food(DEHYDRATED_POTATO_FOOD)));
+    public static final DeferredItem<Item> FREQUENCY_MODULE = registerBasic("frequency_module");
+    public static final DeferredItem<Item> AMBIENT_THERMAL_CONTROLLER = registerBasic("ambient_thermal_controller");
+
+    // Core metals, meteorites, cheese, canisters & components
+    public static final DeferredItem<Item> METEORIC_IRON_RAW = registerBasic("meteoric_iron_raw");
+    public static final DeferredItem<Item> METEORIC_IRON_INGOT = registerBasic("meteoric_iron_ingot");
+    public static final DeferredItem<Item> COMPRESSED_METEORIC_IRON = registerBasic("compressed_meteoric_iron");
+    public static final DeferredItem<Item> METEOR_CHUNK = registerBasic("meteor_chunk");
+    public static final DeferredItem<Item> METEOR_CHUNK_HOT = registerBasic("meteor_chunk_hot");
+    public static final DeferredItem<Item> CHEESE_CURD = registerItem("cheese_curd",
+            () -> new Item(new Item.Properties().food(CHEESE_FOOD)));
+    public static final DeferredItem<Item> CHEESE_SLICE = registerItem("cheese_slice",
+            () -> new Item(new Item.Properties().food(CHEESE_FOOD)));
+    public static final DeferredItem<Item> CANISTER_TIN = registerBasic("canister_tin");
+    public static final DeferredItem<Item> CANISTER_COPPER = registerBasic("canister_copper");
+    public static final DeferredItem<Item> OIL_CANISTER = registerItem("oil_canister",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> FUEL_CANISTER = registerItem("fuel_canister",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> CANVAS = registerBasic("canvas");
+    public static final DeferredItem<Item> FLAG_POLE = registerBasic("flag_pole");
+    public static final DeferredItem<Item> WRENCH = registerItem("wrench",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> AIR_VENT = registerBasic("air_vent");
+    public static final DeferredItem<Item> AIR_FAN = registerBasic("air_fan");
+    public static final DeferredItem<Item> PRELAUNCH_CHECKLIST = registerItem("prelaunch_checklist",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> BUGGY_WHEEL = registerBasic("buggy_wheel");
+    public static final DeferredItem<Item> BUGGY_SEAT = registerBasic("buggy_seat");
+    public static final DeferredItem<Item> BUGGY_STORAGE = registerBasic("buggy_storage");
+
+    // Fluid buckets
+    public static final DeferredItem<BucketItem> BUCKET_OIL = registerItem("bucket_oil",
+            () -> new BucketItem(GCFluids.OIL_STILL.get(), new Item.Properties()
+                    .craftRemainder(Items.BUCKET)
+                    .stacksTo(1)));
+
+    public static final DeferredItem<BucketItem> BUCKET_FUEL = registerItem("bucket_fuel",
+            () -> new BucketItem(GCFluids.FUEL_STILL.get(), new Item.Properties()
+                    .craftRemainder(Items.BUCKET)
+                    .stacksTo(1)));
+
+    // Heavy-Duty Steel tools
+    public static final DeferredItem<PickaxeItem> STEEL_PICKAXE = registerItem("steel_pickaxe",
+            () -> new PickaxeItem(GCToolTiers.STEEL, new Item.Properties()
+                    .attributes(PickaxeItem.createAttributes(GCToolTiers.STEEL, 1.0F, -2.8F))));
+    public static final DeferredItem<AxeItem> STEEL_AXE = registerItem("steel_axe",
+            () -> new AxeItem(GCToolTiers.STEEL, new Item.Properties()
+                    .attributes(AxeItem.createAttributes(GCToolTiers.STEEL, 6.0F, -3.1F))));
+    public static final DeferredItem<ShovelItem> STEEL_SHOVEL = registerItem("steel_shovel",
+            () -> new ShovelItem(GCToolTiers.STEEL, new Item.Properties()
+                    .attributes(ShovelItem.createAttributes(GCToolTiers.STEEL, 1.5F, -3.0F))));
+    public static final DeferredItem<HoeItem> STEEL_HOE = registerItem("steel_hoe",
+            () -> new HoeItem(GCToolTiers.STEEL, new Item.Properties()
+                    .attributes(HoeItem.createAttributes(GCToolTiers.STEEL, -2.0F, -1.0F))));
+    public static final DeferredItem<SwordItem> STEEL_SWORD = registerItem("steel_sword",
+            () -> new SwordItem(GCToolTiers.STEEL, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(GCToolTiers.STEEL, 3, -2.4F))));
+
+    // Heavy-Duty Steel armor (durability multiplier 30 matches Legacy)
+    public static final DeferredItem<ArmorItem> STEEL_HELMET = registerItem("steel_helmet",
+            () -> new ArmorItem(GCArmorMaterials.STEEL, ArmorItem.Type.HELMET, new Item.Properties()
+                    .durability(ArmorItem.Type.HELMET.getDurability(30))));
+    public static final DeferredItem<ArmorItem> STEEL_CHESTPLATE = registerItem("steel_chestplate",
+            () -> new ArmorItem(GCArmorMaterials.STEEL, ArmorItem.Type.CHESTPLATE, new Item.Properties()
+                    .durability(ArmorItem.Type.CHESTPLATE.getDurability(30))));
+    public static final DeferredItem<ArmorItem> STEEL_LEGGINGS = registerItem("steel_leggings",
+            () -> new ArmorItem(GCArmorMaterials.STEEL, ArmorItem.Type.LEGGINGS, new Item.Properties()
+                    .durability(ArmorItem.Type.LEGGINGS.getDurability(30))));
+    public static final DeferredItem<ArmorItem> STEEL_BOOTS = registerItem("steel_boots",
+            () -> new ArmorItem(GCArmorMaterials.STEEL, ArmorItem.Type.BOOTS, new Item.Properties()
+                    .durability(ArmorItem.Type.BOOTS.getDurability(30))));
+
+    private GCItems() {
+    }
+
+    private static DeferredItem<Item> registerBasic(String name) {
+        return registerItem(name, () -> new Item(new Item.Properties()));
+    }
+
+    public static <T extends Item> DeferredItem<T> registerItem(String name, Supplier<T> itemSupplier) {
+        DeferredItem<T> item = ITEMS.register(name, itemSupplier);
+        TAB_ITEMS.add(item);
+        return item;
+    }
+
+    public static <T extends Item> DeferredItem<T> registerItemNoTab(String name, Supplier<T> itemSupplier) {
+        return ITEMS.register(name, itemSupplier);
+    }
+
+    public static List<DeferredItem<? extends Item>> getTabItems() {
+        return Collections.unmodifiableList(TAB_ITEMS);
+    }
+
+    public static void register(IEventBus modEventBus) {
+        ITEMS.register(modEventBus);
+    }
+}
