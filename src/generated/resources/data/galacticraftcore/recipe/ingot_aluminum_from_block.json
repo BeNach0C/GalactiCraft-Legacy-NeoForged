@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:block_aluminum_gc"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "galacticraftcore:ingot_aluminum"
+  }
+}

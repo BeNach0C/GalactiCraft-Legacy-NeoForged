@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:block_silicon_gc"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "galacticraftcore:raw_silicon"
+  }
+}

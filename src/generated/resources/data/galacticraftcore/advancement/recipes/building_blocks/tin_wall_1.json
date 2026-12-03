@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_deco_block_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:deco_block_0"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:tin_wall_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_deco_block_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:tin_wall_1"
+    ]
+  }
+}

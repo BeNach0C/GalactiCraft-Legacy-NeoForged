@@ -31,5 +31,15 @@ public final class GCDataGenerators {
 
         generator.addProvider(event.includeClient(), new GCBlockStateProvider(packOutput, existingFileHelper));
         generator.addProvider(event.includeClient(), new GCItemModelProvider(packOutput, existingFileHelper));
+
+        GCBlockTagsProvider blockTags = generator.addProvider(
+                event.includeServer(), new GCBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
+        generator.addProvider(
+                event.includeServer(),
+                new GCItemTagsProvider(packOutput, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
+        generator.addProvider(
+                event.includeServer(), new GCFluidTagsProvider(packOutput, lookupProvider, existingFileHelper));
+        generator.addProvider(event.includeServer(), new GCLootTableProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), new GCRecipeProvider(packOutput, lookupProvider));
     }
 }

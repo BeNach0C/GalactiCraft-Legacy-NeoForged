@@ -1,0 +1,20 @@
+{
+  "values": [
+    "galacticraftcore:ore_copper_gc",
+    "galacticraftcore:ore_tin_gc",
+    "galacticraftcore:ore_aluminum_gc",
+    "galacticraftcore:ore_silicon",
+    "galacticraftcore:block_copper_gc",
+    "galacticraftcore:block_tin_gc",
+    "galacticraftcore:block_aluminum_gc",
+    "galacticraftcore:block_silicon_gc",
+    "galacticraftcore:tin_stairs_1",
+    "galacticraftcore:tin_stairs_2",
+    "galacticraftcore:tin_slab_1",
+    "galacticraftcore:tin_slab_2",
+    "galacticraftcore:tin_wall_1",
+    "galacticraftcore:tin_wall_2",
+    "galacticraftcore:space_glass_strong",
+    "galacticraftcore:space_glass_strong_tin"
+  ]
+}
