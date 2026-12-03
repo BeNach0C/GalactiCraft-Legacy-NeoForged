@@ -20,6 +20,7 @@ public class GalacticraftCore {
 
     public GalacticraftCore(IEventBus modEventBus, ModContainer modContainer) {
         GCDataComponents.register(modEventBus);
+        GCAttachments.register(modEventBus);
         GCArmorMaterials.register(modEventBus);
         GCFluids.register(modEventBus);
         GCBlocks.register(modEventBus);

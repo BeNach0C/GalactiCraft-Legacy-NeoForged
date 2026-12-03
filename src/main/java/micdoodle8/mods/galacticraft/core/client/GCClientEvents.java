@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCMenus;
@@ -15,21 +16,36 @@ import micdoodle8.mods.galacticraft.core.client.gui.CoalGeneratorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ElectricCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ElectricFurnaceScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.ExtendedInventoryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.FuelLoaderScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid = Constants.MOD_ID_CORE, value = Dist.CLIENT)
 public final class GCClientEvents {
+    public static final KeyMapping OPEN_EXTENDED_INVENTORY = new KeyMapping(
+            "key.galacticraftcore.open_extended_inventory",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_O,
+            "key.categories.galacticraftcore");
+
     private GCClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(OPEN_EXTENDED_INVENTORY);
     }
 
     @SubscribeEvent
@@ -43,6 +59,7 @@ public final class GCClientEvents {
         event.register(GCMenus.CIRCUIT_FABRICATOR.get(), CircuitFabricatorScreen::new);
         event.register(GCMenus.REFINERY.get(), RefineryScreen::new);
         event.register(GCMenus.FUEL_LOADER.get(), FuelLoaderScreen::new);
+        event.register(GCMenus.EXTENDED_INVENTORY.get(), ExtendedInventoryScreen::new);
     }
 
     @SubscribeEvent

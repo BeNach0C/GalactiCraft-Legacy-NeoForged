@@ -12,6 +12,7 @@ import micdoodle8.mods.galacticraft.core.inventory.CoalGeneratorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricFurnaceMenu;
 import micdoodle8.mods.galacticraft.core.inventory.EnergyStorageMenu;
+import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import micdoodle8.mods.galacticraft.core.inventory.FuelLoaderMenu;
 import micdoodle8.mods.galacticraft.core.inventory.IngotCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.RefineryMenu;
@@ -53,6 +54,9 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<FuelLoaderMenu>> FUEL_LOADER =
             MENUS.register("fuel_loader", () -> IMenuTypeExtension.create(FuelLoaderMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ExtendedInventoryMenu>> EXTENDED_INVENTORY =
+            MENUS.register("extended_inventory", () -> IMenuTypeExtension.create(ExtendedInventoryMenu::new));
 
     private GCMenus() {
     }

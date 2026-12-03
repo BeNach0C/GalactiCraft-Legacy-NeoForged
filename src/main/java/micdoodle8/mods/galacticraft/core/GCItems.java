@@ -13,6 +13,9 @@ import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.items.BatteryItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
+import micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem;
+import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
+import micdoodle8.mods.galacticraft.core.items.ParachuteItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -146,11 +149,47 @@ public final class GCItems {
             () -> new ArmorItem(GCArmorMaterials.STEEL, ArmorItem.Type.BOOTS, new Item.Properties()
                     .durability(ArmorItem.Type.BOOTS.getDurability(30))));
 
+    // Phase 3 Oxygen & Life Support Gear
+    public static final DeferredItem<Item> OXYGEN_MASK = registerItem("oxygen_mask",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> OXYGEN_GEAR = registerItem("oxygen_gear",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> OXYGEN_CONCENTRATOR = registerBasic("oxygen_concentrator");
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_LIGHT = registerItem("oxygen_tank_light",
+            () -> new OxygenTankItem(900, new Item.Properties()));
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_MEDIUM = registerItem("oxygen_tank_medium",
+            () -> new OxygenTankItem(1800, new Item.Properties()));
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_HEAVY = registerItem("oxygen_tank_heavy",
+            () -> new OxygenTankItem(2700, new Item.Properties()));
+    public static final DeferredItem<InfiniteOxygenCanisterItem> INFINITE_OXYGEN_CANISTER = registerItem("infinite_oxygen_canister",
+            () -> new InfiniteOxygenCanisterItem(new Item.Properties()));
+
+    public static final DeferredItem<ParachuteItem> PARACHUTE_PLAIN = registerParachute("parachute_plain");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_BLACK = registerParachute("parachute_black");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_BLUE = registerParachute("parachute_blue");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_BROWN = registerParachute("parachute_brown");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_DARKBLUE = registerParachute("parachute_darkblue");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_DARKGRAY = registerParachute("parachute_darkgray");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_DARKGREEN = registerParachute("parachute_darkgreen");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_GRAY = registerParachute("parachute_gray");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_LIME = registerParachute("parachute_lime");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_MAGENTA = registerParachute("parachute_magenta");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_ORANGE = registerParachute("parachute_orange");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_PINK = registerParachute("parachute_pink");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_PURPLE = registerParachute("parachute_purple");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_RED = registerParachute("parachute_red");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_TEAL = registerParachute("parachute_teal");
+    public static final DeferredItem<ParachuteItem> PARACHUTE_YELLOW = registerParachute("parachute_yellow");
+
     private GCItems() {
     }
 
     private static DeferredItem<Item> registerBasic(String name) {
         return registerItem(name, () -> new Item(new Item.Properties()));
+    }
+
+    private static DeferredItem<ParachuteItem> registerParachute(String name) {
+        return registerItem(name, () -> new ParachuteItem(new Item.Properties()));
     }
 
     public static <T extends Item> DeferredItem<T> registerItem(String name, Supplier<T> itemSupplier) {

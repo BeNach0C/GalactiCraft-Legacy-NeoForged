@@ -32,6 +32,7 @@ public final class GCTags {
         public static final TagKey<Block> STORAGE_BLOCKS_ALUMINUM = common("storage_blocks/aluminum");
         public static final TagKey<Block> STORAGE_BLOCKS_METEORIC_IRON = common("storage_blocks/meteoric_iron");
         public static final TagKey<Block> STORAGE_BLOCKS_SILICON = common("storage_blocks/silicon");
+        public static final TagKey<Block> AIRTIGHT_SEALABLE = TagKey.create(Registries.BLOCK, Constants.rl("airtight_sealable"));
 
         private static TagKey<Block> common(String path) {
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
@@ -65,6 +66,8 @@ public final class GCTags {
         public static final TagKey<Item> PLATES_BRONZE = common("plates/bronze");
         public static final TagKey<Item> PLATES_IRON = common("plates/iron");
         public static final TagKey<Item> PLATES_METEORIC_IRON = common("plates/meteoric_iron");
+        public static final TagKey<Item> OXYGEN_TANKS = gcTag("oxygen_tanks");
+        public static final TagKey<Item> PARACHUTES = gcTag("parachutes");
 
         private static TagKey<Item> common(String path) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
@@ -78,6 +81,7 @@ public final class GCTags {
     public static final class Fluids {
         public static final TagKey<Fluid> OIL = common("oil");
         public static final TagKey<Fluid> FUEL = common("fuel");
+        public static final TagKey<Fluid> OXYGEN = common("oxygen");
 
         private static TagKey<Fluid> common(String path) {
             return FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", path));

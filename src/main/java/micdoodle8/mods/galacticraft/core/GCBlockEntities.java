@@ -15,6 +15,7 @@ import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenPipeBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -34,6 +35,12 @@ public final class GCBlockEntities {
                     GCBlocks.ALUMINUM_WIRE_HEAVY.get(),
                     GCBlocks.ALUMINUM_WIRE_SWITCH.get(),
                     GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenPipeBlockEntity>> OXYGEN_PIPE =
+            BLOCK_ENTITIES.register("oxygen_pipe", () -> BlockEntityType.Builder.of(
+                    OxygenPipeBlockEntity::new,
+                    GCBlocks.OXYGEN_PIPE.get(),
+                    GCBlocks.OXYGEN_PIPE_PULL.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR =
             BLOCK_ENTITIES.register("coal_generator", () -> BlockEntityType.Builder.of(

@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
@@ -212,6 +213,12 @@ public final class GCBlocks {
             () -> new AluminumWireBlock(200, true, wireProps()));
     public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH_HEAVY = registerBlock("aluminum_wire_switch_heavy",
             () -> new AluminumWireBlock(400, true, wireProps()));
+
+    // Oxygen Pipes
+    public static final DeferredBlock<OxygenPipeBlock> OXYGEN_PIPE = registerBlock("oxygen_pipe",
+            () -> new OxygenPipeBlock(OxygenPipeBlock.DEFAULT_TRANSFER, false, wireProps()));
+    public static final DeferredBlock<OxygenPipeBlock> OXYGEN_PIPE_PULL = registerBlock("oxygen_pipe_pull",
+            () -> new OxygenPipeBlock(OxygenPipeBlock.DEFAULT_TRANSFER, true, wireProps()));
 
     // Core Machines (Golden References + Phase 2)
     public static final DeferredBlock<AbstractMachineBlock<CoalGeneratorBlockEntity>> COAL_GENERATOR =
