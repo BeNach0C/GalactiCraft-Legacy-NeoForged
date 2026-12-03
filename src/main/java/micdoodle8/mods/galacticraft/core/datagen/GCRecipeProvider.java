@@ -630,6 +630,17 @@ public class GCRecipeProvider extends RecipeProvider {
                 .define('X', GCTags.Items.INGOTS_METEORIC_IRON)
                 .unlockedBy("has_rocket_engine_t1", has(GCItems.ROCKET_ENGINE_T1.get()))
                 .save(output);
+
+        // Phase 6 Dungeon Finder
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.DUNGEON_FINDER.get())
+                .pattern(" P ")
+                .pattern("WCW")
+                .pattern(" P ")
+                .define('P', GCTags.Items.PLATES_STEEL)
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('C', Items.COMPASS)
+                .unlockedBy("has_wafer_advanced", has(GCItems.WAFER_ADVANCED.get()))
+                .save(output);
     }
 
     private void compressorRecipes(RecipeOutput output) {

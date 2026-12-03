@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:14:48.614378053	Recipes
+// 1.21.1	2026-12-03T18:28:52.766856348	Recipes
 2e5982ea9cfe7b1a0abc75dba0584d77da397560 data/galacticraftcore/advancement/recipes/building_blocks/air_lock_frame.json
 43cc16ef40b9ab21d4b13c1fdab3c6cdf88016e3 data/galacticraftcore/advancement/recipes/building_blocks/block_aluminum_gc.json
 3b460c850ce03b1ca720f069f5d5107c154a9ee9 data/galacticraftcore/advancement/recipes/building_blocks/block_copper_gc.json
@@ -82,6 +82,7 @@ c3abb526e0b425c507f089f1b8d271d7106b8bf9 data/galacticraftcore/advancement/recip
 f3c1cbad923357f55e947c2d30421b9eeb14736f data/galacticraftcore/advancement/recipes/redstone/aluminum_wire_switch_heavy.json
 1a269a97eb36defd59564a5f3058e08fa565b1ae data/galacticraftcore/advancement/recipes/redstone/oxygen_detector.json
 bed2d28bf544d289c5a4af2ab9314dd33fc5d26b data/galacticraftcore/advancement/recipes/tools/battery.json
+fa143b3ff42eabab828c058956965bc27cb0f681 data/galacticraftcore/advancement/recipes/tools/dungeon_finder.json
 29444575ebee4e30e99c86ada8469ff8111820f4 data/galacticraftcore/advancement/recipes/tools/oxygen_gear.json
 1734de32209d91369781ca9e9756294aac221fc9 data/galacticraftcore/advancement/recipes/tools/oxygen_mask.json
 a10eea6e577dd1799f7feeaefddd01401208ca97 data/galacticraftcore/advancement/recipes/tools/oxygen_tank_heavy.json
@@ -128,6 +129,7 @@ fbd6d9c525f55d5b9437e43d48bd70f4ff94e3da data/galacticraftcore/recipe/compressor
 74546fa685fa8ff8f96b25d74a56b7c18dd425d8 data/galacticraftcore/recipe/compressor/heavy_plating_t1.json
 2b90a32b67023e6b31b0543d3b40177d4c6040c1 data/galacticraftcore/recipe/deco_block_0.json
 1ff8c4b875386ed5f31358d71736cbc10ebc1997 data/galacticraftcore/recipe/deco_block_1.json
+508387eadf6317f8630139bd2f77765145cad83c data/galacticraftcore/recipe/dungeon_finder.json
 1c4fbe9de735b4537d417640e35dd22caefddd59 data/galacticraftcore/recipe/electric_arc_furnace.json
 c9e9f8e450413ac1e4a08db1dd5ae83788734f0c data/galacticraftcore/recipe/electric_compressor.json
 4945dca464fc652286c6baa4e0bf367e603c88b9 data/galacticraftcore/recipe/electric_furnace.json

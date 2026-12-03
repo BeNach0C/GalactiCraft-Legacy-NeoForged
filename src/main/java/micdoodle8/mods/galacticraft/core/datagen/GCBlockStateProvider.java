@@ -144,6 +144,24 @@ public class GCBlockStateProvider extends BlockStateProvider {
         // Phase 5 Space Station Blocks
         cubeBottomTopBlock(GCBlocks.SPACE_STATION_BASE, "space_station_side", "space_station_top", "space_station_top");
         thrusterBlock(GCBlocks.SPIN_THRUSTER, "thruster");
+
+        // Phase 6 Moon Dungeon Blocks
+        chestBlock(GCBlocks.TREASURE_CHEST_T1, "treasure_chest");
+        simpleCube(GCBlocks.DUNGEON_SPAWNER, "brick");
+    }
+
+    protected void chestBlock(DeferredBlock<? extends Block> block, String texName) {
+        String path = block.getId().getPath();
+        ResourceLocation tex = Constants.rl("block/" + texName);
+        ModelFile model = models().getBuilder(path)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("chest", tex)
+                .texture("particle", tex)
+                .element().from(1, 0, 1).to(15, 14, 15)
+                .allFaces((dir, face) -> face.texture("#chest").uvs(0, 0, 16, 16))
+                .end();
+        horizontalBlock(block.get(), state -> model);
+        simpleBlockItem(block.get(), model);
     }
 
     protected void thrusterBlock(DeferredBlock<? extends Block> block, String texName) {

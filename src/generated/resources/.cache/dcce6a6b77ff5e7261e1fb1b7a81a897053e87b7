@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:14:48.610582659	Tags for minecraft:block mod id galacticraftcore
+// 1.21.1	2026-12-03T18:28:52.764399381	Tags for minecraft:block mod id galacticraftcore
 30c70389b4e65b985bf859dd2dd2adb121e9ec39 data/c/tags/block/ores.json
 95bb7cb1a55e21f6876ce6f3d31ce0cf5e66f67c data/c/tags/block/ores/aluminum.json
 3b7faa3bf5d2f0a87c01d11dc5ddf9652f997c83 data/c/tags/block/ores/copper.json
@@ -12,11 +12,11 @@ e5f84302b6e81b49de087dfc42a0746290b4e8d4 data/c/tags/block/storage_blocks/silico
 3cceab92bcfe197585042c9b67ad14c6e6efa377 data/c/tags/block/storage_blocks/tin.json
 90980c00ee0bcc1b9f0552548fbfa30d1b197fd7 data/galacticraftcore/tags/block/airtight_sealable.json
 3b2299362d6f1650d705072dbcc108edac296c8c data/minecraft/tags/block/mineable/axe.json
-f4219e536e29b16a203f53298d5c32792f273b9a data/minecraft/tags/block/mineable/pickaxe.json
+acb66f159e08d31fda9f21f97771af399fd2e3b3 data/minecraft/tags/block/mineable/pickaxe.json
 269fca16bd3e5a4d84df67d3e9f890ca5949443f data/minecraft/tags/block/mineable/shovel.json
 e0ed4165c6bcd8a969ed8f137508671deeefa875 data/minecraft/tags/block/needs_diamond_tool.json
 73bfd20ff396b513ca5d394561cda2429fd7caae data/minecraft/tags/block/needs_iron_tool.json
-64cc89af3d51c3d9652795173c8b611073e8dd64 data/minecraft/tags/block/needs_stone_tool.json
+168d4590f70d439bd2adebe168edfbc063a936b5 data/minecraft/tags/block/needs_stone_tool.json
 ee44f2655927bb643f736af096d49a4132277b06 data/minecraft/tags/block/slabs.json
 eccdd194e0013acca9590481a227bf7de163f1be data/minecraft/tags/block/stairs.json
 e116c60896537e2ed4d3afc45a1fd11d41858c81 data/minecraft/tags/block/walls.json

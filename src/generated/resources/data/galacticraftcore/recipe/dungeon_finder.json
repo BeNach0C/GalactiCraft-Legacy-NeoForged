@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    " P ",
+    "WCW",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:dungeon_finder"
+  }
+}
