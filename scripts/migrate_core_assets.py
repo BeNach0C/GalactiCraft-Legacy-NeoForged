@@ -48,8 +48,19 @@ def main() -> None:
         os.path.join(DEST_BASE, "textures", "item"),
     )
 
-    for folder in ("gui", "misc", "model", "sounds"):
-        copy_tree_clean(os.path.join(SOURCE_BASE, folder), os.path.join(DEST_BASE, folder))
+    for folder in ("gui", "misc", "model"):
+        copy_tree_clean(os.path.join(SOURCE_BASE, "textures", folder), os.path.join(DEST_BASE, "textures", folder))
+
+    copy_tree_clean(os.path.join(SOURCE_BASE, "sounds"), os.path.join(DEST_BASE, "sounds"))
+
+    # Copy Legacy steel armor textures to 1.21.1 ArmorMaterial.Layer default paths
+    armor_src = os.path.join(SOURCE_BASE, "textures", "model", "armor")
+    armor_dst = os.path.join(DEST_BASE, "textures", "models", "armor")
+    os.makedirs(armor_dst, exist_ok=True)
+    if os.path.isfile(os.path.join(armor_src, "steel_2.png")):
+        shutil.copy2(os.path.join(armor_src, "steel_2.png"), os.path.join(armor_dst, "steel_layer_1.png"))
+    if os.path.isfile(os.path.join(armor_src, "steel_3.png")):
+        shutil.copy2(os.path.join(armor_src, "steel_3.png"), os.path.join(armor_dst, "steel_layer_2.png"))
 
     sounds_json = os.path.join(SOURCE_BASE, "sounds.json")
     if os.path.isfile(sounds_json):
@@ -67,6 +78,17 @@ def main() -> None:
                 os.makedirs(target_dir, exist_ok=True)
                 shutil.copy2(os.path.join(root, filename), os.path.join(target_dir, filename))
                 obj_count += 1
+
+    # Copy bespoke 3D item JSON models (updating 1.12 blocks/ -> 1.21 block/)
+    item_models_dst = os.path.join(models_dst, "item")
+    os.makedirs(item_models_dst, exist_ok=True)
+    for model_name in ("meteor_chunk.json", "meteor_chunk_hot.json"):
+        src_model = os.path.join(models_src, "item", model_name)
+        if os.path.isfile(src_model):
+            with open(src_model, "r", encoding="utf-8") as mf:
+                content = mf.read().replace("galacticraftcore:blocks/", "galacticraftcore:block/")
+            with open(os.path.join(item_models_dst, model_name), "w", encoding="utf-8") as mf:
+                mf.write(content)
 
     # Convert all 25 .lang files -> .json
     lang_src_dir = os.path.join(SOURCE_BASE, "lang")

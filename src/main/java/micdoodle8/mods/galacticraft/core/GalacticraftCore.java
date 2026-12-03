@@ -19,6 +19,7 @@ public class GalacticraftCore {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GalacticraftCore(IEventBus modEventBus, ModContainer modContainer) {
+        GCArmorMaterials.register(modEventBus);
         GCFluids.register(modEventBus);
         GCBlocks.register(modEventBus);
         GCItems.register(modEventBus);
