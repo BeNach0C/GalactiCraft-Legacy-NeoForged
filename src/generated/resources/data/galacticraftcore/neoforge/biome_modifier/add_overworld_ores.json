@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "galacticraftcore:ore_copper_gc",
+    "galacticraftcore:ore_tin_gc",
+    "galacticraftcore:ore_aluminum_gc",
+    "galacticraftcore:ore_silicon"
+  ],
+  "step": "underground_ores"
+}

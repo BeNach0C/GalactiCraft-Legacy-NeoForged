@@ -1,0 +1,169 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core.datagen;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCBlocks;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.LakeFeature;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.placement.BiomeFilter;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
+import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.world.BiomeModifier;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_COPPER_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl("ore_copper_gc"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_TIN_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl("ore_tin_gc"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_ALUMINUM_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl("ore_aluminum_gc"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_SILICON_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl("ore_silicon"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAKE_OIL_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl("lake_oil"));
+
+    public static final ResourceKey<PlacedFeature> ORE_COPPER_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("ore_copper_gc"));
+    public static final ResourceKey<PlacedFeature> ORE_TIN_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("ore_tin_gc"));
+    public static final ResourceKey<PlacedFeature> ORE_ALUMINUM_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("ore_aluminum_gc"));
+    public static final ResourceKey<PlacedFeature> ORE_SILICON_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("ore_silicon"));
+    public static final ResourceKey<PlacedFeature> LAKE_OIL_SURFACE_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("lake_oil_surface"));
+    public static final ResourceKey<PlacedFeature> LAKE_OIL_UNDERGROUND_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl("lake_oil_underground"));
+
+    public static final ResourceKey<BiomeModifier> ADD_OVERWORLD_ORES =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, Constants.rl("add_overworld_ores"));
+    public static final ResourceKey<BiomeModifier> ADD_OVERWORLD_OIL_LAKES =
+            ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, Constants.rl("add_overworld_oil_lakes"));
+
+    private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+            .add(Registries.CONFIGURED_FEATURE, GCWorldgenProvider::bootstrapConfiguredFeatures)
+            .add(Registries.PLACED_FEATURE, GCWorldgenProvider::bootstrapPlacedFeatures)
+            .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, GCWorldgenProvider::bootstrapBiomeModifiers);
+
+    public GCWorldgenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, BUILDER, Set.of(Constants.MOD_ID_CORE));
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+        TagMatchTest stoneReplaceable = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
+
+        context.register(ORE_COPPER_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_COPPER.get().defaultBlockState(), 7)));
+        context.register(ORE_TIN_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_TIN.get().defaultBlockState(), 7)));
+        context.register(ORE_ALUMINUM_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_ALUMINUM.get().defaultBlockState(), 7)));
+        context.register(ORE_SILICON_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_SILICON.get().defaultBlockState(), 7)));
+
+        context.register(LAKE_OIL_CF, new ConfiguredFeature<>(
+                Feature.LAKE,
+                new LakeFeature.Configuration(
+                        BlockStateProvider.simple(GCBlocks.CRUDE_OIL.get().defaultBlockState()),
+                        BlockStateProvider.simple(Blocks.STONE.defaultBlockState()))));
+    }
+
+    private static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
+        HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
+
+        // Exact Legacy Overworld ore distributions (GalacticraftCore.java:417-432)
+        registerOre(context, ORE_COPPER_PF, configured.getOrThrow(ORE_COPPER_CF), 24, 0, 75);
+        registerOre(context, ORE_TIN_PF, configured.getOrThrow(ORE_TIN_CF), 22, 0, 60);
+        registerOre(context, ORE_ALUMINUM_PF, configured.getOrThrow(ORE_ALUMINUM_CF), 18, 0, 45);
+        registerOre(context, ORE_SILICON_PF, configured.getOrThrow(ORE_SILICON_CF), 3, 0, 25);
+
+        Holder<ConfiguredFeature<?, ?>> oilLake = configured.getOrThrow(LAKE_OIL_CF);
+        context.register(LAKE_OIL_SURFACE_PF, new PlacedFeature(
+                oilLake,
+                List.of(
+                        RarityFilter.onAverageOnceEvery(40),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(60), VerticalAnchor.absolute(90)),
+                        BiomeFilter.biome())));
+        context.register(LAKE_OIL_UNDERGROUND_PF, new PlacedFeature(
+                oilLake,
+                List.of(
+                        RarityFilter.onAverageOnceEvery(16),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(10), VerticalAnchor.absolute(50)),
+                        BiomeFilter.biome())));
+    }
+
+    private static void registerOre(
+            BootstrapContext<PlacedFeature> context,
+            ResourceKey<PlacedFeature> key,
+            Holder<ConfiguredFeature<?, ?>> feature,
+            int countPerChunk,
+            int minY,
+            int maxY) {
+        List<PlacementModifier> modifiers = List.of(
+                CountPlacement.of(countPerChunk),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY)),
+                BiomeFilter.biome());
+        context.register(key, new PlacedFeature(feature, modifiers));
+    }
+
+    private static void bootstrapBiomeModifiers(BootstrapContext<BiomeModifier> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+        HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
+        HolderSet<Biome> overworld = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
+
+        context.register(ADD_OVERWORLD_ORES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                overworld,
+                HolderSet.direct(
+                        placed.getOrThrow(ORE_COPPER_PF),
+                        placed.getOrThrow(ORE_TIN_PF),
+                        placed.getOrThrow(ORE_ALUMINUM_PF),
+                        placed.getOrThrow(ORE_SILICON_PF)),
+                GenerationStep.Decoration.UNDERGROUND_ORES));
+
+        context.register(ADD_OVERWORLD_OIL_LAKES, new BiomeModifiers.AddFeaturesBiomeModifier(
+                overworld,
+                HolderSet.direct(
+                        placed.getOrThrow(LAKE_OIL_SURFACE_PF),
+                        placed.getOrThrow(LAKE_OIL_UNDERGROUND_PF)),
+                GenerationStep.Decoration.LAKES));
+    }
+}
