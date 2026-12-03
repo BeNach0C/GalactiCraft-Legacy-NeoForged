@@ -8,6 +8,8 @@
 package micdoodle8.mods.galacticraft.planets.mars;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -27,6 +29,8 @@ public final class MarsCreativeTabs {
                     .displayItems((parameters, output) -> {
                         MarsBlocks.getTabItems().forEach(item -> output.accept(item.get()));
                         MarsItems.getTabItems().forEach(item -> output.accept(item.get()));
+                        AsteroidsBlocks.getTabItems().forEach(item -> output.accept(item.get()));
+                        AsteroidsItems.getTabItems().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 

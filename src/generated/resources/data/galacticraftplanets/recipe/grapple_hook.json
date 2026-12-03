@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "tag": "c:strings"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    }
+  },
+  "pattern": [
+    "TTT",
+    " S ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:grapple_hook"
+  }
+}

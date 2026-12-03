@@ -126,6 +126,25 @@ public class NasaWorkbenchBlockEntity extends BlockEntity implements MenuProvide
                 return;
             }
 
+            Item heavyCone = BuiltInRegistries.ITEM
+                    .getOptional(Constants.rl(Constants.MOD_ID_PLANETS, "heavy_nose_cone")).orElse(Items.AIR);
+            Item platingT3 = BuiltInRegistries.ITEM
+                    .getOptional(Constants.rl(Constants.MOD_ID_PLANETS, "heavy_plating_t3")).orElse(Items.AIR);
+            if (heavyCone != Items.AIR && platingT3 != Items.AIR && finsT2 != Items.AIR
+                    && cone.is(heavyCone)
+                    && allSlotsMatch(1, 8, platingT3)
+                    && inventory.getStackInSlot(9).is(finsT2)
+                    && inventory.getStackInSlot(10).is(finsT2)
+                    && inventory.getStackInSlot(11).is(GCItems.ROCKET_ENGINE_T1.get())
+                    && inventory.getStackInSlot(12).is(finsT2)
+                    && inventory.getStackInSlot(13).is(finsT2)
+                    && isEmptyOrItem(14, Items.CHEST)
+                    && isEmptyOrItem(15, Items.CHEST)
+                    && isEmptyOrItem(16, Items.CHEST)) {
+                setVehicleOutput(Constants.rl(Constants.MOD_ID_PLANETS, "rocket_t3"));
+                return;
+            }
+
             Item wheel = GCItems.BUGGY_WHEEL.get();
             Item storage = GCItems.BUGGY_STORAGE.get();
             boolean isBuggyPattern = cone.is(GCItems.BUGGY_SEAT.get())

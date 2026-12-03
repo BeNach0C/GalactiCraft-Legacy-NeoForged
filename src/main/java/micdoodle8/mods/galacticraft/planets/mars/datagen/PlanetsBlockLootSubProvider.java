@@ -9,6 +9,9 @@ package micdoodle8.mods.galacticraft.planets.mars.datagen;
 
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import net.minecraft.core.HolderLookup;
@@ -49,11 +52,27 @@ public class PlanetsBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(MarsBlocks.GAS_LIQUEFIER.get());
         dropSelf(MarsBlocks.METHANE_SYNTHESIZER.get());
         dropSelf(MarsBlocks.WATER_ELECTROLYZER.get());
+
+        dropSelf(AsteroidsBlocks.ASTEROID_ROCK_0.get());
+        dropSelf(AsteroidsBlocks.ASTEROID_ROCK_1.get());
+        dropSelf(AsteroidsBlocks.ASTEROID_ROCK_2.get());
+        dropSelf(AsteroidsBlocks.ORE_ALUMINUM_ASTEROIDS.get());
+        add(AsteroidsBlocks.ORE_ILMENITE.get(), block -> createOreDrop(block, AsteroidsItems.SHARD_TITANIUM.get()));
+        dropSelf(AsteroidsBlocks.ORE_IRON_ASTEROIDS.get());
+        dropSelf(AsteroidsBlocks.BLOCK_TITANIUM.get());
+        dropWhenSilkTouch(AsteroidsBlocks.DENSE_ICE.get());
+        dropSelf(AsteroidsBlocks.WALKWAY.get());
+        dropSelf(AsteroidsBlocks.BEAM_REFLECTOR.get());
+        dropSelf(AsteroidsBlocks.BEAM_RECEIVER.get());
+        dropSelf(AsteroidsBlocks.SHORT_RANGE_TELEPAD.get());
+        dropSelf(AsteroidsBlocks.MINER_BASE.get());
     }
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return MarsBlocks.BLOCKS.getEntries().stream()
+        return Stream.concat(
+                        MarsBlocks.BLOCKS.getEntries().stream(),
+                        AsteroidsBlocks.BLOCKS.getEntries().stream())
                 .map(DeferredHolder::get)
                 .filter(block -> !(block instanceof LiquidBlock)
                         && block != MarsBlocks.MARS_DUNGEON_SPAWNER.get())

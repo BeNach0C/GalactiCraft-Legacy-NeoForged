@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.planets.mars.datagen;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
@@ -55,6 +56,51 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
         spawnEggItem(MarsItems.SPAWN_EGG_SLUDGELING);
         spawnEggItem(MarsItems.SPAWN_EGG_SLIMELING);
         spawnEggItem(MarsItems.SPAWN_EGG_CREEPER_BOSS);
+
+        // Asteroids Items, Tools, Armor & Vehicles
+        generatedItem(AsteroidsItems.TITANIUM_INGOT, "ingot_titanium");
+        generatedItem(AsteroidsItems.SHARD_IRON, "shard_iron");
+        generatedItem(AsteroidsItems.SHARD_TITANIUM, "shard_titanium");
+        generatedItem(AsteroidsItems.DUST_TITANIUM, "dust_titanium");
+        generatedItem(AsteroidsItems.COMPRESSED_TITANIUM, "compressed_titanium");
+        generatedItem(AsteroidsItems.HEAVY_PLATING_T3, "reinforced_plate_t3");
+        generatedItem(AsteroidsItems.HEAVY_NOSE_CONE, "heavy_nose_cone");
+        generatedItem(AsteroidsItems.ORION_DRIVE, "orion_drive");
+        generatedItem(AsteroidsItems.BEAM_CORE, "beam_core");
+        generatedItem(AsteroidsItems.ATMOSPHERIC_VALVE, "atmospheric_valve");
+        generatedItem(AsteroidsItems.THERMAL_CLOTH, "thermal_cloth");
+        generatedItem(AsteroidsItems.CANISTER_LOX, "canister_partial_lox_6");
+        generatedItem(AsteroidsItems.CANISTER_LN2, "canister_partial_ln2_6");
+        generatedItem(AsteroidsItems.METHANE_CANISTER, "methane_canister_partial_6");
+        generatedItem(AsteroidsItems.STRANGE_SEED, "strange_seed0");
+
+        generatedItem(AsteroidsItems.THERMAL_HELMET, "thermal_helm");
+        generatedItem(AsteroidsItems.THERMAL_CHESTPLATE, "thermal_chestplate");
+        generatedItem(AsteroidsItems.THERMAL_LEGGINGS, "thermal_leggings");
+        generatedItem(AsteroidsItems.THERMAL_BOOTS, "thermal_boots");
+
+        handheldItem(AsteroidsItems.TITANIUM_PICKAXE, "titanium_pickaxe");
+        handheldItem(AsteroidsItems.TITANIUM_AXE, "titanium_axe");
+        handheldItem(AsteroidsItems.TITANIUM_SHOVEL, "titanium_shovel");
+        handheldItem(AsteroidsItems.TITANIUM_HOE, "titanium_hoe");
+        handheldItem(AsteroidsItems.TITANIUM_SWORD, "titanium_sword");
+
+        generatedItem(AsteroidsItems.TITANIUM_HELMET, "titanium_helmet");
+        generatedItem(AsteroidsItems.TITANIUM_CHESTPLATE, "titanium_chestplate");
+        generatedItem(AsteroidsItems.TITANIUM_LEGGINGS, "titanium_leggings");
+        generatedItem(AsteroidsItems.TITANIUM_BOOTS, "titanium_boots");
+
+        generatedBlockIcon(AsteroidsItems.ROCKET_T3, "tier3rocket");
+        generatedBlockIcon(AsteroidsItems.ASTRO_MINER, "astro_miner");
+        generatedBlockIcon(AsteroidsItems.GRAPPLE_HOOK, "grapple");
+    }
+
+    protected void generatedBlockIcon(DeferredItem<? extends Item> item, String blockTex) {
+        singleTexture(
+                item.getId().getPath(),
+                mcLoc("item/generated"),
+                "layer0",
+                Constants.rl(Constants.MOD_ID_PLANETS, "block/" + blockTex));
     }
 
     protected void spawnEggItem(DeferredItem<? extends Item> item) {

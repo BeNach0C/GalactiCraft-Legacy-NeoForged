@@ -1,5 +1,5 @@
-// 1.21.1	2026-12-03T18:56:43.820190663	Tags for minecraft:block mod id galacticraftplanets
+// 1.21.1	2026-12-03T19:11:47.232087749	Tags for minecraft:block mod id galacticraftplanets
 4fea0eff19be24d5565d871e8b23ba7e7912fab5 data/minecraft/tags/block/climbable.json
-b502af8d127a23951750a9e3459dca2b52cb66d4 data/minecraft/tags/block/mineable/pickaxe.json
-1744b29ef8d42441aabd16e6b3f8ee5268063cfc data/minecraft/tags/block/needs_iron_tool.json
-6c6449972e0a2b6bb68297b10518423238016edc data/minecraft/tags/block/needs_stone_tool.json
+1752edb9cbac09fcbc7192a7d7b58a4addbaeb84 data/minecraft/tags/block/mineable/pickaxe.json
+f111ea7582db446c581d5c0ac3cbbb27bcf4d1ca data/minecraft/tags/block/needs_iron_tool.json
+e422e7230fd8d5601fcc6eab70137b4e46b09b63 data/minecraft/tags/block/needs_stone_tool.json

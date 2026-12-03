@@ -14,6 +14,8 @@ import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GCTags;
 import micdoodle8.mods.galacticraft.core.recipe.CompressorRecipe;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import net.minecraft.core.HolderLookup;
@@ -200,6 +202,223 @@ public class PlanetsRecipeProvider extends RecipeProvider {
                 .define('A', GCItems.AIR_VENT.get())
                 .unlockedBy("has_compressed_desh", has(MarsItems.COMPRESSED_DESH.get()))
                 .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "water_electrolyzer"));
+
+        asteroidsRecipes(output);
+    }
+
+    private void asteroidsRecipes(RecipeOutput output) {
+        // Smelting + Blasting (Legacy RecipeManagerAsteroids)
+        oreSmeltingAndBlasting(output, List.of(
+                        AsteroidsBlocks.ORE_ILMENITE.get(),
+                        AsteroidsItems.SHARD_TITANIUM.get(),
+                        AsteroidsItems.DUST_TITANIUM.get()),
+                AsteroidsItems.TITANIUM_INGOT.get(), 1.0F, "titanium_ingot");
+        oreSmeltingAndBlasting(output, List.of(AsteroidsBlocks.ORE_ALUMINUM_ASTEROIDS.get()),
+                GCItems.INGOT_ALUMINUM.get(), 0.7F, "ingot_aluminum_asteroids");
+        oreSmeltingAndBlasting(output, List.of(AsteroidsBlocks.ORE_IRON_ASTEROIDS.get(), AsteroidsItems.SHARD_IRON.get()),
+                Items.IRON_INGOT, 0.7F, "iron_ingot_asteroids");
+
+        // 9 <-> 1 Titanium Storage Block
+        nineBlockStorageRecipes(
+                output,
+                RecipeCategory.MISC,
+                AsteroidsItems.TITANIUM_INGOT.get(),
+                RecipeCategory.BUILDING_BLOCKS,
+                AsteroidsBlocks.BLOCK_TITANIUM.get(),
+                Constants.MOD_ID_PLANETS + ":block_titanium",
+                null,
+                Constants.MOD_ID_PLANETS + ":titanium_ingot_from_block",
+                null);
+
+        // Compressor Recipes
+        addCompressor(output, "compressed_titanium",
+                new ItemStack(AsteroidsItems.COMPRESSED_TITANIUM.get()),
+                Ingredient.of(AsteroidsItems.TITANIUM_INGOT.get()),
+                Ingredient.of(AsteroidsItems.TITANIUM_INGOT.get()));
+        addCompressor(output, "heavy_plating_t3",
+                new ItemStack(AsteroidsItems.HEAVY_PLATING_T3.get()),
+                Ingredient.of(MarsItems.HEAVY_PLATING_T2.get()),
+                Ingredient.of(MarsItems.COMPRESSED_DESH.get()));
+        addCompressor(output, "ice_from_dense_ice",
+                new ItemStack(Items.ICE),
+                Ingredient.of(AsteroidsBlocks.DENSE_ICE.get()),
+                Ingredient.of(AsteroidsBlocks.DENSE_ICE.get()));
+
+        // Thermal Cloth + Thermal Padding Armor
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsItems.THERMAL_CLOTH.get(), 2)
+                .pattern("WRW")
+                .pattern("RWR")
+                .pattern("WRW")
+                .define('W', ItemTags.WOOL)
+                .define('R', Items.REDSTONE)
+                .unlockedBy("has_redstone", has(Items.REDSTONE))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_cloth"));
+
+        Item cloth = AsteroidsItems.THERMAL_CLOTH.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.THERMAL_HELMET.get())
+                .pattern("XXX").pattern("X X")
+                .define('X', cloth).unlockedBy("has_thermal_cloth", has(cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_helmet"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.THERMAL_CHESTPLATE.get())
+                .pattern("X X").pattern("XXX").pattern("XXX")
+                .define('X', cloth).unlockedBy("has_thermal_cloth", has(cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_chestplate"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.THERMAL_LEGGINGS.get())
+                .pattern("XXX").pattern("X X").pattern("X X")
+                .define('X', cloth).unlockedBy("has_thermal_cloth", has(cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_leggings"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.THERMAL_BOOTS.get())
+                .pattern("X X").pattern("X X")
+                .define('X', cloth).unlockedBy("has_thermal_cloth", has(cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_boots"));
+
+        // Titanium Tools & Armor
+        Item titanium = AsteroidsItems.TITANIUM_INGOT.get();
+        Item stick = Items.STICK;
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.TITANIUM_PICKAXE.get())
+                .pattern("XXX").pattern(" Y ").pattern(" Y ")
+                .define('X', titanium).define('Y', stick)
+                .unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_pickaxe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.TITANIUM_AXE.get())
+                .pattern("XX").pattern("XY").pattern(" Y")
+                .define('X', titanium).define('Y', stick)
+                .unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_axe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.TITANIUM_SHOVEL.get())
+                .pattern("X").pattern("Y").pattern("Y")
+                .define('X', titanium).define('Y', stick)
+                .unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_shovel"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.TITANIUM_HOE.get())
+                .pattern("XX").pattern(" Y").pattern(" Y")
+                .define('X', titanium).define('Y', stick)
+                .unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_hoe"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.TITANIUM_SWORD.get())
+                .pattern("X").pattern("X").pattern("Y")
+                .define('X', titanium).define('Y', stick)
+                .unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_sword"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.TITANIUM_HELMET.get())
+                .pattern("XXX").pattern("X X")
+                .define('X', titanium).unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_helmet"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.TITANIUM_CHESTPLATE.get())
+                .pattern("X X").pattern("XXX").pattern("XXX")
+                .define('X', titanium).unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_chestplate"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.TITANIUM_LEGGINGS.get())
+                .pattern("XXX").pattern("X X").pattern("X X")
+                .define('X', titanium).unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_leggings"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, AsteroidsItems.TITANIUM_BOOTS.get())
+                .pattern("X X").pattern("X X")
+                .define('X', titanium).unlockedBy("has_titanium_ingot", has(titanium))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "titanium_boots"));
+
+        // Tier 3 Progression Parts, Devices & Gadgets
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsItems.HEAVY_NOSE_CONE.get())
+                .pattern(" R ")
+                .pattern("P P")
+                .pattern("PPP")
+                .define('R', Items.REDSTONE_TORCH)
+                .define('P', AsteroidsItems.HEAVY_PLATING_T3.get())
+                .unlockedBy("has_heavy_plating_t3", has(AsteroidsItems.HEAVY_PLATING_T3.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "heavy_nose_cone"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsItems.ORION_DRIVE.get())
+                .pattern("DBD")
+                .pattern("TWT")
+                .pattern("DBD")
+                .define('D', Items.DIAMOND)
+                .define('B', AsteroidsItems.BEAM_CORE.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_compressed_titanium", has(AsteroidsItems.COMPRESSED_TITANIUM.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "orion_drive"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsItems.BEAM_CORE.get())
+                .pattern("RIR")
+                .pattern("GDG")
+                .pattern("RIR")
+                .define('R', Items.REDSTONE)
+                .define('I', GCTags.Items.PLATES_IRON)
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('D', MarsItems.DESH_INGOT.get())
+                .unlockedBy("has_desh_ingot", has(MarsItems.DESH_INGOT.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "beam_core"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsBlocks.BEAM_REFLECTOR.get())
+                .pattern(" B ")
+                .pattern("TWT")
+                .pattern("TTT")
+                .define('B', AsteroidsItems.BEAM_CORE.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_beam_core", has(AsteroidsItems.BEAM_CORE.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "beam_reflector"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsBlocks.BEAM_RECEIVER.get())
+                .pattern("TBT")
+                .pattern("TWT")
+                .pattern("TTT")
+                .define('B', AsteroidsItems.BEAM_CORE.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_beam_core", has(AsteroidsItems.BEAM_CORE.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "beam_receiver"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsBlocks.SHORT_RANGE_TELEPAD.get())
+                .pattern("TBT")
+                .pattern("EWE")
+                .pattern("TTT")
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('B', AsteroidsItems.BEAM_CORE.get())
+                .define('E', Items.ENDER_PEARL)
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_compressed_titanium", has(AsteroidsItems.COMPRESSED_TITANIUM.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "short_range_telepad"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AsteroidsBlocks.MINER_BASE.get())
+                .pattern("TPT")
+                .pattern("WCW")
+                .pattern("TPT")
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('P', MarsItems.HEAVY_PLATING_T2.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_compressed_titanium", has(AsteroidsItems.COMPRESSED_TITANIUM.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "miner_base"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, AsteroidsBlocks.WALKWAY.get(), 4)
+                .pattern("TTT")
+                .pattern(" T ")
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .unlockedBy("has_compressed_titanium", has(AsteroidsItems.COMPRESSED_TITANIUM.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "walkway"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.GRAPPLE_HOOK.get())
+                .pattern("TTT")
+                .pattern(" S ")
+                .pattern(" S ")
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_compressed_titanium", has(AsteroidsItems.COMPRESSED_TITANIUM.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "grapple_hook"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, AsteroidsItems.ASTRO_MINER.get())
+                .pattern("PTP")
+                .pattern("OCO")
+                .pattern("OWO")
+                .define('P', GCItems.HEAVY_PLATING_T1.get())
+                .define('T', AsteroidsItems.BEAM_CORE.get())
+                .define('O', AsteroidsItems.ORION_DRIVE.get())
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_orion_drive", has(AsteroidsItems.ORION_DRIVE.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "astro_miner"));
     }
 
     private void addCompressor(RecipeOutput output, String name, ItemStack result, Ingredient... ingredients) {

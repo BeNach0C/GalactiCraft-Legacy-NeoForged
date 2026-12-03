@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.planets.mars.datagen;
 
 import java.util.concurrent.CompletableFuture;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -47,16 +48,33 @@ public class PlanetsBlockTagsProvider extends BlockTagsProvider {
                 MarsBlocks.LAUNCH_CONTROLLER.get(),
                 MarsBlocks.GAS_LIQUEFIER.get(),
                 MarsBlocks.METHANE_SYNTHESIZER.get(),
-                MarsBlocks.WATER_ELECTROLYZER.get());
+                MarsBlocks.WATER_ELECTROLYZER.get(),
+                AsteroidsBlocks.ASTEROID_ROCK_0.get(),
+                AsteroidsBlocks.ASTEROID_ROCK_1.get(),
+                AsteroidsBlocks.ASTEROID_ROCK_2.get(),
+                AsteroidsBlocks.ORE_ALUMINUM_ASTEROIDS.get(),
+                AsteroidsBlocks.ORE_ILMENITE.get(),
+                AsteroidsBlocks.ORE_IRON_ASTEROIDS.get(),
+                AsteroidsBlocks.BLOCK_TITANIUM.get(),
+                AsteroidsBlocks.DENSE_ICE.get(),
+                AsteroidsBlocks.WALKWAY.get(),
+                AsteroidsBlocks.BEAM_REFLECTOR.get(),
+                AsteroidsBlocks.BEAM_RECEIVER.get(),
+                AsteroidsBlocks.SHORT_RANGE_TELEPAD.get(),
+                AsteroidsBlocks.MINER_BASE.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 MarsBlocks.ORE_COPPER_MARS.get(),
                 MarsBlocks.ORE_TIN_MARS.get(),
-                MarsBlocks.ORE_IRON_MARS.get());
+                MarsBlocks.ORE_IRON_MARS.get(),
+                AsteroidsBlocks.ORE_ALUMINUM_ASTEROIDS.get(),
+                AsteroidsBlocks.ORE_IRON_ASTEROIDS.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 MarsBlocks.ORE_DESH_MARS.get(),
-                MarsBlocks.BLOCK_DESH.get());
+                MarsBlocks.BLOCK_DESH.get(),
+                AsteroidsBlocks.ORE_ILMENITE.get(),
+                AsteroidsBlocks.BLOCK_TITANIUM.get());
 
         tag(BlockTags.CLIMBABLE).add(MarsBlocks.CAVERNOUS_VINE.get());
     }

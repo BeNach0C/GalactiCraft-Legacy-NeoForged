@@ -1,6 +1,8 @@
 {
   "values": [
     "galacticraftplanets:ore_desh_mars",
-    "galacticraftplanets:block_desh"
+    "galacticraftplanets:block_desh",
+    "galacticraftplanets:ore_ilmenite",
+    "galacticraftplanets:block_titanium"
   ]
 }

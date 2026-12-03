@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.planets.mars.datagen;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -57,6 +58,21 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(MarsBlocks.SLUDGE_BLOCK.get(), models().getBuilder("sludge")
                 .texture("particle", planetBlock("fluids/sludge_still")));
+
+        // Asteroids Blocks & Devices
+        simpleCube(AsteroidsBlocks.ASTEROID_ROCK_0, "asteroid0");
+        simpleCube(AsteroidsBlocks.ASTEROID_ROCK_1, "asteroid1");
+        simpleCube(AsteroidsBlocks.ASTEROID_ROCK_2, "asteroid2");
+        simpleCube(AsteroidsBlocks.ORE_ALUMINUM_ASTEROIDS, "ore_aluminum_asteroids");
+        simpleCube(AsteroidsBlocks.ORE_ILMENITE, "ore_ilmenite");
+        simpleCube(AsteroidsBlocks.ORE_IRON_ASTEROIDS, "ore_iron_asteroids");
+        simpleCube(AsteroidsBlocks.BLOCK_TITANIUM, "block_titanium");
+        simpleCube(AsteroidsBlocks.DENSE_ICE, "dense_ice");
+        simpleCube(AsteroidsBlocks.WALKWAY, "walkway");
+        simpleCube(AsteroidsBlocks.BEAM_REFLECTOR, "beam_reflector");
+        simpleCube(AsteroidsBlocks.BEAM_RECEIVER, "beam_receiver");
+        simpleCube(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "telepad_short");
+        simpleCube(AsteroidsBlocks.MINER_BASE, "minerbase");
     }
 
     private static ResourceLocation planetBlock(String name) {

@@ -14,6 +14,10 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCEntities;
+import micdoodle8.mods.galacticraft.planets.asteroids.dimension.AsteroidsDimensions;
+import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AbandonedBaseStructure;
+import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidChunkGenerator;
+import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidsStructures;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsEntities;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
@@ -180,6 +184,23 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 Constants.rl(Constants.MOD_ID_PLANETS, "mars"),
                 0.1F,
                 new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
+
+        context.register(AsteroidsDimensions.ASTEROIDS_TYPE, new DimensionType(
+                OptionalLong.empty(),
+                true,
+                false,
+                false,
+                false,
+                1.0,
+                false,
+                false,
+                0,
+                256,
+                256,
+                BlockTags.INFINIBURN_OVERWORLD,
+                Constants.rl(Constants.MOD_ID_PLANETS, "asteroids"),
+                0.05F,
+                new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
     }
 
     private static void bootstrapBiomes(BootstrapContext<Biome> context) {
@@ -211,6 +232,29 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         .build())
                 .mobSpawnSettings(marsSpawns.build())
                 .generationSettings(gen.build())
+                .build());
+
+        BiomeGenerationSettings.Builder asteroidsGen = new BiomeGenerationSettings.Builder(
+                context.lookup(Registries.PLACED_FEATURE),
+                context.lookup(Registries.CONFIGURED_CARVER));
+        MobSpawnSettings.Builder asteroidsSpawns = new MobSpawnSettings.Builder()
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_ZOMBIE.get(), 60, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_SKELETON.get(), 60, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_SPIDER.get(), 40, 1, 2))
+                .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_CREEPER.get(), 40, 1, 2));
+
+        context.register(AsteroidsDimensions.ASTEROIDS_BIOME, new Biome.BiomeBuilder()
+                .hasPrecipitation(false)
+                .temperature(0.0F)
+                .downfall(0.0F)
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .fogColor(0x000000)
+                        .skyColor(0x000000)
+                        .waterColor(0x3F76E4)
+                        .waterFogColor(0x050533)
+                        .build())
+                .mobSpawnSettings(asteroidsSpawns.build())
+                .generationSettings(asteroidsGen.build())
                 .build());
     }
 
@@ -251,16 +295,26 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 new NoiseBasedChunkGenerator(
                         new FixedBiomeSource(biomes.getOrThrow(MarsDimensions.MARS_BIOME)),
                         noiseSettings.getOrThrow(MarsDimensions.MARS_NOISE_SETTINGS))));
+
+        context.register(AsteroidsDimensions.ASTEROIDS_LEVEL_STEM, new LevelStem(
+                dimTypes.getOrThrow(AsteroidsDimensions.ASTEROIDS_TYPE),
+                new AsteroidChunkGenerator(biomes.getOrThrow(AsteroidsDimensions.ASTEROIDS_BIOME))));
     }
 
     private static void bootstrapStructures(BootstrapContext<Structure> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderSet<Biome> marsBiomes = HolderSet.direct(biomes.getOrThrow(MarsDimensions.MARS_BIOME));
+        HolderSet<Biome> asteroidsBiomes = HolderSet.direct(biomes.getOrThrow(AsteroidsDimensions.ASTEROIDS_BIOME));
 
         context.register(MarsStructures.MARS_DUNGEON_KEY, new MarsDungeonStructure(
                 new Structure.StructureSettings(
                         marsBiomes, Map.of(),
                         GenerationStep.Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.NONE)));
+
+        context.register(AsteroidsStructures.ABANDONED_BASE_KEY, new AbandonedBaseStructure(
+                new Structure.StructureSettings(
+                        asteroidsBiomes, Map.of(),
+                        GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE)));
     }
 
     private static void bootstrapStructureSets(BootstrapContext<StructureSet> context) {
@@ -269,5 +323,9 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
         context.register(MarsStructures.MARS_DUNGEON_SET, new StructureSet(
                 structures.getOrThrow(MarsStructures.MARS_DUNGEON_KEY),
                 new RandomSpreadStructurePlacement(24, 8, RandomSpreadType.LINEAR, 14357621)));
+
+        context.register(AsteroidsStructures.ABANDONED_BASE_SET, new StructureSet(
+                structures.getOrThrow(AsteroidsStructures.ABANDONED_BASE_KEY),
+                new RandomSpreadStructurePlacement(32, 10, RandomSpreadType.LINEAR, 14357627)));
     }
 }

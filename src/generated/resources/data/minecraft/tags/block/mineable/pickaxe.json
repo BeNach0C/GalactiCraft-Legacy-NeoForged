@@ -19,6 +19,19 @@
     "galacticraftplanets:launch_controller",
     "galacticraftplanets:gas_liquefier",
     "galacticraftplanets:methane_synthesizer",
-    "galacticraftplanets:water_electrolyzer"
+    "galacticraftplanets:water_electrolyzer",
+    "galacticraftplanets:asteroid_rock_0",
+    "galacticraftplanets:asteroid_rock_1",
+    "galacticraftplanets:asteroid_rock_2",
+    "galacticraftplanets:ore_aluminum_asteroids",
+    "galacticraftplanets:ore_ilmenite",
+    "galacticraftplanets:ore_iron_asteroids",
+    "galacticraftplanets:block_titanium",
+    "galacticraftplanets:dense_ice",
+    "galacticraftplanets:walkway",
+    "galacticraftplanets:beam_reflector",
+    "galacticraftplanets:beam_receiver",
+    "galacticraftplanets:short_range_telepad",
+    "galacticraftplanets:miner_base"
   ]
 }

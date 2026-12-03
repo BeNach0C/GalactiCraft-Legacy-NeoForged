@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    }
+  },
+  "pattern": [
+    "TTT",
+    " T "
+  ],
+  "result": {
+    "count": 4,
+    "id": "galacticraftplanets:walkway"
+  }
+}
