@@ -78,6 +78,12 @@ public class GCBlockStateProvider extends BlockStateProvider {
         // Misc
         simpleCube(GCBlocks.CHEESE_BLOCK, "cheese_block");
         simpleCube(GCBlocks.FALLEN_METEOR, "fallen_meteor");
+
+        // Fluid blocks (particle texture only; LiquidBlockRenderer draws fluid sprites)
+        simpleBlock(GCBlocks.CRUDE_OIL.get(), models().getBuilder("oil")
+                .texture("particle", Constants.rl("block/fluids/oil_still")));
+        simpleBlock(GCBlocks.FUEL.get(), models().getBuilder("fuel")
+                .texture("particle", Constants.rl("block/fluids/fuel_still")));
     }
 
     protected void simpleCube(DeferredBlock<? extends Block> block, String textureName) {
