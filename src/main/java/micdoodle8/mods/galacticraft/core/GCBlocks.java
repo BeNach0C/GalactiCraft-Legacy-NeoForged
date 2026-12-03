@@ -16,6 +16,7 @@ import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.BlockItem;
@@ -217,6 +218,12 @@ public final class GCBlocks {
     public static final DeferredBlock<AbstractMachineBlock<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
             registerBlock("electric_compressor", () -> new AbstractMachineBlock<>(
                     machineProps(), ElectricCompressorBlockEntity::new, GCBlockEntities.ELECTRIC_COMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_BASIC =
+            registerBlock("solar_basic", () -> new AbstractMachineBlock<>(
+                    machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, false), GCBlockEntities.SOLAR_PANEL));
+    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_ADVANCED =
+            registerBlock("solar_advanced", () -> new AbstractMachineBlock<>(
+                    machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, true), GCBlockEntities.SOLAR_PANEL));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

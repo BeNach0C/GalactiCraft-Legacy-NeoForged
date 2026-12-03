@@ -31,32 +31,40 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected final ItemStackHandler inventory;
     protected int processTicks;
     protected int maxProcessTicks;
+    private int syncedMaxEnergy;
 
     protected final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
+            int energy = energyStorage.getEnergyStored();
+            int maxEnergy = syncedMaxEnergy;
             return switch (index) {
-                case 0 -> energyStorage.getEnergyStored();
-                case 1 -> energyStorage.getMaxEnergyStored();
-                case 2 -> processTicks;
-                case 3 -> maxProcessTicks;
-                default -> getExtraData(index - 4);
+                case 0 -> energy & 0xFFFF;
+                case 1 -> (energy >>> 16) & 0xFFFF;
+                case 2 -> maxEnergy & 0xFFFF;
+                case 3 -> (maxEnergy >>> 16) & 0xFFFF;
+                case 4 -> processTicks;
+                case 5 -> maxProcessTicks;
+                default -> getExtraData(index - 6);
             };
         }
 
         @Override
         public void set(int index, int value) {
             switch (index) {
-                case 0 -> energyStorage.setEnergy(value);
-                case 2 -> processTicks = value;
-                case 3 -> maxProcessTicks = value;
-                default -> setExtraData(index - 4, value);
+                case 0 -> energyStorage.setEnergy((energyStorage.getEnergyStored() & 0xFFFF0000) | (value & 0xFFFF));
+                case 1 -> energyStorage.setEnergy((energyStorage.getEnergyStored() & 0x0000FFFF) | ((value & 0xFFFF) << 16));
+                case 2 -> syncedMaxEnergy = (syncedMaxEnergy & 0xFFFF0000) | (value & 0xFFFF);
+                case 3 -> syncedMaxEnergy = (syncedMaxEnergy & 0x0000FFFF) | ((value & 0xFFFF) << 16);
+                case 4 -> processTicks = value;
+                case 5 -> maxProcessTicks = value;
+                default -> setExtraData(index - 6, value);
             }
         }
 
         @Override
         public int getCount() {
-            return 4 + getExtraDataCount();
+            return 6 + getExtraDataCount();
         }
     };
 
@@ -69,6 +77,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             int maxReceive,
             int maxExtract) {
         super(type, pos, state);
+        this.syncedMaxEnergy = energyCapacity;
         this.energyStorage = new GCEnergyStorage(energyCapacity, maxReceive, maxExtract, this::setChanged);
         this.inventory = new ItemStackHandler(inventorySize) {
             @Override

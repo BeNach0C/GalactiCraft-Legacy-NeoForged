@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import micdoodle8.mods.galacticraft.core.inventory.CoalGeneratorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.IngotCompressorMenu;
+import micdoodle8.mods.galacticraft.core.inventory.SolarPanelMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,9 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ElectricCompressorMenu>> ELECTRIC_COMPRESSOR =
             MENUS.register("electric_compressor", () -> IMenuTypeExtension.create(ElectricCompressorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SolarPanelMenu>> SOLAR_PANEL =
+            MENUS.register("solar_panel", () -> IMenuTypeExtension.create(SolarPanelMenu::new));
 
     private GCMenus() {
     }

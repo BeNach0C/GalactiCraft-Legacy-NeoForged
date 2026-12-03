@@ -26,6 +26,7 @@ public final class GCCapabilities {
         registerMachine(event, GCBlockEntities.COAL_GENERATOR.get(), true);
         registerMachine(event, GCBlockEntities.COMPRESSOR.get(), false);
         registerMachine(event, GCBlockEntities.ELECTRIC_COMPRESSOR.get(), true);
+        registerMachine(event, GCBlockEntities.SOLAR_PANEL.get(), true);
 
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());

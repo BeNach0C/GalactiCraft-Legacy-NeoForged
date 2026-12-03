@@ -11,6 +11,7 @@ import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -40,6 +41,12 @@ public final class GCBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
             BLOCK_ENTITIES.register("electric_compressor", () -> BlockEntityType.Builder.of(
                     ElectricCompressorBlockEntity::new, GCBlocks.ELECTRIC_COMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL =
+            BLOCK_ENTITIES.register("solar_panel", () -> BlockEntityType.Builder.of(
+                    SolarPanelBlockEntity::new,
+                    GCBlocks.SOLAR_BASIC.get(),
+                    GCBlocks.SOLAR_ADVANCED.get()).build(null));
 
     private GCBlockEntities() {
     }

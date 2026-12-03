@@ -60,23 +60,23 @@ public abstract class AbstractMachineMenu<T extends AbstractMachineBlockEntity> 
     }
 
     public int getEnergy() {
-        return data.get(0);
+        return ((data.get(1) & 0xFFFF) << 16) | (data.get(0) & 0xFFFF);
     }
 
     public int getMaxEnergy() {
-        return Math.max(1, data.get(1));
+        return Math.max(1, ((data.get(3) & 0xFFFF) << 16) | (data.get(2) & 0xFFFF));
     }
 
     public int getProcess() {
-        return data.get(2);
+        return data.get(4);
     }
 
     public int getMaxProcess() {
-        return data.get(3);
+        return data.get(5);
     }
 
     protected int getExtraData(int extraIndex) {
-        return data.get(4 + extraIndex);
+        return data.get(6 + extraIndex);
     }
 
     protected abstract Block getExpectedBlock();

@@ -13,6 +13,7 @@ import micdoodle8.mods.galacticraft.core.GCMenus;
 import micdoodle8.mods.galacticraft.core.client.gui.CoalGeneratorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ElectricCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,6 +32,7 @@ public final class GCClientEvents {
         event.register(GCMenus.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
         event.register(GCMenus.COMPRESSOR.get(), IngotCompressorScreen::new);
         event.register(GCMenus.ELECTRIC_COMPRESSOR.get(), ElectricCompressorScreen::new);
+        event.register(GCMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
     }
 
     @SubscribeEvent
