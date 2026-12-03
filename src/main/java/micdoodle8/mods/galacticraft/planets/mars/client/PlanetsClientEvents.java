@@ -8,6 +8,11 @@
 package micdoodle8.mods.galacticraft.planets.mars.client;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsEntities;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.AsteroidsDimensionEffects;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.AstroMinerRenderer;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.GrappleRenderer;
+import micdoodle8.mods.galacticraft.planets.asteroids.client.Tier3RocketRenderer;
 import micdoodle8.mods.galacticraft.planets.mars.MarsEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsFluids;
 import net.minecraft.resources.ResourceLocation;
@@ -27,6 +32,7 @@ public final class PlanetsClientEvents {
     @SubscribeEvent
     public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Constants.rl(Constants.MOD_ID_PLANETS, "mars"), new MarsDimensionEffects());
+        event.register(Constants.rl(Constants.MOD_ID_PLANETS, "asteroids"), new AsteroidsDimensionEffects());
     }
 
     @SubscribeEvent
@@ -36,6 +42,10 @@ public final class PlanetsClientEvents {
         event.registerEntityRenderer(MarsEntities.CREEPER_BOSS.get(), CreeperBossRenderer::new);
         event.registerEntityRenderer(MarsEntities.SLUDGELING.get(), SludgelingRenderer::new);
         event.registerEntityRenderer(MarsEntities.SLIMELING.get(), SlimelingRenderer::new);
+
+        event.registerEntityRenderer(AsteroidsEntities.TIER_3_ROCKET.get(), Tier3RocketRenderer::new);
+        event.registerEntityRenderer(AsteroidsEntities.ASTRO_MINER.get(), AstroMinerRenderer::new);
+        event.registerEntityRenderer(AsteroidsEntities.GRAPPLE_HOOK.get(), GrappleRenderer::new);
     }
 
     @SubscribeEvent
