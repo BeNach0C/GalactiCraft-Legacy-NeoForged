@@ -16,6 +16,8 @@ import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsEntities;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.asteroids.dimension.AsteroidsDimensions;
+import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidsStructures;
+import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidsWorldgen;
 import micdoodle8.mods.galacticraft.planets.mars.MarsArmorMaterials;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlockEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
@@ -49,6 +51,8 @@ public class GalacticraftPlanets {
         AsteroidsItems.register(modEventBus);
         AsteroidsBlockEntities.register(modEventBus);
         AsteroidsEntities.register(modEventBus);
+        AsteroidsWorldgen.register(modEventBus);
+        AsteroidsStructures.register(modEventBus);
 
         MarsCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
