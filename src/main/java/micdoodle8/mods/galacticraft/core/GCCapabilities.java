@@ -29,6 +29,8 @@ public final class GCCapabilities {
         registerMachine(event, GCBlockEntities.SOLAR_PANEL.get(), true);
         registerMachine(event, GCBlockEntities.ENERGY_STORAGE_MODULE.get(), true);
         registerMachine(event, GCBlockEntities.ENERGY_STORAGE_CLUSTER.get(), true);
+        registerMachine(event, GCBlockEntities.ELECTRIC_FURNACE.get(), true);
+        registerMachine(event, GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), true);
 
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());

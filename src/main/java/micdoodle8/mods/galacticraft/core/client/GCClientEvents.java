@@ -12,6 +12,7 @@ import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCMenus;
 import micdoodle8.mods.galacticraft.core.client.gui.CoalGeneratorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ElectricCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.ElectricFurnaceScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
@@ -35,6 +36,7 @@ public final class GCClientEvents {
         event.register(GCMenus.ELECTRIC_COMPRESSOR.get(), ElectricCompressorScreen::new);
         event.register(GCMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
         event.register(GCMenus.ENERGY_STORAGE.get(), EnergyStorageScreen::new);
+        event.register(GCMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
     }
 
     @SubscribeEvent

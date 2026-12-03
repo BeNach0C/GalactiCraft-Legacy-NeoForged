@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
@@ -60,6 +61,18 @@ public final class GCBlockEntities {
                     (pos, state) -> new EnergyStorageModuleBlockEntity(
                             GCBlockEntities.ENERGY_STORAGE_CLUSTER.get(), pos, state, GCMenus.ENERGY_STORAGE, 2),
                     GCBlocks.ENERGY_STORAGE_CLUSTER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE =
+            BLOCK_ENTITIES.register("electric_furnace", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, false),
+                    GCBlocks.ELECTRIC_FURNACE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricFurnaceBlockEntity>> ELECTRIC_ARC_FURNACE =
+            BLOCK_ENTITIES.register("electric_arc_furnace", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, true),
+                    GCBlocks.ELECTRIC_ARC_FURNACE.get()).build(null));
 
     private GCBlockEntities() {
     }

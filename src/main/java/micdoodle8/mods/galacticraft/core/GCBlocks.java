@@ -15,6 +15,7 @@ import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
@@ -237,6 +238,18 @@ public final class GCBlocks {
                     (pos, state) -> new EnergyStorageModuleBlockEntity(
                             GCBlockEntities.ENERGY_STORAGE_CLUSTER.get(), pos, state, GCMenus.ENERGY_STORAGE, 2),
                     GCBlockEntities.ENERGY_STORAGE_CLUSTER));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE =
+            registerBlock("electric_furnace", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, false),
+                    GCBlockEntities.ELECTRIC_FURNACE));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricFurnaceBlockEntity>> ELECTRIC_ARC_FURNACE =
+            registerBlock("electric_arc_furnace", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, true),
+                    GCBlockEntities.ELECTRIC_ARC_FURNACE));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
