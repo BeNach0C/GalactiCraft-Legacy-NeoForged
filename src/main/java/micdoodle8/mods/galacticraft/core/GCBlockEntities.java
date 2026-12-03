@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import micdoodle8.mods.galacticraft.core.tile.AirLockControllerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
@@ -18,6 +19,7 @@ import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDetectorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenDistributorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenPipeBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenSealerBlockEntity;
@@ -143,6 +145,18 @@ public final class GCBlockEntities {
                     (pos, state) -> new OxygenSealerBlockEntity(
                             GCBlockEntities.OXYGEN_SEALER.get(), pos, state, GCMenus.OXYGEN_SEALER, GCItems.AMBIENT_THERMAL_CONTROLLER),
                     GCBlocks.OXYGEN_SEALER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenDetectorBlockEntity>> OXYGEN_DETECTOR =
+            BLOCK_ENTITIES.register("oxygen_detector", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new OxygenDetectorBlockEntity(GCBlockEntities.OXYGEN_DETECTOR.get(), pos, state),
+                    GCBlocks.OXYGEN_DETECTOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AirLockControllerBlockEntity>> AIR_LOCK_CONTROLLER =
+            BLOCK_ENTITIES.register("air_lock_controller", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new AirLockControllerBlockEntity(
+                            GCBlockEntities.AIR_LOCK_CONTROLLER.get(), pos, state,
+                            GCBlocks.AIR_LOCK_FRAME, GCBlocks.AIR_LOCK_SEAL),
+                    GCBlocks.AIR_LOCK_CONTROLLER.get()).build(null));
 
     private GCBlockEntities() {
     }

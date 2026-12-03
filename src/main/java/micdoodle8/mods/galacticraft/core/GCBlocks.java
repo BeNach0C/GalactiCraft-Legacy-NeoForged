@@ -11,7 +11,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
+import micdoodle8.mods.galacticraft.core.blocks.AirLockControllerBlock;
+import micdoodle8.mods.galacticraft.core.blocks.AirLockSealBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
@@ -322,6 +325,21 @@ public final class GCBlocks {
                     (pos, state) -> new OxygenSealerBlockEntity(
                             GCBlockEntities.OXYGEN_SEALER.get(), pos, state, GCMenus.OXYGEN_SEALER, GCItems.AMBIENT_THERMAL_CONTROLLER),
                     GCBlockEntities.OXYGEN_SEALER));
+
+    // Oxygen Detector & Air Locks
+    public static final DeferredBlock<OxygenDetectorBlock> OXYGEN_DETECTOR =
+            registerBlock("oxygen_detector", () -> new OxygenDetectorBlock(
+                    machineProps(), GCBlockEntities.OXYGEN_DETECTOR));
+    public static final DeferredBlock<Block> AIR_LOCK_FRAME =
+            registerBlock("air_lock_frame", () -> new Block(metalDecoProps()));
+    public static final DeferredBlock<AirLockSealBlock> AIR_LOCK_SEAL =
+            BLOCKS.register("air_lock_seal", () -> new AirLockSealBlock(glassProps(0.5F, 5.0F, false)));
+    public static final DeferredBlock<AirLockControllerBlock> AIR_LOCK_CONTROLLER =
+            registerBlock("air_lock_controller", () -> new AirLockControllerBlock(
+                    machineProps(),
+                    GCBlockEntities.AIR_LOCK_CONTROLLER,
+                    GCBlocks.AIR_LOCK_FRAME,
+                    GCBlocks.AIR_LOCK_SEAL));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
