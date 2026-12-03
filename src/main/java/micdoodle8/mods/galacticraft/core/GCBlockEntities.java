@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -47,6 +48,18 @@ public final class GCBlockEntities {
                     SolarPanelBlockEntity::new,
                     GCBlocks.SOLAR_BASIC.get(),
                     GCBlocks.SOLAR_ADVANCED.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyStorageModuleBlockEntity>> ENERGY_STORAGE_MODULE =
+            BLOCK_ENTITIES.register("energy_storage_module", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new EnergyStorageModuleBlockEntity(
+                            GCBlockEntities.ENERGY_STORAGE_MODULE.get(), pos, state, GCMenus.ENERGY_STORAGE, 1),
+                    GCBlocks.ENERGY_STORAGE_MODULE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyStorageModuleBlockEntity>> ENERGY_STORAGE_CLUSTER =
+            BLOCK_ENTITIES.register("energy_storage_cluster", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new EnergyStorageModuleBlockEntity(
+                            GCBlockEntities.ENERGY_STORAGE_CLUSTER.get(), pos, state, GCMenus.ENERGY_STORAGE, 2),
+                    GCBlocks.ENERGY_STORAGE_CLUSTER.get()).build(null));
 
     private GCBlockEntities() {
     }
