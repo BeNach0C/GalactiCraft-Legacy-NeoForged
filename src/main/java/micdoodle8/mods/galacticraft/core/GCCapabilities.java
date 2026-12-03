@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import micdoodle8.mods.galacticraft.core.items.BatteryItem;
+import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import micdoodle8.mods.galacticraft.core.tile.AbstractMachineBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,6 +26,9 @@ public final class GCCapabilities {
         registerMachine(event, GCBlockEntities.COAL_GENERATOR.get(), true);
         registerMachine(event, GCBlockEntities.COMPRESSOR.get(), false);
         registerMachine(event, GCBlockEntities.ELECTRIC_COMPRESSOR.get(), true);
+
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());
     }
 
     private static <T extends AbstractMachineBlockEntity> void registerMachine(
