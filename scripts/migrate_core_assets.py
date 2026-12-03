@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Migrate Galacticraft Legacy (1.12.2) Core assets to NeoForge 1.21.1 layout."""
+
+import json
+import os
+import shutil
+
+SOURCE_BASE = "../Legacy Source/src/main/resources/assets/galacticraftcore"
+DEST_BASE = "src/main/resources/assets/galacticraftcore"
+
+
+def copy_tree_clean(src: str, dst: str) -> int:
+    count = 0
+    if not os.path.exists(src):
+        return 0
+    for root, _, files in os.walk(src):
+        rel = os.path.relpath(root, src)
+        target_dir = dst if rel == "." else os.path.join(dst, rel)
+        os.makedirs(target_dir, exist_ok=True)
+        for filename in files:
+            shutil.copy2(os.path.join(root, filename), os.path.join(target_dir, filename))
+            count += 1
+    return count
+
+
+def parse_lang(path: str) -> dict[str, str]:
+    entries: dict[str, str] = {}
+    with open(path, "r", encoding="utf-8") as handle:
+        for raw_line in handle:
+            line = raw_line.strip()
+            if not line or line.startswith("#") or line.startswith("//"):
+                continue
+            if "=" in line:
+                key, value = line.split("=", 1)
+                entries[key.strip()] = value.strip()
+    return entries
+
+
+def main() -> None:
+    os.makedirs(DEST_BASE, exist_ok=True)
+
+    block_tex_count = copy_tree_clean(
+        os.path.join(SOURCE_BASE, "textures", "blocks"),
+        os.path.join(DEST_BASE, "textures", "block"),
+    )
+    item_tex_count = copy_tree_clean(
+        os.path.join(SOURCE_BASE, "textures", "items"),
+        os.path.join(DEST_BASE, "textures", "item"),
+    )
+
+    for folder in ("gui", "misc", "model", "sounds"):
+        copy_tree_clean(os.path.join(SOURCE_BASE, folder), os.path.join(DEST_BASE, folder))
+
+    sounds_json = os.path.join(SOURCE_BASE, "sounds.json")
+    if os.path.isfile(sounds_json):
+        shutil.copy2(sounds_json, os.path.join(DEST_BASE, "sounds.json"))
+
+    # Copy only .obj and .mtl files from models/ (block/item JSON models are generated via datagen)
+    models_src = os.path.join(SOURCE_BASE, "models")
+    models_dst = os.path.join(DEST_BASE, "models")
+    obj_count = 0
+    for root, _, files in os.walk(models_src):
+        rel = os.path.relpath(root, models_src)
+        for filename in files:
+            if filename.endswith((".obj", ".mtl")):
+                target_dir = models_dst if rel == "." else os.path.join(models_dst, rel)
+                os.makedirs(target_dir, exist_ok=True)
+                shutil.copy2(os.path.join(root, filename), os.path.join(target_dir, filename))
+                obj_count += 1
+
+    # Convert all 25 .lang files -> .json
+    lang_src_dir = os.path.join(SOURCE_BASE, "lang")
+    lang_dst_dir = os.path.join(DEST_BASE, "lang")
+    os.makedirs(lang_dst_dir, exist_ok=True)
+
+    en_us_legacy: dict[str, str] = {}
+    lang_count = 0
+    for fname in sorted(os.listdir(lang_src_dir)):
+        if not fname.endswith(".lang"):
+            continue
+        parsed = parse_lang(os.path.join(lang_src_dir, fname))
+        lang_code = fname[:-5].lower()
+        if lang_code == "en_us":
+            en_us_legacy = parsed
+        with open(os.path.join(lang_dst_dir, f"{lang_code}.json"), "w", encoding="utf-8") as out:
+            json.dump(parsed, out, ensure_ascii=False, indent=2)
+        lang_count += 1
+
+    # Augment en_us.json with clean 1.21.1 block/item/fluid/tab keys sourced from en_us.lang
+    en_us_path = os.path.join(lang_dst_dir, "en_us.json")
+    en_us_121 = dict(en_us_legacy)
+
+    def legacy_or(key: str, fallback: str) -> str:
+        return en_us_legacy.get(key, fallback)
+
+    en_us_121.update({
+        "itemGroup.galacticraftcore.blocks": "Galacticraft Blocks",
+        "itemGroup.galacticraftcore.items": "Galacticraft Items",
+        "fluid_type.galacticraftcore.oil": legacy_or("tile.oil.name", "Crude Oil"),
+        "fluid_type.galacticraftcore.fuel": legacy_or("tile.fuel.name", "Fuel"),
+        "fluid_type.galacticraftcore.oxygen_gas": "Oxygen Gas",
+        "fluid_type.galacticraftcore.hydrogen_gas": "Hydrogen Gas",
+
+        # Phase 1 Blocks
+        "block.galacticraftcore.deco_block_0": legacy_or("tile.basic_block_core.deco_block_0.name", "Tin Decoration Block"),
+        "block.galacticraftcore.deco_block_1": legacy_or("tile.basic_block_core.deco_block_1.name", "Tin Wall Block"),
+        "block.galacticraftcore.ore_copper_gc": legacy_or("tile.basic_block_core.ore_copper_gc.name", "Copper Ore"),
+        "block.galacticraftcore.ore_tin_gc": legacy_or("tile.basic_block_core.ore_tin_gc.name", "Tin Ore"),
+        "block.galacticraftcore.ore_aluminum_gc": legacy_or("tile.basic_block_core.ore_aluminum_gc.name", "Aluminum Ore"),
+        "block.galacticraftcore.ore_silicon": legacy_or("tile.basic_block_core.ore_silicon.name", "Silicon Ore"),
+        "block.galacticraftcore.block_copper_gc": legacy_or("tile.basic_block_core.block_copper_gc.name", "Copper Block"),
+        "block.galacticraftcore.block_tin_gc": legacy_or("tile.basic_block_core.block_tin_gc.name", "Block of Tin"),
+        "block.galacticraftcore.block_aluminum_gc": legacy_or("tile.basic_block_core.block_aluminum_gc.name", "Aluminum Block"),
+        "block.galacticraftcore.block_meteoric_iron_gc": legacy_or("tile.basic_block_core.block_meteoric_iron_gc.name", "Solid Meteoric Iron"),
+        "block.galacticraftcore.block_silicon_gc": legacy_or("tile.basic_block_core.block_silicon_gc.name", "Silicon Block"),
+        "block.galacticraftcore.tin_stairs_1": legacy_or("tile.tin_stairs_1.name", "Tin Decoration Stairs"),
+        "block.galacticraftcore.tin_stairs_2": legacy_or("tile.tin_stairs_2.name", "Tin Decoration Stairs"),
+        "block.galacticraftcore.tin_slab_1": legacy_or("tile.slab_gc_half.tin_slab_1.name", "Tin Decoration Slab"),
+        "block.galacticraftcore.tin_slab_2": legacy_or("tile.slab_gc_half.tin_slab_2.name", "Tin Decoration Slab"),
+        "block.galacticraftcore.tin_wall_1": legacy_or("tile.wall_gc.tin.name", "Tin Decoration Wall"),
+        "block.galacticraftcore.tin_wall_2": legacy_or("tile.wall_gc.tin.name", "Tin Decoration Wall"),
+        "block.galacticraftcore.space_glass_clear": legacy_or("tile.space_glass_clear.name", "Vacuum Glass (Clear)"),
+        "block.galacticraftcore.space_glass_vanilla": legacy_or("tile.space_glass_vanilla.name", "Vacuum Glass"),
+        "block.galacticraftcore.space_glass_strong": legacy_or("tile.space_glass_strong.name", "Vacuum Glass (Strong)"),
+        "block.galacticraftcore.space_glass_clear_tin": "Vacuum Glass (Clear, Tin)",
+        "block.galacticraftcore.space_glass_vanilla_tin": "Vacuum Glass (Tin)",
+        "block.galacticraftcore.space_glass_strong_tin": "Vacuum Glass (Strong, Tin)",
+        "block.galacticraftcore.glowstone_torch": legacy_or("tile.glowstone_torch.name", "Glowstone Torch"),
+        "block.galacticraftcore.glowstone_wall_torch": legacy_or("tile.glowstone_torch.name", "Glowstone Torch"),
+        "block.galacticraftcore.cheese_block": legacy_or("tile.cheese.name", "Block of Cheese"),
+        "block.galacticraftcore.fallen_meteor": legacy_or("tile.fallen_meteor.name", "Fallen Meteor"),
+        "block.galacticraftcore.oil": legacy_or("tile.oil.name", "Crude Oil"),
+        "block.galacticraftcore.fuel": legacy_or("tile.fuel.name", "Fuel"),
+
+        # Phase 1 Items
+        "item.galacticraftcore.bucket_oil": legacy_or("item.bucket_oil.name", "Oil Bucket"),
+        "item.galacticraftcore.bucket_fuel": legacy_or("item.bucket_fuel.name", "Fuel Bucket"),
+        "item.galacticraftcore.solar_module_0": legacy_or("item.basic_item.solar_module_0.name", "Single Solar Module"),
+        "item.galacticraftcore.solar_module_1": legacy_or("item.basic_item.solar_module_1.name", "Full Solar Panel"),
+        "item.galacticraftcore.raw_silicon": legacy_or("item.basic_item.raw_silicon.name", "Raw Silicon"),
+        "item.galacticraftcore.ingot_copper": legacy_or("item.basic_item.ingot_copper.name", "Copper Ingot"),
+        "item.galacticraftcore.ingot_tin": legacy_or("item.basic_item.ingot_tin.name", "Tin Ingot"),
+        "item.galacticraftcore.ingot_aluminum": legacy_or("item.basic_item.ingot_aluminum.name", "Aluminum Ingot"),
+        "item.galacticraftcore.compressed_copper": legacy_or("item.basic_item.compressed_copper.name", "Compressed Copper"),
+        "item.galacticraftcore.compressed_tin": legacy_or("item.basic_item.compressed_tin.name", "Compressed Tin"),
+        "item.galacticraftcore.compressed_aluminum": legacy_or("item.basic_item.compressed_aluminum.name", "Compressed Aluminum"),
+        "item.galacticraftcore.compressed_steel": legacy_or("item.basic_item.compressed_steel.name", "Compressed Steel"),
+        "item.galacticraftcore.compressed_bronze": legacy_or("item.basic_item.compressed_bronze.name", "Compressed Bronze"),
+        "item.galacticraftcore.compressed_iron": legacy_or("item.basic_item.compressed_iron.name", "Compressed Iron"),
+        "item.galacticraftcore.wafer_solar": legacy_or("item.basic_item.wafer_solar.name", "Blue Solar Wafer"),
+        "item.galacticraftcore.wafer_basic": legacy_or("item.basic_item.wafer_basic.name", "Basic Wafer"),
+        "item.galacticraftcore.wafer_advanced": legacy_or("item.basic_item.wafer_advanced.name", "Advanced Wafer"),
+        "item.galacticraftcore.dehydrated_apple": legacy_or("item.basic_item.dehydrated_apple.name", "Dehydrated Apples"),
+        "item.galacticraftcore.dehydrated_carrot": legacy_or("item.basic_item.dehydrated_carrot.name", "Dehydrated Carrots"),
+        "item.galacticraftcore.dehydrated_melon": legacy_or("item.basic_item.dehydrated_melon.name", "Dehydrated Melons"),
+        "item.galacticraftcore.dehydrated_potato": legacy_or("item.basic_item.dehydrated_potato.name", "Dehydrated Potatoes"),
+        "item.galacticraftcore.frequency_module": legacy_or("item.basic_item.frequency_module.name", "Frequency Module"),
+        "item.galacticraftcore.ambient_thermal_controller": legacy_or("item.basic_item.ambient_thermal_controller.name", "Ambient Thermal Controller"),
+        "item.galacticraftcore.meteoric_iron_raw": legacy_or("item.meteoric_iron_raw.name", "Raw Meteoric Iron"),
+        "item.galacticraftcore.meteoric_iron_ingot": legacy_or("item.meteoric_iron_ingot.name", "Meteoric Iron Ingot"),
+        "item.galacticraftcore.compressed_meteoric_iron": legacy_or("item.compressed_meteoric_iron.name", "Compressed Meteoric Iron"),
+        "item.galacticraftcore.meteor_chunk": legacy_or("item.meteor_chunk.name", "Throwable Meteor Chunk"),
+        "item.galacticraftcore.meteor_chunk_hot": legacy_or("item.meteor_chunk_hot.name", "Hot Meteor Chunk"),
+        "item.galacticraftcore.cheese_curd": legacy_or("item.cheese_curd.name", "Cheese Curd"),
+        "item.galacticraftcore.cheese_slice": legacy_or("item.food.cheese_slice.name", "Cheese Slice"),
+        "item.galacticraftcore.canister_tin": legacy_or("item.canister.tin.name", "Tin Canister"),
+        "item.galacticraftcore.canister_copper": legacy_or("item.canister.copper.name", "Copper Canister"),
+        "item.galacticraftcore.oil_canister": legacy_or("item.oil_canister.name", "Filled Oil Canister"),
+        "item.galacticraftcore.fuel_canister": legacy_or("item.fuel_canister.name", "Filled Fuel Canister"),
+        "item.galacticraftcore.canvas": legacy_or("item.canvas.name", "Canvas"),
+        "item.galacticraftcore.flag_pole": legacy_or("item.steel_pole.name", "Steel Pole"),
+        "item.galacticraftcore.wrench": legacy_or("item.standard_wrench.name", "Standard Wrench"),
+        "item.galacticraftcore.air_vent": legacy_or("item.air_vent.name", "Air Vent"),
+        "item.galacticraftcore.air_fan": legacy_or("item.air_fan.name", "Air Fan"),
+        "item.galacticraftcore.prelaunch_checklist": legacy_or("item.prelaunch_checklist.name", "Pre-Launch Checklist"),
+        "item.galacticraftcore.buggy_wheel": legacy_or("item.buggymat.wheel.name", "Buggy Wheel"),
+        "item.galacticraftcore.buggy_seat": legacy_or("item.buggymat.seat.name", "Buggy Seat"),
+        "item.galacticraftcore.buggy_storage": legacy_or("item.buggymat.storage.name", "Buggy Storage Box"),
+        "item.galacticraftcore.steel_pickaxe": legacy_or("item.steel_pickaxe.name", "Heavy Duty Pickaxe"),
+        "item.galacticraftcore.steel_axe": legacy_or("item.steel_axe.name", "Heavy Duty Axe"),
+        "item.galacticraftcore.steel_shovel": legacy_or("item.steel_shovel.name", "Heavy Duty Shovel"),
+        "item.galacticraftcore.steel_hoe": legacy_or("item.steel_hoe.name", "Heavy Duty Hoe"),
+        "item.galacticraftcore.steel_sword": legacy_or("item.steel_sword.name", "Heavy Duty Sword"),
+        "item.galacticraftcore.steel_helmet": legacy_or("item.steel_helmet.name", "Heavy Duty Helmet"),
+        "item.galacticraftcore.steel_chestplate": legacy_or("item.steel_chestplate.name", "Heavy Duty Chestplate"),
+        "item.galacticraftcore.steel_leggings": legacy_or("item.steel_leggings.name", "Heavy Duty Leggings"),
+        "item.galacticraftcore.steel_boots": legacy_or("item.steel_boots.name", "Heavy Duty Boots"),
+    })
+
+    with open(en_us_path, "w", encoding="utf-8") as out:
+        json.dump(en_us_121, out, ensure_ascii=False, indent=2)
+
+    print(
+        f"Migrated: {block_tex_count} block textures/meta, "
+        f"{item_tex_count} item textures/meta, {obj_count} obj/mtl models, {lang_count} lang files"
+    )
+
+
+if __name__ == "__main__":
+    main()
