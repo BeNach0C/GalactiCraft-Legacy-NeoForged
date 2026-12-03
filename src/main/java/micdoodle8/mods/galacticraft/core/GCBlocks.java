@@ -14,12 +14,14 @@ import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockControllerBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockSealBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.DungeonSpawnerBlock;
 import micdoodle8.mods.galacticraft.core.blocks.LandingPadBlock;
 import micdoodle8.mods.galacticraft.core.blocks.NasaWorkbenchBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.SpaceStationBaseBlock;
 import micdoodle8.mods.galacticraft.core.blocks.SpinThrusterBlock;
+import micdoodle8.mods.galacticraft.core.blocks.TreasureChestBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
@@ -417,6 +419,22 @@ public final class GCBlocks {
                     GCBlockEntities.SPACE_STATION_BASE));
     public static final DeferredBlock<SpinThrusterBlock> SPIN_THRUSTER = registerBlock("spin_thruster",
             () -> new SpinThrusterBlock(machineProps()));
+
+    // Phase 6 Moon Dungeon Blocks
+    public static final DeferredBlock<TreasureChestBlock> TREASURE_CHEST_T1 = registerBlock("treasure_chest_t1",
+            () -> new TreasureChestBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .sound(SoundType.METAL)
+                    .strength(4.0F, 12.0F)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops(),
+                    GCBlockEntities.TREASURE_CHEST_T1));
+    public static final DeferredBlock<DungeonSpawnerBlock> DUNGEON_SPAWNER = registerBlock("dungeon_spawner",
+            () -> new DungeonSpawnerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .sound(SoundType.STONE)
+                    .strength(-1.0F, 3600000.0F),
+                    GCBlockEntities.DUNGEON_SPAWNER));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

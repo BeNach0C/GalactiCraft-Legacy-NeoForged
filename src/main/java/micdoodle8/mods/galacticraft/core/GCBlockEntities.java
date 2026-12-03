@@ -11,6 +11,7 @@ import micdoodle8.mods.galacticraft.core.tile.AirLockControllerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.DungeonSpawnerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
@@ -29,6 +30,7 @@ import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SpaceStationBaseBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.TreasureChestBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -176,6 +178,16 @@ public final class GCBlockEntities {
             BLOCK_ENTITIES.register("space_station_base", () -> BlockEntityType.Builder.of(
                     (pos, state) -> new SpaceStationBaseBlockEntity(GCBlockEntities.SPACE_STATION_BASE.get(), pos, state),
                     GCBlocks.SPACE_STATION_BASE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TreasureChestBlockEntity>> TREASURE_CHEST_T1 =
+            BLOCK_ENTITIES.register("treasure_chest_t1", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new TreasureChestBlockEntity(GCBlockEntities.TREASURE_CHEST_T1.get(), pos, state),
+                    GCBlocks.TREASURE_CHEST_T1.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DungeonSpawnerBlockEntity>> DUNGEON_SPAWNER =
+            BLOCK_ENTITIES.register("dungeon_spawner", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new DungeonSpawnerBlockEntity(GCBlockEntities.DUNGEON_SPAWNER.get(), pos, state),
+                    GCBlocks.DUNGEON_SPAWNER.get()).build(null));
 
     private GCBlockEntities() {
     }

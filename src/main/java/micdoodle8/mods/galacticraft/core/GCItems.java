@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.items.BatteryItem;
 import micdoodle8.mods.galacticraft.core.items.BuggyItem;
+import micdoodle8.mods.galacticraft.core.items.DungeonFinderItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem;
 import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
@@ -197,8 +198,8 @@ public final class GCItems {
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> DUNGEON_KEY_T1 = registerItem("dungeon_key_t1",
             () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> DUNGEON_FINDER = registerItem("dungeon_finder",
-            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<DungeonFinderItem> DUNGEON_FINDER = registerItem("dungeon_finder",
+            () -> new DungeonFinderItem(new Item.Properties()));
     public static final DeferredItem<Item> CHEESEBURGER = registerItem("cheeseburger",
             () -> new Item(new Item.Properties().food(CHEESEBURGER_FOOD)));
     public static final DeferredItem<RocketItem> ROCKET_T1 = registerItem("rocket_t1",
