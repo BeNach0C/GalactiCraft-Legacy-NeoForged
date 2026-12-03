@@ -187,6 +187,7 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
                         ItemStack stack = this.buildDropStack();
                         serverPlayer.stopRiding();
                         serverPlayer.getInventory().placeItemBackInInventory(stack);
+                        GCNetwork.syncStationsToPlayer(serverPlayer);
                         PacketDistributor.sendToPlayer(serverPlayer, new GCNetwork.OpenCelestialScreenPayload());
                     }
                     this.discard();

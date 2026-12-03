@@ -32,6 +32,7 @@ import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
 import micdoodle8.mods.galacticraft.core.client.render.BuggyRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.LanderRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
+import micdoodle8.mods.galacticraft.core.client.render.OrbitDimensionEffects;
 import micdoodle8.mods.galacticraft.core.client.render.RocketRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
@@ -71,6 +72,7 @@ public final class GCClientEvents {
     @SubscribeEvent
     public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Constants.rl("moon"), new MoonDimensionEffects());
+        event.register(Constants.rl("overworld_orbit"), new OrbitDimensionEffects());
     }
 
     @SubscribeEvent

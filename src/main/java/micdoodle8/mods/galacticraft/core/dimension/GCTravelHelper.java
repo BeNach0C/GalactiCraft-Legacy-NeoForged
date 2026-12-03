@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.dimension;
 
 import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
+import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -63,6 +64,35 @@ public final class GCTravelHelper {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false));
         }
         player.resetFallDistance();
+        return true;
+    }
+
+    public static boolean travelToStation(ServerPlayer player, int stationId) {
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return false;
+        }
+        ServerLevel orbitLevel = server.getLevel(GCDimensions.OVERWORLD_ORBIT);
+        if (orbitLevel == null) {
+            return false;
+        }
+        SpaceStationData data = SpaceStationData.get(server);
+        SpaceStationData.StationEntry entry = data.getById(stationId);
+        if (entry == null || !entry.canAccess(player)) {
+            return false;
+        }
+        SpaceStationGenerator.generateIfNeeded(orbitLevel, data, entry);
+        BlockPos dest = entry.center().above(2);
+        player.stopRiding();
+        player.changeDimension(new DimensionTransition(
+                orbitLevel,
+                new Vec3(dest.getX() + 0.5, dest.getY(), dest.getZ() + 0.5),
+                Vec3.ZERO,
+                player.getYRot(),
+                player.getXRot(),
+                DimensionTransition.DO_NOTHING));
+        player.resetFallDistance();
+        GCNetwork.syncStationsToPlayer(player);
         return true;
     }
 }

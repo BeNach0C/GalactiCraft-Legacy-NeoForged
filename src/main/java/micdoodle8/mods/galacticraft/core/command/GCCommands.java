@@ -8,12 +8,16 @@
 package micdoodle8.mods.galacticraft.core.command;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.core.dimension.GCTravelHelper;
+import micdoodle8.mods.galacticraft.core.dimension.SpaceStationData;
+import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,10 +35,23 @@ public final class GCCommands {
         dispatcher.register(Commands.literal("gcplanet")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("moon").executes(ctx -> teleport(ctx.getSource(), GCDimensions.MOON, "Moon")))
-                .then(Commands.literal("overworld").executes(ctx -> teleport(ctx.getSource(), Level.OVERWORLD, "Overworld"))));
+                .then(Commands.literal("overworld").executes(ctx -> teleport(ctx.getSource(), Level.OVERWORLD, "Overworld")))
+                .then(Commands.literal("orbit").executes(ctx -> teleportToOrbit(ctx.getSource()))));
+
+        dispatcher.register(Commands.literal("ssinvite")
+                .then(Commands.argument("player", StringArgumentType.word())
+                        .executes(ctx -> invite(ctx.getSource(), StringArgumentType.getString(ctx, "player")))));
+
+        dispatcher.register(Commands.literal("ssuninvite")
+                .then(Commands.argument("player", StringArgumentType.word())
+                        .executes(ctx -> uninvite(ctx.getSource(), StringArgumentType.getString(ctx, "player")))));
+
+        dispatcher.register(Commands.literal("ssrename")
+                .then(Commands.argument("name", StringArgumentType.greedyString())
+                        .executes(ctx -> rename(ctx.getSource(), StringArgumentType.getString(ctx, "name")))));
     }
 
-    private static int teleport(CommandSourceStack source, net.minecraft.resources.ResourceKey<Level> target, String name) {
+    private static int teleport(CommandSourceStack source, ResourceKey<Level> target, String name) {
         if (!(source.getEntity() instanceof ServerPlayer player)) {
             source.sendFailure(Component.literal("Must be a player"));
             return 0;
@@ -45,5 +62,81 @@ public final class GCCommands {
         }
         source.sendFailure(Component.literal("Dimension unavailable: " + name));
         return 0;
+    }
+
+    private static int teleportToOrbit(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || player.getServer() == null) {
+            source.sendFailure(Component.literal("Must be a player"));
+            return 0;
+        }
+        SpaceStationData data = SpaceStationData.get(player.getServer());
+        SpaceStationData.StationEntry entry = data.findOwnedStation(player.getUUID());
+        if (entry == null) {
+            entry = data.createStation(player);
+        }
+        if (GCTravelHelper.travelToStation(player, entry.id())) {
+            String stationName = entry.stationName();
+            source.sendSuccess(() -> Component.literal("Traveled to " + stationName), true);
+            return 1;
+        }
+        source.sendFailure(Component.literal("Orbit dimension unavailable"));
+        return 0;
+    }
+
+    private static int invite(CommandSourceStack source, String targetName) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || player.getServer() == null) {
+            source.sendFailure(Component.literal("Must be a player"));
+            return 0;
+        }
+        SpaceStationData data = SpaceStationData.get(player.getServer());
+        SpaceStationData.StationEntry owned = data.findOwnedStation(player.getUUID());
+        if (owned == null) {
+            source.sendFailure(Component.literal("You do not own a Space Station."));
+            return 0;
+        }
+        data.invitePlayer(owned.id(), targetName);
+        ServerPlayer invited = player.getServer().getPlayerList().getPlayerByName(targetName);
+        if (invited != null) {
+            GCNetwork.syncStationsToPlayer(invited);
+        }
+        source.sendSuccess(() -> Component.literal("Invited " + targetName + " to " + owned.stationName()), false);
+        return 1;
+    }
+
+    private static int uninvite(CommandSourceStack source, String targetName) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || player.getServer() == null) {
+            source.sendFailure(Component.literal("Must be a player"));
+            return 0;
+        }
+        SpaceStationData data = SpaceStationData.get(player.getServer());
+        SpaceStationData.StationEntry owned = data.findOwnedStation(player.getUUID());
+        if (owned == null) {
+            source.sendFailure(Component.literal("You do not own a Space Station."));
+            return 0;
+        }
+        data.uninvitePlayer(owned.id(), targetName);
+        ServerPlayer removed = player.getServer().getPlayerList().getPlayerByName(targetName);
+        if (removed != null) {
+            GCNetwork.syncStationsToPlayer(removed);
+        }
+        source.sendSuccess(() -> Component.literal("Removed " + targetName + " from " + owned.stationName()), false);
+        return 1;
+    }
+
+    private static int rename(CommandSourceStack source, String name) {
+        if (!(source.getEntity() instanceof ServerPlayer player) || player.getServer() == null) {
+            source.sendFailure(Component.literal("Must be a player"));
+            return 0;
+        }
+        SpaceStationData data = SpaceStationData.get(player.getServer());
+        SpaceStationData.StationEntry owned = data.findOwnedStation(player.getUUID());
+        if (owned == null) {
+            source.sendFailure(Component.literal("You do not own a Space Station."));
+            return 0;
+        }
+        data.renameStation(owned.id(), name);
+        GCNetwork.syncStationsToPlayer(player);
+        source.sendSuccess(() -> Component.literal("Renamed Space Station to " + name), false);
+        return 1;
     }
 }
