@@ -5,6 +5,7 @@ A faithful port/remake of **Galacticraft Legacy (MC 1.12.2 / Forge 4.0.7)** targ
 ## Build & Run
 
 Ensure OpenJDK 21 is installed at `/usr/lib/jvm/java-21-openjdk-amd64` (configured in `gradle.properties`).
+The Gradle daemon is kept enabled (`org.gradle.daemon=true`) for fast `./gradlew compileJava` verification loops with `local-coder` — avoid passing `--no-daemon`.
 
 ```bash
 # Compile & package mod jar
