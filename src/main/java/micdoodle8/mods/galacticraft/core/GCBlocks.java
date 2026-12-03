@@ -18,6 +18,8 @@ import micdoodle8.mods.galacticraft.core.blocks.LandingPadBlock;
 import micdoodle8.mods.galacticraft.core.blocks.NasaWorkbenchBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
+import micdoodle8.mods.galacticraft.core.blocks.SpaceStationBaseBlock;
+import micdoodle8.mods.galacticraft.core.blocks.SpinThrusterBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
@@ -404,6 +406,17 @@ public final class GCBlocks {
                     LandingPadBlock.PadType.BUGGY, GCBlockEntities.LANDING_PAD));
     public static final DeferredBlock<NasaWorkbenchBlock> NASA_WORKBENCH = registerBlock("nasa_workbench",
             () -> new NasaWorkbenchBlock(machineProps(), GCBlockEntities.NASA_WORKBENCH));
+
+    // Phase 5 Space Station Blocks
+    public static final DeferredBlock<SpaceStationBaseBlock> SPACE_STATION_BASE = registerBlock("space_station_base",
+            () -> new SpaceStationBaseBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .sound(SoundType.METAL)
+                    .strength(50.0F, 2000.0F)
+                    .requiresCorrectToolForDrops(),
+                    GCBlockEntities.SPACE_STATION_BASE));
+    public static final DeferredBlock<SpinThrusterBlock> SPIN_THRUSTER = registerBlock("spin_thruster",
+            () -> new SpinThrusterBlock(machineProps()));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
