@@ -73,13 +73,27 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GCBlocks.CIRCUIT_FABRICATOR.get());
         dropSelf(GCBlocks.REFINERY.get());
         dropSelf(GCBlocks.FUEL_LOADER.get());
+
+        dropSelf(GCBlocks.OXYGEN_PIPE.get());
+        dropSelf(GCBlocks.OXYGEN_PIPE_PULL.get());
+        dropSelf(GCBlocks.OXYGEN_COLLECTOR.get());
+        dropSelf(GCBlocks.OXYGEN_STORAGE_MODULE.get());
+        dropSelf(GCBlocks.OXYGEN_COMPRESSOR.get());
+        dropSelf(GCBlocks.OXYGEN_DECOMPRESSOR.get());
+        dropSelf(GCBlocks.OXYGEN_DISTRIBUTOR.get());
+        dropSelf(GCBlocks.OXYGEN_SEALER.get());
+        dropSelf(GCBlocks.OXYGEN_DETECTOR.get());
+        dropSelf(GCBlocks.AIR_LOCK_FRAME.get());
+        dropSelf(GCBlocks.AIR_LOCK_CONTROLLER.get());
     }
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
         return GCBlocks.BLOCKS.getEntries().stream()
                 .map(DeferredHolder::get)
-                .filter(block -> !(block instanceof LiquidBlock) && block != GCBlocks.GLOWSTONE_WALL_TORCH.get())
+                .filter(block -> !(block instanceof LiquidBlock)
+                        && block != GCBlocks.GLOWSTONE_WALL_TORCH.get()
+                        && block != GCBlocks.AIR_LOCK_SEAL.get())
                 .collect(Collectors.toList());
     }
 }

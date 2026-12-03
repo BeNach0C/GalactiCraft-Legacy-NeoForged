@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:air_lock_frame"
+    },
+    {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:air_lock_controller"
+  }
+}

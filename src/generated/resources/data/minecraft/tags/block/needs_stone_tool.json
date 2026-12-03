@@ -27,6 +27,15 @@
     "galacticraftcore:electric_arc_furnace",
     "galacticraftcore:circuit_fabricator",
     "galacticraftcore:refinery",
-    "galacticraftcore:fuel_loader"
+    "galacticraftcore:fuel_loader",
+    "galacticraftcore:oxygen_collector",
+    "galacticraftcore:oxygen_storage_module",
+    "galacticraftcore:oxygen_compressor",
+    "galacticraftcore:oxygen_decompressor",
+    "galacticraftcore:oxygen_distributor",
+    "galacticraftcore:oxygen_sealer",
+    "galacticraftcore:oxygen_detector",
+    "galacticraftcore:air_lock_frame",
+    "galacticraftcore:air_lock_controller"
   ]
 }

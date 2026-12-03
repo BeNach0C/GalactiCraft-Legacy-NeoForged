@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "C": {
+      "item": "galacticraftcore:oxygen_concentrator"
+    },
+    "F": {
+      "item": "galacticraftcore:air_fan"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "V": {
+      "item": "galacticraftcore:air_vent"
+    }
+  },
+  "pattern": [
+    "AFA",
+    "VCV",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_sealer"
+  }
+}

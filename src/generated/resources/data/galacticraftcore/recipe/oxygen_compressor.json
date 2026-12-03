@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "B": {
+      "item": "galacticraftcore:oxygen_tank_light"
+    },
+    "C": {
+      "item": "galacticraftcore:oxygen_concentrator"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "ACA",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_compressor"
+  }
+}

@@ -76,5 +76,27 @@ public class GCItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.CHEST_ARMOR).add(GCItems.STEEL_CHESTPLATE.get());
         tag(ItemTags.LEG_ARMOR).add(GCItems.STEEL_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR).add(GCItems.STEEL_BOOTS.get());
+
+        tag(GCTags.Items.OXYGEN_TANKS).add(
+                GCItems.OXYGEN_TANK_LIGHT.get(),
+                GCItems.OXYGEN_TANK_MEDIUM.get(),
+                GCItems.OXYGEN_TANK_HEAVY.get());
+        tag(GCTags.Items.PARACHUTES).add(
+                GCItems.PARACHUTE_PLAIN.get(),
+                GCItems.PARACHUTE_BLACK.get(),
+                GCItems.PARACHUTE_BLUE.get(),
+                GCItems.PARACHUTE_BROWN.get(),
+                GCItems.PARACHUTE_DARKBLUE.get(),
+                GCItems.PARACHUTE_DARKGRAY.get(),
+                GCItems.PARACHUTE_DARKGREEN.get(),
+                GCItems.PARACHUTE_GRAY.get(),
+                GCItems.PARACHUTE_LIME.get(),
+                GCItems.PARACHUTE_MAGENTA.get(),
+                GCItems.PARACHUTE_ORANGE.get(),
+                GCItems.PARACHUTE_PINK.get(),
+                GCItems.PARACHUTE_PURPLE.get(),
+                GCItems.PARACHUTE_RED.get(),
+                GCItems.PARACHUTE_TEAL.get(),
+                GCItems.PARACHUTE_YELLOW.get());
     }
 }

@@ -364,6 +364,183 @@ public class GCRecipeProvider extends RecipeProvider {
                 .define('W', GCItems.WAFER_BASIC.get())
                 .unlockedBy("has_wafer_basic", has(GCItems.WAFER_BASIC.get()))
                 .save(output);
+
+        phase3OxygenRecipes(output);
+    }
+
+    private void phase3OxygenRecipes(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_PIPE.get(), 6)
+                .pattern("GGG")
+                .pattern("   ")
+                .pattern("GGG")
+                .define('G', Tags.Items.GLASS_PANES)
+                .unlockedBy("has_glass_pane", has(Tags.Items.GLASS_PANES))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, GCBlocks.OXYGEN_PIPE_PULL.get())
+                .requires(GCBlocks.OXYGEN_PIPE.get())
+                .requires(GCItems.AIR_FAN.get())
+                .unlockedBy("has_oxygen_pipe", has(GCBlocks.OXYGEN_PIPE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.OXYGEN_MASK.get())
+                .pattern("GGG")
+                .pattern("GHG")
+                .pattern("GGG")
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('H', Items.IRON_HELMET)
+                .unlockedBy("has_iron_helmet", has(Items.IRON_HELMET))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.OXYGEN_CONCENTRATOR.get())
+                .pattern("STS")
+                .pattern("TVT")
+                .pattern("SCS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('T', GCTags.Items.PLATES_TIN)
+                .define('V', GCItems.AIR_VENT.get())
+                .define('C', GCItems.CANISTER_TIN.get())
+                .unlockedBy("has_air_vent", has(GCItems.AIR_VENT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.OXYGEN_GEAR.get())
+                .pattern(" P ")
+                .pattern("PPP")
+                .pattern("PCP")
+                .define('P', GCBlocks.OXYGEN_PIPE.get())
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.OXYGEN_TANK_LIGHT.get())
+                .pattern("C  ")
+                .pattern("T  ")
+                .define('C', GCTags.Items.PLATES_COPPER)
+                .define('T', GCItems.CANISTER_TIN.get())
+                .unlockedBy("has_canister_tin", has(GCItems.CANISTER_TIN.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.OXYGEN_TANK_MEDIUM.get())
+                .pattern("TT ")
+                .pattern("SS ")
+                .pattern("TT ")
+                .define('T', GCItems.OXYGEN_TANK_LIGHT.get())
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .unlockedBy("has_oxygen_tank_light", has(GCItems.OXYGEN_TANK_LIGHT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.OXYGEN_TANK_HEAVY.get())
+                .pattern("TT ")
+                .pattern("SS ")
+                .pattern("TT ")
+                .define('T', GCItems.OXYGEN_TANK_MEDIUM.get())
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .unlockedBy("has_oxygen_tank_medium", has(GCItems.OXYGEN_TANK_MEDIUM.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.PARACHUTE_PLAIN.get())
+                .pattern("CCC")
+                .pattern("S S")
+                .pattern(" S ")
+                .define('C', GCItems.CANVAS.get())
+                .define('S', Tags.Items.STRINGS)
+                .unlockedBy("has_canvas", has(GCItems.CANVAS.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_COLLECTOR.get())
+                .pattern("SSS")
+                .pattern("FVC")
+                .pattern("ATA")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('F', GCItems.AIR_FAN.get())
+                .define('V', GCItems.AIR_VENT.get())
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('T', GCTags.Items.PLATES_TIN)
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_COMPRESSOR.get())
+                .pattern("SAS")
+                .pattern("ACA")
+                .pattern("SBS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .define('B', GCItems.OXYGEN_TANK_LIGHT.get())
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_DECOMPRESSOR.get())
+                .pattern("SFS")
+                .pattern("ACA")
+                .pattern("SBS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('F', GCItems.AIR_FAN.get())
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .define('B', Items.REDSTONE_TORCH)
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_STORAGE_MODULE.get())
+                .pattern("SSS")
+                .pattern("TTT")
+                .pattern("SSS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('T', GCItems.OXYGEN_TANK_HEAVY.get())
+                .unlockedBy("has_oxygen_tank_heavy", has(GCItems.OXYGEN_TANK_HEAVY.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_DISTRIBUTOR.get())
+                .pattern("SFS")
+                .pattern("VCV")
+                .pattern("SFS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('F', GCItems.AIR_FAN.get())
+                .define('V', GCItems.AIR_VENT.get())
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.OXYGEN_SEALER.get())
+                .pattern("AFA")
+                .pattern("VCV")
+                .pattern("SSS")
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('F', GCItems.AIR_FAN.get())
+                .define('V', GCItems.AIR_VENT.get())
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, GCBlocks.OXYGEN_DETECTOR.get())
+                .pattern("SSS")
+                .pattern("SRS")
+                .pattern("TVT")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('T', GCTags.Items.PLATES_TIN)
+                .define('V', GCItems.AIR_VENT.get())
+                .unlockedBy("has_air_vent", has(GCItems.AIR_VENT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, GCBlocks.AIR_LOCK_FRAME.get(), 4)
+                .pattern("AAA")
+                .pattern("SCS")
+                .pattern("AAA")
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('C', GCItems.OXYGEN_CONCENTRATOR.get())
+                .unlockedBy("has_oxygen_concentrator", has(GCItems.OXYGEN_CONCENTRATOR.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, GCBlocks.AIR_LOCK_CONTROLLER.get())
+                .requires(GCBlocks.AIR_LOCK_FRAME.get())
+                .requires(GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_air_lock_frame", has(GCBlocks.AIR_LOCK_FRAME.get()))
+                .save(output);
     }
 
     private void compressorRecipes(RecipeOutput output) {

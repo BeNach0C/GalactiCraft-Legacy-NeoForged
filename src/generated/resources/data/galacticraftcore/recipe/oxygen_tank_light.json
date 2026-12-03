@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "T": {
+      "item": "galacticraftcore:canister_tin"
+    }
+  },
+  "pattern": [
+    "C  ",
+    "T  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_tank_light"
+  }
+}

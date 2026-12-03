@@ -29,5 +29,6 @@ public class GCFluidTagsProvider extends FluidTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         tag(GCTags.Fluids.OIL).add(GCFluids.OIL_STILL.get(), GCFluids.OIL_FLOWING.get());
         tag(GCTags.Fluids.FUEL).add(GCFluids.FUEL_STILL.get(), GCFluids.FUEL_FLOWING.get());
+        tag(GCTags.Fluids.OXYGEN).add(GCFluids.OXYGEN_GAS.get());
     }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_air_vent": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:air_vent"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:oxygen_detector"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_air_vent"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:oxygen_detector"
+    ]
+  }
+}

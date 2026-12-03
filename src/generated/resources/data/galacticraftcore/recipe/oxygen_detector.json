@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "V": {
+      "item": "galacticraftcore:air_vent"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SRS",
+    "TVT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_detector"
+  }
+}

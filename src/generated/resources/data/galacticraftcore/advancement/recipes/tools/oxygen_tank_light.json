@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_canister_tin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:canister_tin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:oxygen_tank_light"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_canister_tin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:oxygen_tank_light"
+    ]
+  }
+}

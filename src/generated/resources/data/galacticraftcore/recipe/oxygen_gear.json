@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "galacticraftcore:oxygen_concentrator"
+    },
+    "P": {
+      "item": "galacticraftcore:oxygen_pipe"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PPP",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_gear"
+  }
+}
