@@ -18,7 +18,11 @@ public final class ClientScreenOpener {
     }
 
     public static void openCelestialScreen() {
-        Minecraft.getInstance().setScreen(new CelestialSelectionScreen());
+        openCelestialScreen(1);
+    }
+
+    public static void openCelestialScreen(int rocketTier) {
+        Minecraft.getInstance().setScreen(new CelestialSelectionScreen(rocketTier));
     }
 
     public static void refreshCelestialScreen() {

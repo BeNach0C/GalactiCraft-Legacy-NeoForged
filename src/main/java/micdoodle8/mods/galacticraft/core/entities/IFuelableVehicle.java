@@ -20,4 +20,8 @@ public interface IFuelableVehicle {
     default boolean triggerLaunch() {
         return false;
     }
+
+    default boolean canLaunch() {
+        return false;
+    }
 }

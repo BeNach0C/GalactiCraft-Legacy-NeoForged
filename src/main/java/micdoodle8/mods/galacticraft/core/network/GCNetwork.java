@@ -19,8 +19,8 @@ import micdoodle8.mods.galacticraft.core.client.ClientScreenOpener;
 import micdoodle8.mods.galacticraft.core.dimension.GCTravelHelper;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationData;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationRecipe;
+import micdoodle8.mods.galacticraft.core.entities.IFuelableVehicle;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
-import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -102,11 +102,12 @@ public final class GCNetwork {
         }
     }
 
-    public record OpenCelestialScreenPayload() implements CustomPacketPayload {
+    public record OpenCelestialScreenPayload(int rocketTier) implements CustomPacketPayload {
         public static final Type<OpenCelestialScreenPayload> TYPE =
                 new Type<>(Constants.rl("open_celestial_screen"));
-        public static final StreamCodec<ByteBuf, OpenCelestialScreenPayload> STREAM_CODEC =
-                StreamCodec.unit(new OpenCelestialScreenPayload());
+        public static final StreamCodec<ByteBuf, OpenCelestialScreenPayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, OpenCelestialScreenPayload::rocketTier,
+                OpenCelestialScreenPayload::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -114,11 +115,12 @@ public final class GCNetwork {
         }
     }
 
-    public record TravelToBodyPayload(ResourceLocation bodyId) implements CustomPacketPayload {
+    public record TravelToBodyPayload(ResourceLocation bodyId, int rocketTier) implements CustomPacketPayload {
         public static final Type<TravelToBodyPayload> TYPE =
                 new Type<>(Constants.rl("travel_to_body"));
         public static final StreamCodec<ByteBuf, TravelToBodyPayload> STREAM_CODEC = StreamCodec.composite(
                 ResourceLocation.STREAM_CODEC, TravelToBodyPayload::bodyId,
+                ByteBufCodecs.VAR_INT, TravelToBodyPayload::rocketTier,
                 TravelToBodyPayload::new);
 
         @Override
@@ -261,7 +263,7 @@ public final class GCNetwork {
     }
 
     private static void handleOpenCelestialScreen(OpenCelestialScreenPayload payload, IPayloadContext context) {
-        context.enqueueWork(ClientScreenOpener::openCelestialScreen);
+        context.enqueueWork(() -> ClientScreenOpener.openCelestialScreen(payload.rocketTier()));
     }
 
     private static void handleSyncOrbitSpin(SyncOrbitSpinPayload payload, IPayloadContext context) {
@@ -286,7 +288,7 @@ public final class GCNetwork {
                 return;
             }
             CelestialBody body = CelestialRegistry.get(payload.bodyId()).orElse(null);
-            if (body != null && body.isReachable(1) && body.targetDimension() != null) {
+            if (body != null && body.isReachable(Math.max(1, payload.rocketTier())) && body.targetDimension() != null) {
                 GCTravelHelper.travelPlayer(serverPlayer, body.targetDimension(), true);
             }
         });
@@ -295,8 +297,8 @@ public final class GCNetwork {
     private static void handleRocketLaunch(RocketLaunchPayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer serverPlayer
-                    && serverPlayer.getVehicle() instanceof Tier1RocketEntity rocket) {
-                rocket.startLaunchCountdown();
+                    && serverPlayer.getVehicle() instanceof IFuelableVehicle rocket) {
+                rocket.triggerLaunch();
             }
         });
     }

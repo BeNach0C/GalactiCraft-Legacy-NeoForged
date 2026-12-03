@@ -12,6 +12,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.planets.mars.items.CargoRocketItem;
+import micdoodle8.mods.galacticraft.planets.mars.items.Tier2RocketItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BucketItem;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -88,6 +91,18 @@ public final class MarsItems {
     public static final DeferredItem<ArmorItem> DESH_BOOTS = registerItem("desh_boots",
             () -> new ArmorItem(MarsArmorMaterials.DESH, ArmorItem.Type.BOOTS, new Item.Properties()
                     .durability(ArmorItem.Type.BOOTS.getDurability(42))));
+
+    // Tier 2 Vehicles & Mars Spawn Eggs
+    public static final DeferredItem<Tier2RocketItem> ROCKET_T2 = registerItem("rocket_t2",
+            () -> new Tier2RocketItem(new Item.Properties()));
+    public static final DeferredItem<CargoRocketItem> CARGO_ROCKET = registerItem("cargo_rocket",
+            () -> new CargoRocketItem(new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_SLUDGELING = registerItem("sludgeling_spawn_egg",
+            () -> new DeferredSpawnEggItem(MarsEntities.SLUDGELING, 0x3A5F0B, 0x76B947, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_SLIMELING = registerItem("slimeling_spawn_egg",
+            () -> new DeferredSpawnEggItem(MarsEntities.SLIMELING, 0x36D84A, 0x86F48D, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_CREEPER_BOSS = registerItem("creeper_boss_spawn_egg",
+            () -> new DeferredSpawnEggItem(MarsEntities.CREEPER_BOSS, 0x0DA70B, 0xD4B012, new Item.Properties()));
 
     private MarsItems() {
     }
