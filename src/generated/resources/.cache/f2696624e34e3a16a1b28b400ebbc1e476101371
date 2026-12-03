@@ -1,14 +1,14 @@
-// 1.21.1	2026-12-03T17:15:48.039123268	Tags for minecraft:item mod id galacticraftcore
+// 1.21.1	2026-12-03T17:55:38.48653265	Tags for minecraft:item mod id galacticraftcore
 000fdf3428a5d7ca39308bea2ccea8138dbde9a0 data/c/tags/item/ingots.json
 3dab96c291657688aa59ff800bbcec5251109221 data/c/tags/item/ingots/aluminum.json
 c443ebef991a2fefa3668eede9750575ef483f8a data/c/tags/item/ingots/copper.json
 f1e7f34c720607d81b34a2b7a4d347c7f28e84d8 data/c/tags/item/ingots/meteoric_iron.json
 d664dc886beac684f8f6a3f77446a3de9fc1eab9 data/c/tags/item/ingots/tin.json
-a5eec61a9ee0bbe50198791db2df63fca2599358 data/c/tags/item/ores.json
+30c70389b4e65b985bf859dd2dd2adb121e9ec39 data/c/tags/item/ores.json
 95bb7cb1a55e21f6876ce6f3d31ce0cf5e66f67c data/c/tags/item/ores/aluminum.json
-a04b2d461650fcde512387a2e95f95025a541a0e data/c/tags/item/ores/copper.json
+3b7faa3bf5d2f0a87c01d11dc5ddf9652f997c83 data/c/tags/item/ores/copper.json
 833f80bb71013fc9470fe28693c0a7330484a11e data/c/tags/item/ores/silicon.json
-5d2749bba29a664c619b424f69f948692f20d8d1 data/c/tags/item/ores/tin.json
+f91bcb7defa0884b2e6887cc00bb0925cdfe398e data/c/tags/item/ores/tin.json
 409fdb29bf33c59ebed60274d6c91bb4bea271e1 data/c/tags/item/plates/aluminum.json
 f470661d1cfcd422d2ec8d8e40fd23ddf69f632f data/c/tags/item/plates/bronze.json
 9e277d79104bf400fc93cd3e3b6a2b33d4e55f44 data/c/tags/item/plates/copper.json

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "galacticraftcore:fuel_canister"
+    },
+    "M": {
+      "tag": "c:plates/meteoric_iron"
+    },
+    "P": {
+      "item": "galacticraftcore:heavy_plating"
+    },
+    "V": {
+      "item": "galacticraftcore:air_vent"
+    },
+    "W": {
+      "item": "minecraft:flint_and_steel"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "PWP",
+    "PVP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:rocket_booster_t1"
+  }
+}

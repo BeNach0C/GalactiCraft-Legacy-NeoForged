@@ -85,6 +85,20 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GCBlocks.OXYGEN_DETECTOR.get());
         dropSelf(GCBlocks.AIR_LOCK_FRAME.get());
         dropSelf(GCBlocks.AIR_LOCK_CONTROLLER.get());
+
+        // Phase 4 Moon Terrain, Ores, Parachest, Pads & NASA Workbench
+        dropSelf(GCBlocks.MOON_TURF.get());
+        dropSelf(GCBlocks.MOON_DIRT.get());
+        dropSelf(GCBlocks.MOON_STONE.get());
+        dropSelf(GCBlocks.MOON_DUNGEON_BRICK.get());
+        dropSelf(GCBlocks.ORE_COPPER_MOON.get());
+        dropSelf(GCBlocks.ORE_TIN_MOON.get());
+        add(GCBlocks.ORE_CHEESE_MOON.get(), block -> createOreDrop(block, GCItems.CHEESE_CURD.get()));
+        dropSelf(GCBlocks.ORE_SAPPHIRE_MOON.get());
+        dropSelf(GCBlocks.PARACHEST.get());
+        dropSelf(GCBlocks.LANDING_PAD.get());
+        dropSelf(GCBlocks.BUGGY_PAD.get());
+        dropSelf(GCBlocks.NASA_WORKBENCH.get());
     }
 
     @Override

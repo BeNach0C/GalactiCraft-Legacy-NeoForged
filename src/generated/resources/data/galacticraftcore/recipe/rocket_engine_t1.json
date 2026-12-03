@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "F": {
+      "item": "galacticraftcore:canister_tin"
+    },
+    "P": {
+      "item": "galacticraftcore:heavy_plating"
+    },
+    "V": {
+      "item": "galacticraftcore:air_vent"
+    }
+  },
+  "pattern": [
+    " B ",
+    "PFP",
+    "PVV"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:rocket_engine_t1"
+  }
+}

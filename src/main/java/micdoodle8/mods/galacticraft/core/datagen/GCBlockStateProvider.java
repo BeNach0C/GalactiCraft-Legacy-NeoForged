@@ -126,6 +126,33 @@ public class GCBlockStateProvider extends BlockStateProvider {
         simpleCube(GCBlocks.AIR_LOCK_FRAME, "air_lock_frame");
         cubeBottomTopBlock(GCBlocks.AIR_LOCK_CONTROLLER, "air_lock_controller", "air_lock_frame", "air_lock_frame");
         translucentCube(GCBlocks.AIR_LOCK_SEAL, "air_lock_seal");
+
+        // Phase 4 Moon Terrain, Ores, Parachest, Pads & NASA Workbench
+        cubeBottomTopBlock(GCBlocks.MOON_TURF, "top_side", "middle", "top");
+        simpleCube(GCBlocks.MOON_DIRT, "middle");
+        simpleCube(GCBlocks.MOON_STONE, "bottom");
+        simpleCube(GCBlocks.MOON_DUNGEON_BRICK, "brick");
+        simpleCube(GCBlocks.ORE_COPPER_MOON, "ore_copper_moon");
+        simpleCube(GCBlocks.ORE_TIN_MOON, "ore_tin_moon");
+        simpleCube(GCBlocks.ORE_CHEESE_MOON, "moonore_cheese");
+        simpleCube(GCBlocks.ORE_SAPPHIRE_MOON, "moonore_sapphire");
+        simpleCube(GCBlocks.PARACHEST, "parachest");
+        padBlock(GCBlocks.LANDING_PAD, "landing_pad");
+        padBlock(GCBlocks.BUGGY_PAD, "buggy_pad");
+        cubeBottomTopBlock(GCBlocks.NASA_WORKBENCH, "workbench_nasa_side", "machine", "rocket_workbench");
+    }
+
+    protected void padBlock(DeferredBlock<? extends Block> block, String texName) {
+        String path = block.getId().getPath();
+        ResourceLocation tex = Constants.rl("block/" + texName);
+        ModelFile model = models().getBuilder(path)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("pad", tex)
+                .texture("particle", tex)
+                .element().from(0, 0, 0).to(16, 3, 16)
+                .allFaces((dir, face) -> face.texture("#pad").uvs(0, 0, 16, 16))
+                .end();
+        simpleBlockWithItem(block.get(), model);
     }
 
     protected void pipeBlock(DeferredBlock<OxygenPipeBlock> block, String texName) {

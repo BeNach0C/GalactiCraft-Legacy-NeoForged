@@ -111,6 +111,19 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.PARACHUTE_RED, "parachute_red");
         generatedItem(GCItems.PARACHUTE_TEAL, "parachute_teal");
         generatedItem(GCItems.PARACHUTE_YELLOW, "parachute_yellow");
+
+        // Phase 4 Rocket Parts, Schematics, Moon Items & Vehicles
+        generatedItem(GCItems.NOSE_CONE, "nose_cone");
+        generatedItem(GCItems.ROCKET_FINS, "rocket_fins");
+        generatedItem(GCItems.ROCKET_ENGINE_T1, "engine.tier1engine");
+        generatedItem(GCItems.ROCKET_BOOSTER_T1, "engine.tier1booster");
+        generatedItem(GCItems.SCHEMATIC_BUGGY, "schematic_buggy");
+        generatedItem(GCItems.SCHEMATIC_ROCKET_T2, "schematic_rocket_t2");
+        generatedItem(GCItems.DUNGEON_KEY_T1, "dungeon_key_t1");
+        generatedItem(GCItems.DUNGEON_FINDER, "dungeonfinder");
+        generatedItem(GCItems.CHEESEBURGER, "cheeseburger");
+        generatedItem(GCItems.ROCKET_T1, "nose_cone");
+        generatedItem(GCItems.BUGGY, "buggymat.seat");
     }
 
     protected void generatedItem(DeferredItem<? extends Item> item, String textureName) {
