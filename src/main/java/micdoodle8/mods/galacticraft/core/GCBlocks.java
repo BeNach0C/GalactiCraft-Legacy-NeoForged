@@ -18,7 +18,9 @@ import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -257,6 +259,18 @@ public final class GCBlocks {
                     (pos, state) -> new CircuitFabricatorBlockEntity(
                             GCBlockEntities.CIRCUIT_FABRICATOR.get(), pos, state, GCMenus.CIRCUIT_FABRICATOR),
                     GCBlockEntities.CIRCUIT_FABRICATOR));
+    public static final DeferredBlock<AbstractMachineBlock<RefineryBlockEntity>> REFINERY =
+            registerBlock("refinery", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new RefineryBlockEntity(
+                            GCBlockEntities.REFINERY.get(), pos, state, GCMenus.REFINERY),
+                    GCBlockEntities.REFINERY));
+    public static final DeferredBlock<AbstractMachineBlock<FuelLoaderBlockEntity>> FUEL_LOADER =
+            registerBlock("fuel_loader", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new FuelLoaderBlockEntity(
+                            GCBlockEntities.FUEL_LOADER.get(), pos, state, GCMenus.FUEL_LOADER),
+                    GCBlockEntities.FUEL_LOADER));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

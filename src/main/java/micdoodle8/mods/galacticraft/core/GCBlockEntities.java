@@ -13,7 +13,9 @@ import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -80,6 +82,18 @@ public final class GCBlockEntities {
                     (pos, state) -> new CircuitFabricatorBlockEntity(
                             GCBlockEntities.CIRCUIT_FABRICATOR.get(), pos, state, GCMenus.CIRCUIT_FABRICATOR),
                     GCBlocks.CIRCUIT_FABRICATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RefineryBlockEntity>> REFINERY =
+            BLOCK_ENTITIES.register("refinery", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new RefineryBlockEntity(
+                            GCBlockEntities.REFINERY.get(), pos, state, GCMenus.REFINERY),
+                    GCBlocks.REFINERY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FuelLoaderBlockEntity>> FUEL_LOADER =
+            BLOCK_ENTITIES.register("fuel_loader", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new FuelLoaderBlockEntity(
+                            GCBlockEntities.FUEL_LOADER.get(), pos, state, GCMenus.FUEL_LOADER),
+                    GCBlocks.FUEL_LOADER.get()).build(null));
 
     private GCBlockEntities() {
     }

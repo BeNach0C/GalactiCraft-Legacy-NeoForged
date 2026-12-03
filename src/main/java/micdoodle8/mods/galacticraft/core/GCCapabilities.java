@@ -32,6 +32,11 @@ public final class GCCapabilities {
         registerMachine(event, GCBlockEntities.ELECTRIC_FURNACE.get(), true);
         registerMachine(event, GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), true);
         registerMachine(event, GCBlockEntities.CIRCUIT_FABRICATOR.get(), true);
+        registerMachine(event, GCBlockEntities.REFINERY.get(), true);
+        registerMachine(event, GCBlockEntities.FUEL_LOADER.get(), true);
+
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.REFINERY.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.FUEL_LOADER.get(), (be, side) -> be.getFluidHandler());
 
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());

@@ -12,7 +12,9 @@ import micdoodle8.mods.galacticraft.core.inventory.CoalGeneratorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricFurnaceMenu;
 import micdoodle8.mods.galacticraft.core.inventory.EnergyStorageMenu;
+import micdoodle8.mods.galacticraft.core.inventory.FuelLoaderMenu;
 import micdoodle8.mods.galacticraft.core.inventory.IngotCompressorMenu;
+import micdoodle8.mods.galacticraft.core.inventory.RefineryMenu;
 import micdoodle8.mods.galacticraft.core.inventory.SolarPanelMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -45,6 +47,12 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CircuitFabricatorMenu>> CIRCUIT_FABRICATOR =
             MENUS.register("circuit_fabricator", () -> IMenuTypeExtension.create(CircuitFabricatorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryMenu>> REFINERY =
+            MENUS.register("refinery", () -> IMenuTypeExtension.create(RefineryMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<FuelLoaderMenu>> FUEL_LOADER =
+            MENUS.register("fuel_loader", () -> IMenuTypeExtension.create(FuelLoaderMenu::new));
 
     private GCMenus() {
     }
