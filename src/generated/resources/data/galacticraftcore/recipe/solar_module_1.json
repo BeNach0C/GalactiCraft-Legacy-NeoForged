@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "galacticraftcore:solar_module_0"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "WMW",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:solar_module_1"
+  }
+}

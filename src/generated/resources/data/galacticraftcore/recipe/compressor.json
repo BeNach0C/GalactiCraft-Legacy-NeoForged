@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "I": {
+      "tag": "c:ingots/aluminum"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "ICI",
+    "IWI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:compressor"
+  }
+}

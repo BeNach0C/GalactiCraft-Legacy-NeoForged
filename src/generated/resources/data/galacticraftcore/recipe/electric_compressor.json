@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "galacticraftcore:compressor"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "STS",
+    "TAT",
+    "SWS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:electric_compressor"
+  }
+}

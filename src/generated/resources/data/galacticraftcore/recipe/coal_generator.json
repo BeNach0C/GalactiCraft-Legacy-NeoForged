@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/aluminum"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "W": {
+      "item": "galacticraftcore:aluminum_wire"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "AFA",
+    "CWC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:coal_generator"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "galacticraftcore:block/aluminum_wire_heavy_switch_item"
+  }
+}

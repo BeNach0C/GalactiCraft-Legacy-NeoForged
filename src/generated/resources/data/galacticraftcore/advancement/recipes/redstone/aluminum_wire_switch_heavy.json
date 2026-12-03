@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_aluminum_wire_heavy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:aluminum_wire_heavy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:aluminum_wire_switch_heavy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_aluminum_wire_heavy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:aluminum_wire_switch_heavy"
+    ]
+  }
+}

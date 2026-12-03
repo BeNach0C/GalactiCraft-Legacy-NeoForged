@@ -65,6 +65,9 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.BUGGY_WHEEL, "buggymat.wheel");
         generatedItem(GCItems.BUGGY_SEAT, "buggymat.seat");
         generatedItem(GCItems.BUGGY_STORAGE, "buggymat.storage");
+        generatedItem(GCItems.HEAVY_PLATING_T1, "heavy_plating");
+        generatedItem(GCItems.BATTERY, "battery");
+        generatedItem(GCItems.INFINITE_BATTERY, "battery");
 
         // Fluid buckets
         generatedItem(GCItems.BUCKET_OIL, "bucket_oil");

@@ -19,10 +19,14 @@ public class GalacticraftCore {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GalacticraftCore(IEventBus modEventBus, ModContainer modContainer) {
+        GCDataComponents.register(modEventBus);
         GCArmorMaterials.register(modEventBus);
         GCFluids.register(modEventBus);
         GCBlocks.register(modEventBus);
         GCItems.register(modEventBus);
+        GCBlockEntities.register(modEventBus);
+        GCMenus.register(modEventBus);
+        GCRecipes.register(modEventBus);
         GCCreativeTabs.register(modEventBus);
         LOGGER.info("Galacticraft Legacy Core (NeoForge 1.21.1) initialized.");
     }

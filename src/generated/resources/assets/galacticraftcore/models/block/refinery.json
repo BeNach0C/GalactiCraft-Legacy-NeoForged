@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "galacticraftcore:block/refinery_front",
+    "side": "galacticraftcore:block/refinery_side",
+    "top": "galacticraftcore:block/refinery_top"
+  }
+}

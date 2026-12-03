@@ -207,6 +207,27 @@ def main() -> None:
         "item.galacticraftcore.steel_chestplate": legacy_or("item.steel_chestplate.name", "Heavy Duty Chestplate"),
         "item.galacticraftcore.steel_leggings": legacy_or("item.steel_leggings.name", "Heavy Duty Leggings"),
         "item.galacticraftcore.steel_boots": legacy_or("item.steel_boots.name", "Heavy Duty Boots"),
+
+        # Phase 2 Blocks, Wires & Items
+        "block.galacticraftcore.aluminum_wire": legacy_or("tile.aluminum_wire.0.name", "Aluminum Wire"),
+        "block.galacticraftcore.aluminum_wire_heavy": legacy_or("tile.aluminum_wire.1.name", "Heavy Aluminum Wire"),
+        "block.galacticraftcore.aluminum_wire_switch": legacy_or("tile.aluminum_wire.2.name", "Switchable Aluminum Wire"),
+        "block.galacticraftcore.aluminum_wire_switch_heavy": legacy_or("tile.aluminum_wire.3.name", "Switchable Heavy Aluminum Wire"),
+        "block.galacticraftcore.coal_generator": legacy_or("tile.coal_generator.name", "Coal Generator"),
+        "block.galacticraftcore.compressor": legacy_or("tile.ingot_compressor.name", "Compressor"),
+        "block.galacticraftcore.electric_compressor": legacy_or("tile.electric_ingot_compressor.name", "Electric Compressor"),
+        "block.galacticraftcore.solar_basic": legacy_or("tile.solar.basic.name", "Basic Solar Panel"),
+        "block.galacticraftcore.solar_advanced": legacy_or("tile.solar.advanced.name", "Advanced Solar Panel"),
+        "block.galacticraftcore.energy_storage_module": legacy_or("tile.machine2.0.name", "Energy Storage Module"),
+        "block.galacticraftcore.energy_storage_cluster": legacy_or("tile.machine2.8.name", "Energy Storage Cluster"),
+        "block.galacticraftcore.electric_furnace": legacy_or("tile.electric_furnace_tier1.name", "Electric Furnace"),
+        "block.galacticraftcore.electric_arc_furnace": legacy_or("tile.electric_furnace_tier2.name", "Electric Arc Furnace"),
+        "block.galacticraftcore.circuit_fabricator": legacy_or("tile.circuit_fabricator.name", "Circuit Fabricator"),
+        "block.galacticraftcore.refinery": legacy_or("tile.refinery.name", "Refinery"),
+        "block.galacticraftcore.fuel_loader": legacy_or("tile.fuel_loader.name", "Fuel Loader"),
+        "item.galacticraftcore.battery": legacy_or("item.battery.name", "Battery"),
+        "item.galacticraftcore.infinite_battery": legacy_or("item.infinite_battery.name", "Infinite Battery"),
+        "item.galacticraftcore.heavy_plating": legacy_or("item.heavy_plating.name", "Heavy Plating"),
     })
 
     with open(en_us_path, "w", encoding="utf-8") as out:

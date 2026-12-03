@@ -1,0 +1,13 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "tag": "c:ingots/meteoric_iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:compressed_meteoric_iron"
+  }
+}

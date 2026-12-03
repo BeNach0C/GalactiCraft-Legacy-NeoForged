@@ -1,0 +1,28 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/steel"
+    },
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "tag": "c:plates/aluminum"
+    },
+    {
+      "tag": "c:plates/bronze"
+    },
+    {
+      "tag": "c:plates/bronze"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:heavy_plating"
+  }
+}

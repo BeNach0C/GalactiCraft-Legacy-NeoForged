@@ -13,7 +13,10 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GCTags;
+import micdoodle8.mods.galacticraft.core.recipe.CircuitFabricatorRecipe;
+import micdoodle8.mods.galacticraft.core.recipe.CompressorRecipe;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -23,8 +26,11 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
 public class GCRecipeProvider extends RecipeProvider {
@@ -158,6 +164,254 @@ public class GCRecipeProvider extends RecipeProvider {
                 .requires(GCTags.Items.PLATES_ALUMINUM)
                 .unlockedBy("has_compressed_aluminum", has(GCTags.Items.PLATES_ALUMINUM))
                 .save(output);
+
+        // Phase 2 Components, Wires & Machines
+        phase2CraftingRecipes(output);
+
+        // Phase 2 Compressor & Circuit Fabricator Recipes
+        compressorRecipes(output);
+        circuitFabricatorRecipes(output);
+    }
+
+    private void phase2CraftingRecipes(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.SOLAR_MODULE_0.get(), 2)
+                .pattern("GGG")
+                .pattern("WWW")
+                .pattern("AAA")
+                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('W', GCItems.WAFER_SOLAR.get())
+                .define('A', GCBlocks.ALUMINUM_WIRE.get())
+                .unlockedBy("has_wafer_solar", has(GCItems.WAFER_SOLAR.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.SOLAR_MODULE_1.get())
+                .pattern("MMM")
+                .pattern("WMW")
+                .pattern("MMM")
+                .define('M', GCItems.SOLAR_MODULE_0.get())
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_solar_module_0", has(GCItems.SOLAR_MODULE_0.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, GCItems.BATTERY.get())
+                .pattern(" C ")
+                .pattern("CRC")
+                .pattern("CCC")
+                .define('C', GCTags.Items.PLATES_TIN)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .unlockedBy("has_compressed_tin", has(GCTags.Items.PLATES_TIN))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, GCBlocks.ALUMINUM_WIRE.get(), 6)
+                .pattern("WWW")
+                .pattern("AAA")
+                .pattern("WWW")
+                .define('W', Blocks.WHITE_WOOL)
+                .define('A', GCTags.Items.INGOTS_ALUMINUM)
+                .unlockedBy("has_aluminum_ingot", has(GCTags.Items.INGOTS_ALUMINUM))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, GCBlocks.ALUMINUM_WIRE_HEAVY.get(), 2)
+                .pattern(" W ")
+                .pattern("AAA")
+                .pattern(" W ")
+                .define('W', GCBlocks.ALUMINUM_WIRE.get())
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .unlockedBy("has_aluminum_wire", has(GCBlocks.ALUMINUM_WIRE.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, GCBlocks.ALUMINUM_WIRE_SWITCH.get())
+                .requires(GCBlocks.ALUMINUM_WIRE.get())
+                .requires(Items.LEVER)
+                .unlockedBy("has_aluminum_wire", has(GCBlocks.ALUMINUM_WIRE.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY.get())
+                .requires(GCBlocks.ALUMINUM_WIRE_HEAVY.get())
+                .requires(Items.LEVER)
+                .unlockedBy("has_aluminum_wire_heavy", has(GCBlocks.ALUMINUM_WIRE_HEAVY.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.COAL_GENERATOR.get())
+                .pattern("CCC")
+                .pattern("AFA")
+                .pattern("CWC")
+                .define('C', GCTags.Items.INGOTS_COPPER)
+                .define('A', GCTags.Items.INGOTS_ALUMINUM)
+                .define('F', Blocks.FURNACE)
+                .define('W', GCBlocks.ALUMINUM_WIRE.get())
+                .unlockedBy("has_aluminum_ingot", has(GCTags.Items.INGOTS_ALUMINUM))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.COMPRESSOR.get())
+                .pattern("IAI")
+                .pattern("ICI")
+                .pattern("IWI")
+                .define('I', GCTags.Items.INGOTS_ALUMINUM)
+                .define('A', Blocks.ANVIL)
+                .define('C', GCTags.Items.INGOTS_COPPER)
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_wafer_basic", has(GCItems.WAFER_BASIC.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.ELECTRIC_COMPRESSOR.get())
+                .pattern("STS")
+                .pattern("TAT")
+                .pattern("SWS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('T', GCTags.Items.PLATES_TIN)
+                .define('A', GCBlocks.COMPRESSOR.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_wafer_advanced", has(GCItems.WAFER_ADVANCED.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.SOLAR_BASIC.get())
+                .pattern("SSS")
+                .pattern("APA")
+                .pattern("TWT")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('A', GCBlocks.ALUMINUM_WIRE.get())
+                .define('P', GCItems.SOLAR_MODULE_1.get())
+                .define('T', GCItems.FLAG_POLE.get())
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_solar_module_1", has(GCItems.SOLAR_MODULE_1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.SOLAR_ADVANCED.get())
+                .pattern("SSS")
+                .pattern("APA")
+                .pattern("TWT")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('A', GCBlocks.ALUMINUM_WIRE_HEAVY.get())
+                .define('P', GCBlocks.SOLAR_BASIC.get())
+                .define('T', GCItems.FLAG_POLE.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .unlockedBy("has_solar_basic", has(GCBlocks.SOLAR_BASIC.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.ENERGY_STORAGE_MODULE.get())
+                .pattern("SSS")
+                .pattern("BBB")
+                .pattern("SSS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('B', GCItems.BATTERY.get())
+                .unlockedBy("has_battery", has(GCItems.BATTERY.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.ENERGY_STORAGE_CLUSTER.get())
+                .pattern("MFM")
+                .pattern("MWM")
+                .pattern("MHM")
+                .define('M', GCBlocks.ENERGY_STORAGE_MODULE.get())
+                .define('F', Tags.Items.GEMS_DIAMOND)
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('H', GCBlocks.ALUMINUM_WIRE_HEAVY.get())
+                .unlockedBy("has_energy_storage_module", has(GCBlocks.ENERGY_STORAGE_MODULE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.ELECTRIC_FURNACE.get())
+                .pattern("SSS")
+                .pattern("SFS")
+                .pattern("CWC")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('F', Blocks.FURNACE)
+                .define('C', GCBlocks.ALUMINUM_WIRE.get())
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_wafer_basic", has(GCItems.WAFER_BASIC.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.ELECTRIC_ARC_FURNACE.get())
+                .pattern("MFM")
+                .pattern("MWM")
+                .pattern("SSS")
+                .define('M', GCTags.Items.PLATES_METEORIC_IRON)
+                .define('F', GCBlocks.ELECTRIC_FURNACE.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .unlockedBy("has_electric_furnace", has(GCBlocks.ELECTRIC_FURNACE.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.CIRCUIT_FABRICATOR.get())
+                .pattern("ABA")
+                .pattern("SLS")
+                .pattern("TWT")
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('B', Items.STONE_BUTTON)
+                .define('S', Blocks.FURNACE)
+                .define('L', Items.LEVER)
+                .define('T', Items.REDSTONE_TORCH)
+                .define('W', GCBlocks.ALUMINUM_WIRE.get())
+                .unlockedBy("has_aluminum_plate", has(GCTags.Items.PLATES_ALUMINUM))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.REFINERY.get())
+                .pattern(" S ")
+                .pattern("SCS")
+                .pattern("SFS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('C', GCItems.CANISTER_COPPER.get())
+                .define('F', Blocks.FURNACE)
+                .unlockedBy("has_compressed_steel", has(GCTags.Items.PLATES_STEEL))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.FUEL_LOADER.get())
+                .pattern("UUU")
+                .pattern("UCU")
+                .pattern("TWT")
+                .define('U', GCTags.Items.PLATES_COPPER)
+                .define('C', GCItems.CANISTER_TIN.get())
+                .define('T', GCTags.Items.PLATES_TIN)
+                .define('W', GCItems.WAFER_BASIC.get())
+                .unlockedBy("has_wafer_basic", has(GCItems.WAFER_BASIC.get()))
+                .save(output);
+    }
+
+    private void compressorRecipes(RecipeOutput output) {
+        addCompressor(output, "compressed_copper", new ItemStack(GCItems.COMPRESSED_COPPER.get()),
+                Ingredient.of(GCTags.Items.INGOTS_COPPER), Ingredient.of(GCTags.Items.INGOTS_COPPER));
+        addCompressor(output, "compressed_tin", new ItemStack(GCItems.COMPRESSED_TIN.get()),
+                Ingredient.of(GCTags.Items.INGOTS_TIN), Ingredient.of(GCTags.Items.INGOTS_TIN));
+        addCompressor(output, "compressed_aluminum", new ItemStack(GCItems.COMPRESSED_ALUMINUM.get()),
+                Ingredient.of(GCTags.Items.INGOTS_ALUMINUM), Ingredient.of(GCTags.Items.INGOTS_ALUMINUM));
+        addCompressor(output, "compressed_iron", new ItemStack(GCItems.COMPRESSED_IRON.get()),
+                Ingredient.of(Tags.Items.INGOTS_IRON), Ingredient.of(Tags.Items.INGOTS_IRON));
+        addCompressor(output, "compressed_steel", new ItemStack(GCItems.COMPRESSED_STEEL.get()),
+                Ingredient.of(Items.COAL), Ingredient.of(GCTags.Items.PLATES_IRON), Ingredient.of(Items.COAL));
+        addCompressor(output, "compressed_steel_charcoal", new ItemStack(GCItems.COMPRESSED_STEEL.get()),
+                Ingredient.of(Items.CHARCOAL), Ingredient.of(GCTags.Items.PLATES_IRON), Ingredient.of(Items.CHARCOAL));
+        addCompressor(output, "compressed_steel_coal_block", new ItemStack(GCItems.COMPRESSED_STEEL.get()),
+                Ingredient.of(Items.COAL_BLOCK), Ingredient.of(GCTags.Items.PLATES_IRON));
+        addCompressor(output, "compressed_bronze", new ItemStack(GCItems.COMPRESSED_BRONZE.get()),
+                Ingredient.of(GCTags.Items.PLATES_COPPER), Ingredient.of(GCTags.Items.PLATES_TIN));
+        addCompressor(output, "compressed_meteoric_iron", new ItemStack(GCItems.COMPRESSED_METEORIC_IRON.get()),
+                Ingredient.of(GCTags.Items.INGOTS_METEORIC_IRON));
+        addCompressor(output, "heavy_plating_t1", new ItemStack(GCItems.HEAVY_PLATING_T1.get()),
+                Ingredient.of(GCTags.Items.PLATES_STEEL),
+                Ingredient.of(GCTags.Items.PLATES_STEEL),
+                Ingredient.of(GCTags.Items.PLATES_ALUMINUM),
+                Ingredient.of(GCTags.Items.PLATES_ALUMINUM),
+                Ingredient.of(GCTags.Items.PLATES_BRONZE),
+                Ingredient.of(GCTags.Items.PLATES_BRONZE));
+    }
+
+    private void addCompressor(RecipeOutput output, String name, ItemStack result, Ingredient... ingredients) {
+        NonNullList<Ingredient> list = NonNullList.of(Ingredient.EMPTY, ingredients);
+        output.accept(Constants.rl("compressor/" + name), new CompressorRecipe("compressor", result, list, 200), null);
+    }
+
+    private void circuitFabricatorRecipes(RecipeOutput output) {
+        output.accept(
+                Constants.rl("circuit_fabricator/wafer_basic"),
+                new CircuitFabricatorRecipe("circuit_fabricator", Ingredient.of(Items.REDSTONE_TORCH), new ItemStack(GCItems.WAFER_BASIC.get(), 3), 300),
+                null);
+        output.accept(
+                Constants.rl("circuit_fabricator/wafer_advanced"),
+                new CircuitFabricatorRecipe("circuit_fabricator", Ingredient.of(Items.REPEATER), new ItemStack(GCItems.WAFER_ADVANCED.get(), 1), 300),
+                null);
+        output.accept(
+                Constants.rl("circuit_fabricator/wafer_solar"),
+                new CircuitFabricatorRecipe("circuit_fabricator", Ingredient.of(Tags.Items.GEMS_LAPIS), new ItemStack(GCItems.WAFER_SOLAR.get(), 9), 300),
+                null);
     }
 
     private void steelTools(RecipeOutput output) {

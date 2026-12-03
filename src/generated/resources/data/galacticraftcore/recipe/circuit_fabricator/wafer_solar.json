@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftcore:circuit_fabricator",
+  "group": "circuit_fabricator",
+  "ingredient": {
+    "tag": "c:gems/lapis"
+  },
+  "result": {
+    "count": 9,
+    "id": "galacticraftcore:wafer_solar"
+  }
+}

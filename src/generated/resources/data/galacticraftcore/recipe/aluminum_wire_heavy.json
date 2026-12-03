@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "W": {
+      "item": "galacticraftcore:aluminum_wire"
+    }
+  },
+  "pattern": [
+    " W ",
+    "AAA",
+    " W "
+  ],
+  "result": {
+    "count": 2,
+    "id": "galacticraftcore:aluminum_wire_heavy"
+  }
+}

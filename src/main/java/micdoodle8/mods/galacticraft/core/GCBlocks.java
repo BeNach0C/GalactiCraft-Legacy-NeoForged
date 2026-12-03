@@ -11,6 +11,17 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
+import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
+import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.BlockItem;
@@ -192,6 +203,75 @@ public final class GCBlocks {
                     .strength(3.0F, 10.0F)
                     .requiresCorrectToolForDrops()));
 
+    // Aluminum Wires
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE = registerBlock("aluminum_wire",
+            () -> new AluminumWireBlock(200, false, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_HEAVY = registerBlock("aluminum_wire_heavy",
+            () -> new AluminumWireBlock(400, false, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH = registerBlock("aluminum_wire_switch",
+            () -> new AluminumWireBlock(200, true, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH_HEAVY = registerBlock("aluminum_wire_switch_heavy",
+            () -> new AluminumWireBlock(400, true, wireProps()));
+
+    // Core Machines (Golden References + Phase 2)
+    public static final DeferredBlock<AbstractMachineBlock<CoalGeneratorBlockEntity>> COAL_GENERATOR =
+            registerBlock("coal_generator", () -> new AbstractMachineBlock<>(
+                    machineProps(), CoalGeneratorBlockEntity::new, GCBlockEntities.COAL_GENERATOR));
+    public static final DeferredBlock<AbstractMachineBlock<IngotCompressorBlockEntity>> COMPRESSOR =
+            registerBlock("compressor", () -> new AbstractMachineBlock<>(
+                    machineProps(), IngotCompressorBlockEntity::new, GCBlockEntities.COMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
+            registerBlock("electric_compressor", () -> new AbstractMachineBlock<>(
+                    machineProps(), ElectricCompressorBlockEntity::new, GCBlockEntities.ELECTRIC_COMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_BASIC =
+            registerBlock("solar_basic", () -> new AbstractMachineBlock<>(
+                    machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, false), GCBlockEntities.SOLAR_PANEL));
+    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_ADVANCED =
+            registerBlock("solar_advanced", () -> new AbstractMachineBlock<>(
+                    machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, true), GCBlockEntities.SOLAR_PANEL));
+    public static final DeferredBlock<AbstractMachineBlock<EnergyStorageModuleBlockEntity>> ENERGY_STORAGE_MODULE =
+            registerBlock("energy_storage_module", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new EnergyStorageModuleBlockEntity(
+                            GCBlockEntities.ENERGY_STORAGE_MODULE.get(), pos, state, GCMenus.ENERGY_STORAGE, 1),
+                    GCBlockEntities.ENERGY_STORAGE_MODULE));
+    public static final DeferredBlock<AbstractMachineBlock<EnergyStorageModuleBlockEntity>> ENERGY_STORAGE_CLUSTER =
+            registerBlock("energy_storage_cluster", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new EnergyStorageModuleBlockEntity(
+                            GCBlockEntities.ENERGY_STORAGE_CLUSTER.get(), pos, state, GCMenus.ENERGY_STORAGE, 2),
+                    GCBlockEntities.ENERGY_STORAGE_CLUSTER));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricFurnaceBlockEntity>> ELECTRIC_FURNACE =
+            registerBlock("electric_furnace", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, false),
+                    GCBlockEntities.ELECTRIC_FURNACE));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricFurnaceBlockEntity>> ELECTRIC_ARC_FURNACE =
+            registerBlock("electric_arc_furnace", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new ElectricFurnaceBlockEntity(
+                            GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, true),
+                    GCBlockEntities.ELECTRIC_ARC_FURNACE));
+    public static final DeferredBlock<AbstractMachineBlock<CircuitFabricatorBlockEntity>> CIRCUIT_FABRICATOR =
+            registerBlock("circuit_fabricator", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new CircuitFabricatorBlockEntity(
+                            GCBlockEntities.CIRCUIT_FABRICATOR.get(), pos, state, GCMenus.CIRCUIT_FABRICATOR),
+                    GCBlockEntities.CIRCUIT_FABRICATOR));
+    public static final DeferredBlock<AbstractMachineBlock<RefineryBlockEntity>> REFINERY =
+            registerBlock("refinery", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new RefineryBlockEntity(
+                            GCBlockEntities.REFINERY.get(), pos, state, GCMenus.REFINERY),
+                    GCBlockEntities.REFINERY));
+    public static final DeferredBlock<AbstractMachineBlock<FuelLoaderBlockEntity>> FUEL_LOADER =
+            registerBlock("fuel_loader", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new FuelLoaderBlockEntity(
+                            GCBlockEntities.FUEL_LOADER.get(), pos, state, GCMenus.FUEL_LOADER),
+                    GCBlockEntities.FUEL_LOADER));
+
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
             () -> new LiquidBlock(GCFluids.OIL_STILL.get(), BlockBehaviour.Properties.of()
@@ -223,6 +303,22 @@ public final class GCBlocks {
                 .mapColor(MapColor.METAL)
                 .sound(SoundType.METAL)
                 .strength(2.0F, 6.0F)
+                .requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties wireProps() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(SoundType.METAL)
+                .strength(0.3F, 1.5F)
+                .noOcclusion();
+    }
+
+    public static BlockBehaviour.Properties machineProps() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(SoundType.METAL)
+                .strength(5.0F, 10.0F)
                 .requiresCorrectToolForDrops();
     }
 

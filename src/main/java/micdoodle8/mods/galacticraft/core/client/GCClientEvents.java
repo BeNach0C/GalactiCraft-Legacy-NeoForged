@@ -9,16 +9,40 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCFluids;
+import micdoodle8.mods.galacticraft.core.GCMenus;
+import micdoodle8.mods.galacticraft.core.client.gui.CircuitFabricatorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.CoalGeneratorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.ElectricCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.ElectricFurnaceScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.FuelLoaderScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = Constants.MOD_ID_CORE, value = Dist.CLIENT)
 public final class GCClientEvents {
     private GCClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(GCMenus.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
+        event.register(GCMenus.COMPRESSOR.get(), IngotCompressorScreen::new);
+        event.register(GCMenus.ELECTRIC_COMPRESSOR.get(), ElectricCompressorScreen::new);
+        event.register(GCMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
+        event.register(GCMenus.ENERGY_STORAGE.get(), EnergyStorageScreen::new);
+        event.register(GCMenus.ELECTRIC_FURNACE.get(), ElectricFurnaceScreen::new);
+        event.register(GCMenus.CIRCUIT_FABRICATOR.get(), CircuitFabricatorScreen::new);
+        event.register(GCMenus.REFINERY.get(), RefineryScreen::new);
+        event.register(GCMenus.FUEL_LOADER.get(), FuelLoaderScreen::new);
     }
 
     @SubscribeEvent

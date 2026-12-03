@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
+import micdoodle8.mods.galacticraft.core.items.BatteryItem;
+import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -94,6 +96,7 @@ public final class GCItems {
     public static final DeferredItem<Item> BUGGY_WHEEL = registerBasic("buggy_wheel");
     public static final DeferredItem<Item> BUGGY_SEAT = registerBasic("buggy_seat");
     public static final DeferredItem<Item> BUGGY_STORAGE = registerBasic("buggy_storage");
+    public static final DeferredItem<Item> HEAVY_PLATING_T1 = registerBasic("heavy_plating");
 
     // Fluid buckets
     public static final DeferredItem<BucketItem> BUCKET_OIL = registerItem("bucket_oil",
@@ -105,6 +108,12 @@ public final class GCItems {
             () -> new BucketItem(GCFluids.FUEL_STILL.get(), new Item.Properties()
                     .craftRemainder(Items.BUCKET)
                     .stacksTo(1)));
+
+    // Batteries
+    public static final DeferredItem<BatteryItem> BATTERY = registerItem("battery",
+            () -> new BatteryItem(new Item.Properties()));
+    public static final DeferredItem<InfiniteBatteryItem> INFINITE_BATTERY = registerItem("infinite_battery",
+            () -> new InfiniteBatteryItem(new Item.Properties()));
 
     // Heavy-Duty Steel tools
     public static final DeferredItem<PickaxeItem> STEEL_PICKAXE = registerItem("steel_pickaxe",

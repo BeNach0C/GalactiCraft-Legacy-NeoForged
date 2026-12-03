@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "galacticraftcore:aluminum_wire"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SFS",
+    "CWC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:electric_furnace"
+  }
+}

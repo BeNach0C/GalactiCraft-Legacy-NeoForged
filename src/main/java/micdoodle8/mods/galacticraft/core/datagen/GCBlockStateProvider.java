@@ -9,11 +9,15 @@ package micdoodle8.mods.galacticraft.core.datagen;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -84,6 +88,82 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("particle", Constants.rl("block/fluids/oil_still")));
         simpleBlock(GCBlocks.FUEL.get(), models().getBuilder("fuel")
                 .texture("particle", Constants.rl("block/fluids/fuel_still")));
+
+        // Aluminum Wires (4 variants, 6-way multipart)
+        wireBlock(GCBlocks.ALUMINUM_WIRE, "aluminum_wire", "aluminum_wire_item", 2);
+        wireBlock(GCBlocks.ALUMINUM_WIRE_HEAVY, "aluminum_wire", "aluminum_wire_heavy_item", 3);
+        wireBlock(GCBlocks.ALUMINUM_WIRE_SWITCH, "aluminum_wire_switch", "aluminum_wire_switch_item", 2);
+        wireBlock(GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY, "aluminum_wire_switch", "aluminum_wire_heavy_switch_item", 3);
+
+        // Phase 2 Machines (12 machines)
+        machineBlock(GCBlocks.COAL_GENERATOR, "coal_generator", "machine_side", "machine");
+        machineBlock(GCBlocks.COMPRESSOR, "compressor", "machine_side", "machine");
+        machineBlock(GCBlocks.ELECTRIC_COMPRESSOR, "electric_compressor", "machine_side", "machine");
+        machineBlock(GCBlocks.SOLAR_BASIC, "solar_basic_0", "solar_basic_0", "solar_basic_1");
+        machineBlock(GCBlocks.SOLAR_ADVANCED, "solar_advanced_0", "solar_advanced_0", "solar_advanced_1");
+        machineBlock(GCBlocks.ENERGY_STORAGE_MODULE, "energy_storage_module_0", "machine_side", "machine");
+        machineBlock(GCBlocks.ENERGY_STORAGE_CLUSTER, "energy_storage_module_16", "machine_side", "machine");
+        machineBlock(GCBlocks.ELECTRIC_FURNACE, "electric_furnace", "machine_side", "machine");
+        machineBlock(GCBlocks.ELECTRIC_ARC_FURNACE, "electric_furnace", "machine_side", "machine_blank");
+        machineBlock(GCBlocks.CIRCUIT_FABRICATOR, "circuit_fabricator", "machine_side", "machine");
+        machineBlock(GCBlocks.REFINERY, "refinery_front", "refinery_side", "refinery_top");
+        machineBlock(GCBlocks.FUEL_LOADER, "machine_fuelloader", "machine_side", "machine");
+    }
+
+    protected void machineBlock(DeferredBlock<? extends Block> block, String front, String side, String top) {
+        String path = block.getId().getPath();
+        ModelFile model = models().orientable(
+                path,
+                Constants.rl("block/" + side),
+                Constants.rl("block/" + front),
+                Constants.rl("block/" + top));
+        horizontalBlock(block.get(), state -> model);
+        simpleBlockItem(block.get(), model);
+    }
+
+    protected void wireBlock(DeferredBlock<AluminumWireBlock> block, String blockTex, String itemTex, int halfWidth) {
+        String path = block.getId().getPath();
+        ResourceLocation tex = Constants.rl("block/" + blockTex);
+        int min = 8 - halfWidth;
+        int max = 8 + halfWidth;
+
+        ModelFile center = models().getBuilder(path + "_center")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("wire", tex)
+                .texture("particle", tex)
+                .element().from(min, min, min).to(max, max, max)
+                .allFaces((dir, face) -> face.texture("#wire").uvs(0, 0, 16, 16))
+                .end();
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get())
+                .part().modelFile(center).addModel().end();
+
+        addWireArm(builder, path, tex, Direction.NORTH, AluminumWireBlock.NORTH, min, min, 0, max, max, min);
+        addWireArm(builder, path, tex, Direction.SOUTH, AluminumWireBlock.SOUTH, min, min, max, max, max, 16);
+        addWireArm(builder, path, tex, Direction.WEST, AluminumWireBlock.WEST, 0, min, min, min, max, max);
+        addWireArm(builder, path, tex, Direction.EAST, AluminumWireBlock.EAST, max, min, min, 16, max, max);
+        addWireArm(builder, path, tex, Direction.DOWN, AluminumWireBlock.DOWN, min, 0, min, max, min, max);
+        addWireArm(builder, path, tex, Direction.UP, AluminumWireBlock.UP, min, max, min, max, 16, max);
+
+        itemModels().singleTexture(path, mcLoc("item/generated"), "layer0", Constants.rl("block/" + itemTex));
+    }
+
+    private void addWireArm(
+            MultiPartBlockStateBuilder builder,
+            String basePath,
+            ResourceLocation tex,
+            Direction dir,
+            BooleanProperty prop,
+            int x1, int y1, int z1,
+            int x2, int y2, int z2) {
+        ModelFile arm = models().getBuilder(basePath + "_" + dir.getName())
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("wire", tex)
+                .texture("particle", tex)
+                .element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((faceDir, face) -> face.texture("#wire").uvs(0, 0, 16, 16))
+                .end();
+        builder.part().modelFile(arm).addModel().condition(prop, true).end();
     }
 
     protected void simpleCube(DeferredBlock<? extends Block> block, String textureName) {

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_compressed_tin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:plates/tin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:battery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_compressed_tin"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:battery"
+    ]
+  }
+}

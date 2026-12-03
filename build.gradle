@@ -73,6 +73,11 @@ neoForge {
             sourceSet(project.sourceSets.main)
         }
     }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
 dependencies {

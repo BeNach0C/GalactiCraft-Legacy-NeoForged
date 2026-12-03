@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "galacticraftcore:block/solar_basic_0",
+    "side": "galacticraftcore:block/solar_basic_0",
+    "top": "galacticraftcore:block/solar_basic_1"
+  }
+}

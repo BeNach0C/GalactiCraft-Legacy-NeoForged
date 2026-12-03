@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "galacticraftcore:aluminum_wire"
+    },
+    "P": {
+      "item": "galacticraftcore:solar_module_1"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "galacticraftcore:flag_pole"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "APA",
+    "TWT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:solar_basic"
+  }
+}

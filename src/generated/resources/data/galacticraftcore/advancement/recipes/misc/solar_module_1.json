@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_solar_module_0": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:solar_module_0"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftcore:solar_module_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_solar_module_0"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftcore:solar_module_1"
+    ]
+  }
+}
