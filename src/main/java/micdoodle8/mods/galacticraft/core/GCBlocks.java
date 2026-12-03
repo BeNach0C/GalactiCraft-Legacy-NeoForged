@@ -11,7 +11,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
+import micdoodle8.mods.galacticraft.core.blocks.AirLockControllerBlock;
+import micdoodle8.mods.galacticraft.core.blocks.AirLockSealBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
+import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
@@ -20,6 +24,12 @@ import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDistributorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenSealerBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
 import net.minecraft.core.Direction;
@@ -213,6 +223,12 @@ public final class GCBlocks {
     public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH_HEAVY = registerBlock("aluminum_wire_switch_heavy",
             () -> new AluminumWireBlock(400, true, wireProps()));
 
+    // Oxygen Pipes
+    public static final DeferredBlock<OxygenPipeBlock> OXYGEN_PIPE = registerBlock("oxygen_pipe",
+            () -> new OxygenPipeBlock(OxygenPipeBlock.DEFAULT_TRANSFER, false, wireProps()));
+    public static final DeferredBlock<OxygenPipeBlock> OXYGEN_PIPE_PULL = registerBlock("oxygen_pipe_pull",
+            () -> new OxygenPipeBlock(OxygenPipeBlock.DEFAULT_TRANSFER, true, wireProps()));
+
     // Core Machines (Golden References + Phase 2)
     public static final DeferredBlock<AbstractMachineBlock<CoalGeneratorBlockEntity>> COAL_GENERATOR =
             registerBlock("coal_generator", () -> new AbstractMachineBlock<>(
@@ -271,6 +287,59 @@ public final class GCBlocks {
                     (pos, state) -> new FuelLoaderBlockEntity(
                             GCBlockEntities.FUEL_LOADER.get(), pos, state, GCMenus.FUEL_LOADER),
                     GCBlockEntities.FUEL_LOADER));
+
+    // Phase 3 Oxygen Machines
+    public static final DeferredBlock<AbstractMachineBlock<OxygenCollectorBlockEntity>> OXYGEN_COLLECTOR =
+            registerBlock("oxygen_collector", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenCollectorBlockEntity(
+                            GCBlockEntities.OXYGEN_COLLECTOR.get(), pos, state, GCMenus.OXYGEN_COLLECTOR),
+                    GCBlockEntities.OXYGEN_COLLECTOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenStorageModuleBlockEntity>> OXYGEN_STORAGE_MODULE =
+            registerBlock("oxygen_storage_module", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenStorageModuleBlockEntity(
+                            GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), pos, state, GCMenus.OXYGEN_STORAGE_MODULE),
+                    GCBlockEntities.OXYGEN_STORAGE_MODULE));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenCompressorBlockEntity>> OXYGEN_COMPRESSOR =
+            registerBlock("oxygen_compressor", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenCompressorBlockEntity(
+                            GCBlockEntities.OXYGEN_COMPRESSOR.get(), pos, state, GCMenus.OXYGEN_COMPRESSOR),
+                    GCBlockEntities.OXYGEN_COMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenDecompressorBlockEntity>> OXYGEN_DECOMPRESSOR =
+            registerBlock("oxygen_decompressor", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenDecompressorBlockEntity(
+                            GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), pos, state, GCMenus.OXYGEN_DECOMPRESSOR),
+                    GCBlockEntities.OXYGEN_DECOMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenDistributorBlockEntity>> OXYGEN_DISTRIBUTOR =
+            registerBlock("oxygen_distributor", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenDistributorBlockEntity(
+                            GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), pos, state, GCMenus.OXYGEN_DISTRIBUTOR),
+                    GCBlockEntities.OXYGEN_DISTRIBUTOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenSealerBlockEntity>> OXYGEN_SEALER =
+            registerBlock("oxygen_sealer", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenSealerBlockEntity(
+                            GCBlockEntities.OXYGEN_SEALER.get(), pos, state, GCMenus.OXYGEN_SEALER, GCItems.AMBIENT_THERMAL_CONTROLLER),
+                    GCBlockEntities.OXYGEN_SEALER));
+
+    // Oxygen Detector & Air Locks
+    public static final DeferredBlock<OxygenDetectorBlock> OXYGEN_DETECTOR =
+            registerBlock("oxygen_detector", () -> new OxygenDetectorBlock(
+                    machineProps(), GCBlockEntities.OXYGEN_DETECTOR));
+    public static final DeferredBlock<Block> AIR_LOCK_FRAME =
+            registerBlock("air_lock_frame", () -> new Block(metalDecoProps()));
+    public static final DeferredBlock<AirLockSealBlock> AIR_LOCK_SEAL =
+            BLOCKS.register("air_lock_seal", () -> new AirLockSealBlock(glassProps(0.5F, 5.0F, false)));
+    public static final DeferredBlock<AirLockControllerBlock> AIR_LOCK_CONTROLLER =
+            registerBlock("air_lock_controller", () -> new AirLockControllerBlock(
+                    machineProps(),
+                    GCBlockEntities.AIR_LOCK_CONTROLLER,
+                    GCBlocks.AIR_LOCK_FRAME,
+                    GCBlocks.AIR_LOCK_SEAL));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

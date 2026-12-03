@@ -65,7 +65,18 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.ELECTRIC_ARC_FURNACE.get(),
                 GCBlocks.CIRCUIT_FABRICATOR.get(),
                 GCBlocks.REFINERY.get(),
-                GCBlocks.FUEL_LOADER.get());
+                GCBlocks.FUEL_LOADER.get(),
+                GCBlocks.OXYGEN_PIPE.get(),
+                GCBlocks.OXYGEN_PIPE_PULL.get(),
+                GCBlocks.OXYGEN_COLLECTOR.get(),
+                GCBlocks.OXYGEN_STORAGE_MODULE.get(),
+                GCBlocks.OXYGEN_COMPRESSOR.get(),
+                GCBlocks.OXYGEN_DECOMPRESSOR.get(),
+                GCBlocks.OXYGEN_DISTRIBUTOR.get(),
+                GCBlocks.OXYGEN_SEALER.get(),
+                GCBlocks.OXYGEN_DETECTOR.get(),
+                GCBlocks.AIR_LOCK_FRAME.get(),
+                GCBlocks.AIR_LOCK_CONTROLLER.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 GCBlocks.ORE_COPPER.get(),
@@ -95,7 +106,16 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.ELECTRIC_ARC_FURNACE.get(),
                 GCBlocks.CIRCUIT_FABRICATOR.get(),
                 GCBlocks.REFINERY.get(),
-                GCBlocks.FUEL_LOADER.get());
+                GCBlocks.FUEL_LOADER.get(),
+                GCBlocks.OXYGEN_COLLECTOR.get(),
+                GCBlocks.OXYGEN_STORAGE_MODULE.get(),
+                GCBlocks.OXYGEN_COMPRESSOR.get(),
+                GCBlocks.OXYGEN_DECOMPRESSOR.get(),
+                GCBlocks.OXYGEN_DISTRIBUTOR.get(),
+                GCBlocks.OXYGEN_SEALER.get(),
+                GCBlocks.OXYGEN_DETECTOR.get(),
+                GCBlocks.AIR_LOCK_FRAME.get(),
+                GCBlocks.AIR_LOCK_CONTROLLER.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(GCBlocks.FALLEN_METEOR.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(GCBlocks.BLOCK_METEORIC_IRON.get());
@@ -125,5 +145,16 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.BLOCK_ALUMINUM.get(),
                 GCBlocks.BLOCK_METEORIC_IRON.get(),
                 GCBlocks.BLOCK_SILICON.get());
+
+        tag(GCTags.Blocks.AIRTIGHT_SEALABLE).add(
+                GCBlocks.SPACE_GLASS_CLEAR.get(),
+                GCBlocks.SPACE_GLASS_VANILLA.get(),
+                GCBlocks.SPACE_GLASS_STRONG.get(),
+                GCBlocks.SPACE_GLASS_CLEAR_TIN.get(),
+                GCBlocks.SPACE_GLASS_VANILLA_TIN.get(),
+                GCBlocks.SPACE_GLASS_STRONG_TIN.get(),
+                GCBlocks.AIR_LOCK_FRAME.get(),
+                GCBlocks.AIR_LOCK_CONTROLLER.get(),
+                GCBlocks.AIR_LOCK_SEAL.get());
     }
 }

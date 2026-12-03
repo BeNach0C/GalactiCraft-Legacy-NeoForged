@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core;
 import micdoodle8.mods.galacticraft.core.items.BatteryItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import micdoodle8.mods.galacticraft.core.tile.AbstractMachineBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.AbstractOxygenMachineBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -38,6 +39,13 @@ public final class GCCapabilities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.REFINERY.get(), (be, side) -> be.getFluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, GCBlockEntities.FUEL_LOADER.get(), (be, side) -> be.getFluidHandler());
 
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_COLLECTOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), false);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_COMPRESSOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_SEALER.get(), true);
+
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());
     }
@@ -48,5 +56,11 @@ public final class GCCapabilities {
         if (exposeEnergy) {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.getEnergyStorage());
         }
+    }
+
+    private static <T extends AbstractOxygenMachineBlockEntity> void registerOxygenMachine(
+            RegisterCapabilitiesEvent event, BlockEntityType<T> type, boolean exposeEnergy) {
+        registerMachine(event, type, exposeEnergy);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (be, side) -> be.getFluidHandler());
     }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "galacticraftcore:block/machine",
+    "side": "galacticraftcore:block/detector_side",
+    "top": "galacticraftcore:block/machine"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_center"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_east"
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/oxygen_pipe_pull_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    }
+  ]
+}

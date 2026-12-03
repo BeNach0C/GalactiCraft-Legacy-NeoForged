@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "galacticraftcore:oxygen_tank_light"
+    }
+  },
+  "pattern": [
+    "TT ",
+    "SS ",
+    "TT "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:oxygen_tank_medium"
+  }
+}

@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.core.datagen;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -108,6 +109,68 @@ public class GCBlockStateProvider extends BlockStateProvider {
         machineBlock(GCBlocks.CIRCUIT_FABRICATOR, "circuit_fabricator", "machine_side", "machine");
         machineBlock(GCBlocks.REFINERY, "refinery_front", "refinery_side", "refinery_top");
         machineBlock(GCBlocks.FUEL_LOADER, "machine_fuelloader", "machine_side", "machine");
+
+        // Phase 3 Oxygen Pipes
+        pipeBlock(GCBlocks.OXYGEN_PIPE, "pipe_oxygen_light_blue");
+        pipeBlock(GCBlocks.OXYGEN_PIPE_PULL, "pipe_pull");
+
+        // Phase 3 Oxygen Machines & Air Locks
+        machineBlock(GCBlocks.OXYGEN_COLLECTOR, "collector", "machine_side", "machine");
+        machineBlock(GCBlocks.OXYGEN_STORAGE_MODULE, "oxygen_storage_module", "machine_side", "machine");
+        machineBlock(GCBlocks.OXYGEN_COMPRESSOR, "oxygen_compressor", "machine_side", "machine");
+        machineBlock(GCBlocks.OXYGEN_DECOMPRESSOR, "oxygen_decompressor", "machine_side", "machine");
+        machineBlock(GCBlocks.OXYGEN_DISTRIBUTOR, "distributor", "distributor_side", "machine");
+        machineBlock(GCBlocks.OXYGEN_SEALER, "machine_sealer", "machine_side", "machine");
+
+        cubeBottomTopBlock(GCBlocks.OXYGEN_DETECTOR, "detector_side", "machine", "machine");
+        simpleCube(GCBlocks.AIR_LOCK_FRAME, "air_lock_frame");
+        cubeBottomTopBlock(GCBlocks.AIR_LOCK_CONTROLLER, "air_lock_controller", "air_lock_frame", "air_lock_frame");
+        translucentCube(GCBlocks.AIR_LOCK_SEAL, "air_lock_seal");
+    }
+
+    protected void pipeBlock(DeferredBlock<OxygenPipeBlock> block, String texName) {
+        String path = block.getId().getPath();
+        ResourceLocation tex = Constants.rl("block/" + texName);
+        int min = 6;
+        int max = 10;
+
+        ModelFile center = models().getBuilder(path + "_center")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("pipe", tex)
+                .texture("particle", tex)
+                .element().from(min, min, min).to(max, max, max)
+                .allFaces((dir, face) -> face.texture("#pipe").uvs(0, 0, 16, 16))
+                .end();
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get())
+                .part().modelFile(center).addModel().end();
+
+        addPipeArm(builder, path, tex, Direction.NORTH, OxygenPipeBlock.NORTH, min, min, 0, max, max, min);
+        addPipeArm(builder, path, tex, Direction.SOUTH, OxygenPipeBlock.SOUTH, min, min, max, max, max, 16);
+        addPipeArm(builder, path, tex, Direction.WEST, OxygenPipeBlock.WEST, 0, min, min, min, max, max);
+        addPipeArm(builder, path, tex, Direction.EAST, OxygenPipeBlock.EAST, max, min, min, 16, max, max);
+        addPipeArm(builder, path, tex, Direction.DOWN, OxygenPipeBlock.DOWN, min, 0, min, max, min, max);
+        addPipeArm(builder, path, tex, Direction.UP, OxygenPipeBlock.UP, min, max, min, max, 16, max);
+
+        itemModels().singleTexture(path, mcLoc("item/generated"), "layer0", tex);
+    }
+
+    private void addPipeArm(
+            MultiPartBlockStateBuilder builder,
+            String basePath,
+            ResourceLocation tex,
+            Direction dir,
+            BooleanProperty prop,
+            int x1, int y1, int z1,
+            int x2, int y2, int z2) {
+        ModelFile arm = models().getBuilder(basePath + "_" + dir.getName())
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("pipe", tex)
+                .texture("particle", tex)
+                .element().from(x1, y1, z1).to(x2, y2, z2)
+                .allFaces((faceDir, face) -> face.texture("#pipe").uvs(0, 0, 16, 16))
+                .end();
+        builder.part().modelFile(arm).addModel().condition(prop, true).end();
     }
 
     protected void machineBlock(DeferredBlock<? extends Block> block, String front, String side, String top) {

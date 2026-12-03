@@ -85,6 +85,32 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.STEEL_CHESTPLATE, "steel_chestplate");
         generatedItem(GCItems.STEEL_LEGGINGS, "steel_leggings");
         generatedItem(GCItems.STEEL_BOOTS, "steel_boots");
+
+        // Phase 3 Oxygen & Life Support Gear
+        generatedItem(GCItems.OXYGEN_MASK, "oxygen_mask");
+        generatedItem(GCItems.OXYGEN_GEAR, "oxygen_gear");
+        generatedItem(GCItems.OXYGEN_CONCENTRATOR, "oxygen_concentrator");
+        generatedItem(GCItems.OXYGEN_TANK_LIGHT, "oxygen_tank_light_full");
+        generatedItem(GCItems.OXYGEN_TANK_MEDIUM, "oxygen_tank_med_full");
+        generatedItem(GCItems.OXYGEN_TANK_HEAVY, "oxygen_tank_heavy_full");
+        generatedItem(GCItems.INFINITE_OXYGEN_CANISTER, "oxygen_canister_infinite");
+
+        generatedItem(GCItems.PARACHUTE_PLAIN, "parachute_plain");
+        generatedItem(GCItems.PARACHUTE_BLACK, "parachute_black");
+        generatedItem(GCItems.PARACHUTE_BLUE, "parachute_blue");
+        generatedItem(GCItems.PARACHUTE_BROWN, "parachute_brown");
+        generatedItem(GCItems.PARACHUTE_DARKBLUE, "parachute_darkblue");
+        generatedItem(GCItems.PARACHUTE_DARKGRAY, "parachute_darkgray");
+        generatedItem(GCItems.PARACHUTE_DARKGREEN, "parachute_darkgreen");
+        generatedItem(GCItems.PARACHUTE_GRAY, "parachute_gray");
+        generatedItem(GCItems.PARACHUTE_LIME, "parachute_lime");
+        generatedItem(GCItems.PARACHUTE_MAGENTA, "parachute_magenta");
+        generatedItem(GCItems.PARACHUTE_ORANGE, "parachute_orange");
+        generatedItem(GCItems.PARACHUTE_PINK, "parachute_pink");
+        generatedItem(GCItems.PARACHUTE_PURPLE, "parachute_purple");
+        generatedItem(GCItems.PARACHUTE_RED, "parachute_red");
+        generatedItem(GCItems.PARACHUTE_TEAL, "parachute_teal");
+        generatedItem(GCItems.PARACHUTE_YELLOW, "parachute_yellow");
     }
 
     protected void generatedItem(DeferredItem<? extends Item> item, String textureName) {

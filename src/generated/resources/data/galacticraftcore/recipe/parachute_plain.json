@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "galacticraftcore:canvas"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "S S",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:parachute_plain"
+  }
+}

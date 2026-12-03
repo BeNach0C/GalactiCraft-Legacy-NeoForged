@@ -23,6 +23,11 @@ public final class GCDataComponents {
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> OXYGEN =
+            DATA_COMPONENTS.registerComponentType("oxygen", builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private GCDataComponents() {
     }
 
