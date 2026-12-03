@@ -29,6 +29,7 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -204,6 +205,22 @@ public final class GCItems {
             () -> new RocketItem(new Item.Properties()));
     public static final DeferredItem<BuggyItem> BUGGY = registerItem("buggy",
             () -> new BuggyItem(new Item.Properties()));
+
+    // Phase 6 Spawn Eggs
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_EVOLVED_ZOMBIE = registerItem("evolved_zombie_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.EVOLVED_ZOMBIE, 0x3A6B35, 0x4E8D45, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_EVOLVED_SKELETON = registerItem("evolved_skeleton_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.EVOLVED_SKELETON, 0xC1C1C1, 0x494949, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_EVOLVED_SPIDER = registerItem("evolved_spider_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.EVOLVED_SPIDER, 0x342D27, 0xA80E0E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_EVOLVED_CREEPER = registerItem("evolved_creeper_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.EVOLVED_CREEPER, 0x0DA70B, 0x000000, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_EVOLVED_ENDERMAN = registerItem("evolved_enderman_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.EVOLVED_ENDERMAN, 0x161616, 0xCC00FA, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_ALIEN_VILLAGER = registerItem("alien_villager_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.ALIEN_VILLAGER, 0x467E66, 0x9BB59E, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_SKELETON_BOSS = registerItem("skeleton_boss_spawn_egg",
+            () -> new DeferredSpawnEggItem(GCEntities.SKELETON_BOSS, 0x2B2B2B, 0x16A030, new Item.Properties()));
 
     private GCItems() {
     }

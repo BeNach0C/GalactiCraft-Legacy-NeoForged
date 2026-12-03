@@ -7,8 +7,16 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import micdoodle8.mods.galacticraft.core.entities.AlienVillagerEntity;
 import micdoodle8.mods.galacticraft.core.entities.BuggyEntity;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedCreeperEntity;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedEndermanEntity;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedSkeletonEntity;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedSpiderEntity;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedZombieEntity;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
+import micdoodle8.mods.galacticraft.core.entities.MeteorEntity;
+import micdoodle8.mods.galacticraft.core.entities.SkeletonBossEntity;
 import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -38,6 +46,54 @@ public final class GCEntities {
                     .sized(2.0F, 1.3F)
                     .clientTrackingRange(10)
                     .build("buggy"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EvolvedZombieEntity>> EVOLVED_ZOMBIE =
+            ENTITIES.register("evolved_zombie", () -> EntityType.Builder.of(EvolvedZombieEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build("evolved_zombie"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EvolvedSkeletonEntity>> EVOLVED_SKELETON =
+            ENTITIES.register("evolved_skeleton", () -> EntityType.Builder.of(EvolvedSkeletonEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.99F)
+                    .clientTrackingRange(8)
+                    .build("evolved_skeleton"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EvolvedSpiderEntity>> EVOLVED_SPIDER =
+            ENTITIES.register("evolved_spider", () -> EntityType.Builder.of(EvolvedSpiderEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 0.9F)
+                    .clientTrackingRange(8)
+                    .build("evolved_spider"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EvolvedCreeperEntity>> EVOLVED_CREEPER =
+            ENTITIES.register("evolved_creeper", () -> EntityType.Builder.of(EvolvedCreeperEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.7F)
+                    .clientTrackingRange(8)
+                    .build("evolved_creeper"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EvolvedEndermanEntity>> EVOLVED_ENDERMAN =
+            ENTITIES.register("evolved_enderman", () -> EntityType.Builder.of(EvolvedEndermanEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 2.9F)
+                    .clientTrackingRange(8)
+                    .build("evolved_enderman"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AlienVillagerEntity>> ALIEN_VILLAGER =
+            ENTITIES.register("alien_villager", () -> EntityType.Builder.of(AlienVillagerEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .build("alien_villager"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SkeletonBossEntity>> SKELETON_BOSS =
+            ENTITIES.register("skeleton_boss", () -> EntityType.Builder.of(SkeletonBossEntity::new, MobCategory.MONSTER)
+                    .sized(1.5F, 4.0F)
+                    .clientTrackingRange(10)
+                    .build("skeleton_boss"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MeteorEntity>> METEOR =
+            ENTITIES.register("meteor", () -> EntityType.Builder.of(MeteorEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(10)
+                    .build("meteor"));
 
     private GCEntities() {
     }
