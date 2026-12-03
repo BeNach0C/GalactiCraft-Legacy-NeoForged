@@ -103,6 +103,11 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
         super(output, registries, BUILDER, Set.of(Constants.MOD_ID_PLANETS));
     }
 
+    @Override
+    public String getName() {
+        return "Registries: " + Constants.MOD_ID_PLANETS;
+    }
+
     @SuppressWarnings("deprecation")
     private static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         BlockMatchTest marsStone = new BlockMatchTest(MarsBlocks.MARS_STONE.get());

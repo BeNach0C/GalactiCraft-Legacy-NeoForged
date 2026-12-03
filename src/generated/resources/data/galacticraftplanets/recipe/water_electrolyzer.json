@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "galacticraftcore:air_vent"
+    },
+    "C": {
+      "item": "galacticraftcore:canister_tin"
+    },
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "O": {
+      "item": "galacticraftcore:oxygen_pipe"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "DCD",
+    "OWO",
+    "DAD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:water_electrolyzer"
+  }
+}

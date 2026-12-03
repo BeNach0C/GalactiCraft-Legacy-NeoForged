@@ -1,0 +1,70 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 12737084,
+    "sky_color": 12737084,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [
+      "galacticraftplanets:lake_sludge_underground"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "galacticraftplanets:ore_copper_mars",
+      "galacticraftplanets:ore_tin_mars",
+      "galacticraftplanets:ore_iron_mars",
+      "galacticraftplanets:ore_desh_mars"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "galacticraftcore:evolved_zombie",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "galacticraftcore:evolved_skeleton",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "galacticraftcore:evolved_spider",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 60
+      },
+      {
+        "type": "galacticraftcore:evolved_creeper",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 50
+      },
+      {
+        "type": "galacticraftplanets:sludgeling",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 35
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.2
+}

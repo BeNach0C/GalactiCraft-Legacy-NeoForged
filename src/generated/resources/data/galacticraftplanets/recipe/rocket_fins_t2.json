@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t2"
+    }
+  },
+  "pattern": [
+    " D ",
+    "PDP",
+    "P P"
+  ],
+  "result": {
+    "count": 2,
+    "id": "galacticraftplanets:rocket_fins_t2"
+  }
+}

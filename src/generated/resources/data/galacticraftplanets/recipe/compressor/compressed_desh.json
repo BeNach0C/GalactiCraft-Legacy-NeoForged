@@ -1,0 +1,13 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "item": "galacticraftplanets:desh_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:compressed_desh"
+  }
+}
