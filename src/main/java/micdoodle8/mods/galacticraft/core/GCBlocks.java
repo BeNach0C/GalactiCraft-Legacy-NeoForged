@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
+import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
@@ -250,6 +251,12 @@ public final class GCBlocks {
                     (pos, state) -> new ElectricFurnaceBlockEntity(
                             GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, true),
                     GCBlockEntities.ELECTRIC_ARC_FURNACE));
+    public static final DeferredBlock<AbstractMachineBlock<CircuitFabricatorBlockEntity>> CIRCUIT_FABRICATOR =
+            registerBlock("circuit_fabricator", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new CircuitFabricatorBlockEntity(
+                            GCBlockEntities.CIRCUIT_FABRICATOR.get(), pos, state, GCMenus.CIRCUIT_FABRICATOR),
+                    GCBlockEntities.CIRCUIT_FABRICATOR));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

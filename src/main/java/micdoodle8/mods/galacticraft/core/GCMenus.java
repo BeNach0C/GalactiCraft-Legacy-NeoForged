@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core;
 
+import micdoodle8.mods.galacticraft.core.inventory.CircuitFabricatorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.CoalGeneratorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ElectricFurnaceMenu;
@@ -41,6 +42,9 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ElectricFurnaceMenu>> ELECTRIC_FURNACE =
             MENUS.register("electric_furnace", () -> IMenuTypeExtension.create(ElectricFurnaceMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<CircuitFabricatorMenu>> CIRCUIT_FABRICATOR =
+            MENUS.register("circuit_fabricator", () -> IMenuTypeExtension.create(CircuitFabricatorMenu::new));
 
     private GCMenus() {
     }

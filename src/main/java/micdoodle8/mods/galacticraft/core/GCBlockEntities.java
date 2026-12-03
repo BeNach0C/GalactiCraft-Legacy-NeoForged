@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core;
 
 import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
@@ -73,6 +74,12 @@ public final class GCBlockEntities {
                     (pos, state) -> new ElectricFurnaceBlockEntity(
                             GCBlockEntities.ELECTRIC_ARC_FURNACE.get(), pos, state, GCMenus.ELECTRIC_FURNACE, true),
                     GCBlocks.ELECTRIC_ARC_FURNACE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CircuitFabricatorBlockEntity>> CIRCUIT_FABRICATOR =
+            BLOCK_ENTITIES.register("circuit_fabricator", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new CircuitFabricatorBlockEntity(
+                            GCBlockEntities.CIRCUIT_FABRICATOR.get(), pos, state, GCMenus.CIRCUIT_FABRICATOR),
+                    GCBlocks.CIRCUIT_FABRICATOR.get()).build(null));
 
     private GCBlockEntities() {
     }
