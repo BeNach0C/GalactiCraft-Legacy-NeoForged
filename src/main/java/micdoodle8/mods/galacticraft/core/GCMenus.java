@@ -16,6 +16,8 @@ import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import micdoodle8.mods.galacticraft.core.inventory.FuelLoaderMenu;
 import micdoodle8.mods.galacticraft.core.inventory.IngotCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.OxygenCollectorMenu;
+import micdoodle8.mods.galacticraft.core.inventory.OxygenCompressorMenu;
+import micdoodle8.mods.galacticraft.core.inventory.OxygenDecompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.OxygenStorageModuleMenu;
 import micdoodle8.mods.galacticraft.core.inventory.RefineryMenu;
 import micdoodle8.mods.galacticraft.core.inventory.SolarPanelMenu;
@@ -65,6 +67,12 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<OxygenStorageModuleMenu>> OXYGEN_STORAGE_MODULE =
             MENUS.register("oxygen_storage_module", () -> IMenuTypeExtension.create(OxygenStorageModuleMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<OxygenCompressorMenu>> OXYGEN_COMPRESSOR =
+            MENUS.register("oxygen_compressor", () -> IMenuTypeExtension.create(OxygenCompressorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<OxygenDecompressorMenu>> OXYGEN_DECOMPRESSOR =
+            MENUS.register("oxygen_decompressor", () -> IMenuTypeExtension.create(OxygenDecompressorMenu::new));
 
     private GCMenus() {
     }

@@ -16,6 +16,8 @@ import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenPipeBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
@@ -115,6 +117,18 @@ public final class GCBlockEntities {
                     (pos, state) -> new OxygenStorageModuleBlockEntity(
                             GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), pos, state, GCMenus.OXYGEN_STORAGE_MODULE),
                     GCBlocks.OXYGEN_STORAGE_MODULE.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenCompressorBlockEntity>> OXYGEN_COMPRESSOR =
+            BLOCK_ENTITIES.register("oxygen_compressor", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new OxygenCompressorBlockEntity(
+                            GCBlockEntities.OXYGEN_COMPRESSOR.get(), pos, state, GCMenus.OXYGEN_COMPRESSOR),
+                    GCBlocks.OXYGEN_COMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenDecompressorBlockEntity>> OXYGEN_DECOMPRESSOR =
+            BLOCK_ENTITIES.register("oxygen_decompressor", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new OxygenDecompressorBlockEntity(
+                            GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), pos, state, GCMenus.OXYGEN_DECOMPRESSOR),
+                    GCBlocks.OXYGEN_DECOMPRESSOR.get()).build(null));
 
     private GCBlockEntities() {
     }
