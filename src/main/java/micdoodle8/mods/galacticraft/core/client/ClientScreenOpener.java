@@ -20,4 +20,11 @@ public final class ClientScreenOpener {
     public static void openCelestialScreen() {
         Minecraft.getInstance().setScreen(new CelestialSelectionScreen());
     }
+
+    public static void refreshCelestialScreen() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof CelestialSelectionScreen screen) {
+            screen.rebuildStationWidgets();
+        }
+    }
 }

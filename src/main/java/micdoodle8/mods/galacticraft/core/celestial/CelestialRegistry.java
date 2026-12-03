@@ -51,6 +51,16 @@ public final class CelestialRegistry {
             0.0026F,
             Constants.rl("textures/gui/celestialbodies/moon.png")));
 
+    public static final CelestialBody.Satellite OVERWORLD_ORBIT = register(new CelestialBody.Satellite(
+            Constants.rl("overworld_orbit"),
+            "Space Station",
+            OVERWORLD.id(),
+            GCDimensions.OVERWORLD_ORBIT,
+            1,
+            0.0F,
+            false,
+            Constants.rl("textures/gui/celestialbodies/earth.png")));
+
     private CelestialRegistry() {
     }
 

@@ -1,9 +1,12 @@
-// 1.21.1	2026-12-03T17:55:38.488596114	Registries
+// 1.21.1	2026-12-03T18:14:48.61714554	Registries
 eac0d44ab620a2787eb369f8236e65d6a916a6a6 data/galacticraftcore/dimension/moon.json
+b13d6c117b0615379cf96cbd2b604997344f7f1a data/galacticraftcore/dimension/overworld_orbit.json
 2dcbc2a4796d2f702f15b938afdb5de134e1e7f8 data/galacticraftcore/dimension_type/moon.json
+9e796fdfbd2460410a50dbba268fe2ce4baba113 data/galacticraftcore/dimension_type/overworld_orbit.json
 3a1c7e765d61f932a065079eacd8cff416714671 data/galacticraftcore/neoforge/biome_modifier/add_overworld_oil_lakes.json
 56b0bcb2dbcfdf3a6c49aa73bf114a507e9cc544 data/galacticraftcore/neoforge/biome_modifier/add_overworld_ores.json
 5ef7149a9f66dd4667dfb64c4d756857df8c83ab data/galacticraftcore/worldgen/biome/moon.json
+f29c13479b7f3a13b42a8db54d80289cf95ebf6c data/galacticraftcore/worldgen/biome/orbit.json
 6036ad72dc0bfbee97324e0ecb1313c6a3eb3caf data/galacticraftcore/worldgen/configured_feature/lake_oil.json
 3a4a01c6791e11c82e83dfca317714a6ccd16c3b data/galacticraftcore/worldgen/configured_feature/ore_aluminum_gc.json
 922bdf6c79be26ae378e90c66772e445ed006bfb data/galacticraftcore/worldgen/configured_feature/ore_cheese_moon.json

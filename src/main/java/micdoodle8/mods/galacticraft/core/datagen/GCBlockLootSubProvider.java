@@ -99,6 +99,10 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GCBlocks.LANDING_PAD.get());
         dropSelf(GCBlocks.BUGGY_PAD.get());
         dropSelf(GCBlocks.NASA_WORKBENCH.get());
+
+        // Phase 5 Space Station Blocks
+        dropSelf(GCBlocks.SPACE_STATION_BASE.get());
+        dropSelf(GCBlocks.SPIN_THRUSTER.get());
     }
 
     @Override

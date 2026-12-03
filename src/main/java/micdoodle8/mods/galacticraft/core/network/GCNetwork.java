@@ -8,12 +8,17 @@
 package micdoodle8.mods.galacticraft.core.network;
 
 import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
+import java.util.List;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialBody;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialRegistry;
+import micdoodle8.mods.galacticraft.core.client.ClientOrbitState;
 import micdoodle8.mods.galacticraft.core.client.ClientOxygenHudState;
 import micdoodle8.mods.galacticraft.core.client.ClientScreenOpener;
 import micdoodle8.mods.galacticraft.core.dimension.GCTravelHelper;
+import micdoodle8.mods.galacticraft.core.dimension.SpaceStationData;
+import micdoodle8.mods.galacticraft.core.dimension.SpaceStationRecipe;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
 import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
@@ -26,6 +31,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -86,7 +92,7 @@ public final class GCNetwork {
                 ByteBufCodecs.VAR_INT, SyncOxygenHudPayload::tank1Max,
                 ByteBufCodecs.VAR_INT, SyncOxygenHudPayload::tank2,
                 ByteBufCodecs.VAR_INT, SyncOxygenHudPayload::tank2Max,
-                ByteBufCodecs.BOOL, SyncOxygenHudPayload::hasGear,
+                ByteBufCodecs.BOOL, SyncOxygenHudStatePayload -> SyncOxygenHudStatePayload.hasGear(),
                 ByteBufCodecs.BOOL, SyncOxygenHudPayload::breathable,
                 SyncOxygenHudPayload::new);
 
@@ -121,6 +127,61 @@ public final class GCNetwork {
         }
     }
 
+    public record CreateSpaceStationPayload() implements CustomPacketPayload {
+        public static final Type<CreateSpaceStationPayload> TYPE =
+                new Type<>(Constants.rl("create_space_station"));
+        public static final StreamCodec<ByteBuf, CreateSpaceStationPayload> STREAM_CODEC =
+                StreamCodec.unit(new CreateSpaceStationPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record TravelToStationPayload(int stationId) implements CustomPacketPayload {
+        public static final Type<TravelToStationPayload> TYPE =
+                new Type<>(Constants.rl("travel_to_station"));
+        public static final StreamCodec<ByteBuf, TravelToStationPayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, TravelToStationPayload::stationId,
+                TravelToStationPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record SyncOrbitSpinPayload(float spinAngle, float angularVelocity, String stationName)
+            implements CustomPacketPayload {
+        public static final Type<SyncOrbitSpinPayload> TYPE =
+                new Type<>(Constants.rl("sync_orbit_spin"));
+        public static final StreamCodec<ByteBuf, SyncOrbitSpinPayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.FLOAT, SyncOrbitSpinPayload::spinAngle,
+                ByteBufCodecs.FLOAT, SyncOrbitSpinPayload::angularVelocity,
+                ByteBufCodecs.STRING_UTF8, SyncOrbitSpinPayload::stationName,
+                SyncOrbitSpinPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record SyncStationsPayload(List<ClientOrbitState.StationSummary> stations) implements CustomPacketPayload {
+        public static final Type<SyncStationsPayload> TYPE =
+                new Type<>(Constants.rl("sync_stations"));
+        public static final StreamCodec<ByteBuf, SyncStationsPayload> STREAM_CODEC = StreamCodec.composite(
+                ClientOrbitState.StationSummary.STREAM_CODEC.apply(ByteBufCodecs.list()),
+                SyncStationsPayload::stations,
+                SyncStationsPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     @SubscribeEvent
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(Constants.MOD_ID_CORE).versioned("1");
@@ -140,6 +201,14 @@ public final class GCNetwork {
                 LanderBrakePayload.TYPE,
                 LanderBrakePayload.STREAM_CODEC,
                 GCNetwork::handleLanderBrake);
+        registrar.playToServer(
+                CreateSpaceStationPayload.TYPE,
+                CreateSpaceStationPayload.STREAM_CODEC,
+                GCNetwork::handleCreateSpaceStation);
+        registrar.playToServer(
+                TravelToStationPayload.TYPE,
+                TravelToStationPayload.STREAM_CODEC,
+                GCNetwork::handleTravelToStation);
         registrar.playToClient(
                 SyncOxygenHudPayload.TYPE,
                 SyncOxygenHudPayload.STREAM_CODEC,
@@ -148,6 +217,26 @@ public final class GCNetwork {
                 OpenCelestialScreenPayload.TYPE,
                 OpenCelestialScreenPayload.STREAM_CODEC,
                 GCNetwork::handleOpenCelestialScreen);
+        registrar.playToClient(
+                SyncOrbitSpinPayload.TYPE,
+                SyncOrbitSpinPayload.STREAM_CODEC,
+                GCNetwork::handleSyncOrbitSpin);
+        registrar.playToClient(
+                SyncStationsPayload.TYPE,
+                SyncStationsPayload.STREAM_CODEC,
+                GCNetwork::handleSyncStations);
+    }
+
+    public static void syncStationsToPlayer(ServerPlayer player) {
+        if (player.getServer() == null) {
+            return;
+        }
+        SpaceStationData data = SpaceStationData.get(player.getServer());
+        List<ClientOrbitState.StationSummary> list = new ArrayList<>();
+        for (SpaceStationData.StationEntry entry : data.findAccessibleStations(player)) {
+            list.add(new ClientOrbitState.StationSummary(entry.id(), entry.stationName(), entry.ownerName()));
+        }
+        PacketDistributor.sendToPlayer(player, new SyncStationsPayload(list));
     }
 
     private static void handleOpenExtendedInventory(OpenExtendedInventoryPayload payload, IPayloadContext context) {
@@ -173,6 +262,22 @@ public final class GCNetwork {
 
     private static void handleOpenCelestialScreen(OpenCelestialScreenPayload payload, IPayloadContext context) {
         context.enqueueWork(ClientScreenOpener::openCelestialScreen);
+    }
+
+    private static void handleSyncOrbitSpin(SyncOrbitSpinPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ClientOrbitState.spinAngle = payload.spinAngle();
+            ClientOrbitState.angularVelocity = payload.angularVelocity();
+            ClientOrbitState.stationName = payload.stationName();
+        });
+    }
+
+    private static void handleSyncStations(SyncStationsPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            ClientOrbitState.STATIONS.clear();
+            ClientOrbitState.STATIONS.addAll(payload.stations());
+            ClientScreenOpener.refreshCelestialScreen();
+        });
     }
 
     private static void handleTravelToBody(TravelToBodyPayload payload, IPayloadContext context) {
@@ -201,6 +306,38 @@ public final class GCNetwork {
             if (context.player() instanceof ServerPlayer serverPlayer
                     && serverPlayer.getVehicle() instanceof LanderEntity lander) {
                 lander.setBraking(payload.braking());
+            }
+        });
+    }
+
+    private static void handleCreateSpaceStation(CreateSpaceStationPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof ServerPlayer serverPlayer) || serverPlayer.getServer() == null) {
+                return;
+            }
+            SpaceStationData data = SpaceStationData.get(serverPlayer.getServer());
+            if (data.findOwnedStation(serverPlayer.getUUID()) != null) {
+                serverPlayer.displayClientMessage(Component.literal("You already own an Overworld Space Station."), false);
+                syncStationsToPlayer(serverPlayer);
+                return;
+            }
+            if (!SpaceStationRecipe.consumeIngredients(serverPlayer)) {
+                serverPlayer.displayClientMessage(
+                        Component.literal("Missing Space Station materials (32 Tin, 16 Aluminum, 24 Iron, 1 Adv. Wafer)."),
+                        false);
+                return;
+            }
+            SpaceStationData.StationEntry created = data.createStation(serverPlayer);
+            syncStationsToPlayer(serverPlayer);
+            serverPlayer.displayClientMessage(
+                    Component.literal("Created Space Station: " + created.stationName()), false);
+        });
+    }
+
+    private static void handleTravelToStation(TravelToStationPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                GCTravelHelper.travelToStation(serverPlayer, payload.stationId());
             }
         });
     }

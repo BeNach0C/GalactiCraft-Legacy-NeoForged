@@ -24,6 +24,15 @@ public final class GCDimensions {
             ResourceKey.create(Registries.NOISE_SETTINGS, Constants.rl("moon"));
     public static final ResourceKey<LevelStem> MOON_LEVEL_STEM = ResourceKey.create(Registries.LEVEL_STEM, Constants.rl("moon"));
 
+    public static final ResourceKey<Level> OVERWORLD_ORBIT =
+            ResourceKey.create(Registries.DIMENSION, Constants.rl("overworld_orbit"));
+    public static final ResourceKey<DimensionType> OVERWORLD_ORBIT_TYPE =
+            ResourceKey.create(Registries.DIMENSION_TYPE, Constants.rl("overworld_orbit"));
+    public static final ResourceKey<Biome> ORBIT_BIOME =
+            ResourceKey.create(Registries.BIOME, Constants.rl("orbit"));
+    public static final ResourceKey<LevelStem> OVERWORLD_ORBIT_LEVEL_STEM =
+            ResourceKey.create(Registries.LEVEL_STEM, Constants.rl("overworld_orbit"));
+
     private GCDimensions() {
     }
 }

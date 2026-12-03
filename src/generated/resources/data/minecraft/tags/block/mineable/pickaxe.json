@@ -55,6 +55,8 @@
     "galacticraftcore:ore_sapphire_moon",
     "galacticraftcore:landing_pad",
     "galacticraftcore:buggy_pad",
-    "galacticraftcore:nasa_workbench"
+    "galacticraftcore:nasa_workbench",
+    "galacticraftcore:space_station_base",
+    "galacticraftcore:spin_thruster"
   ]
 }

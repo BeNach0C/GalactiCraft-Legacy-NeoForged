@@ -72,45 +72,11 @@ public class MoonDimensionEffects extends DimensionSpecialEffects {
         poseStack.mulPose(modelViewMatrix);
 
         float skyAngle = level.getTimeOfDay(partialTick) * 360.0F;
-
-        // Rotating starfield & Sun
-        poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(skyAngle));
-        Matrix4f starMatrix = poseStack.last().pose();
-
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        BufferBuilder starBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        for (int i = 0; i < STAR_VERTS.length; i += 4) {
-            float sx = STAR_VERTS[i];
-            float sy = STAR_VERTS[i + 1];
-            float sz = STAR_VERTS[i + 2];
-            float size = STAR_VERTS[i + 3];
-            starBuilder.addVertex(starMatrix, sx - size, sy, sz - size).setColor(255, 255, 255, 255);
-            starBuilder.addVertex(starMatrix, sx - size, sy, sz + size).setColor(255, 255, 255, 255);
-            starBuilder.addVertex(starMatrix, sx + size, sy, sz + size).setColor(255, 255, 255, 255);
-            starBuilder.addVertex(starMatrix, sx + size, sy, sz - size).setColor(255, 255, 255, 255);
-        }
-        var starMesh = starBuilder.build();
-        if (starMesh != null) {
-            BufferUploader.drawWithShader(starMesh);
-        }
-
-        // Sun quad
-        RenderSystem.enableBlend();
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderTexture(0, SUN_TEXTURE);
-        BufferBuilder sunBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        float sunDist = 100.0F;
-        float sunSize = 18.0F;
-        sunBuilder.addVertex(starMatrix, -sunSize, sunDist, -sunSize).setUv(0.0F, 0.0F);
-        sunBuilder.addVertex(starMatrix, sunSize, sunDist, -sunSize).setUv(1.0F, 0.0F);
-        sunBuilder.addVertex(starMatrix, sunSize, sunDist, sunSize).setUv(1.0F, 1.0F);
-        sunBuilder.addVertex(starMatrix, -sunSize, sunDist, sunSize).setUv(0.0F, 1.0F);
-        BufferUploader.drawWithShader(sunBuilder.buildOrThrow());
-        poseStack.popPose();
+        renderStarfieldAndSun(poseStack, skyAngle);
 
         // Tidally locked Earth high in the lunar sky
+        RenderSystem.enableBlend();
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(32.0F));
         poseStack.mulPose(Axis.XP.rotationDegrees(46.0F));
@@ -129,6 +95,44 @@ public class MoonDimensionEffects extends DimensionSpecialEffects {
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
         return true;
+    }
+
+    public static void renderStarfieldAndSun(PoseStack poseStack, float skyAngle) {
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        poseStack.mulPose(Axis.XP.rotationDegrees(skyAngle));
+        Matrix4f starMatrix = poseStack.last().pose();
+
+        RenderSystem.disableBlend();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        BufferBuilder starBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        for (int i = 0; i < STAR_VERTS.length; i += 4) {
+            float sx = STAR_VERTS[i];
+            float sy = STAR_VERTS[i + 1];
+            float sz = STAR_VERTS[i + 2];
+            float size = STAR_VERTS[i + 3];
+            starBuilder.addVertex(starMatrix, sx - size, sy, sz - size).setColor(255, 255, 255, 255);
+            starBuilder.addVertex(starMatrix, sx - size, sy, sz + size).setColor(255, 255, 255, 255);
+            starBuilder.addVertex(starMatrix, sx + size, sy, sz + size).setColor(255, 255, 255, 255);
+            starBuilder.addVertex(starMatrix, sx + size, sy, sz - size).setColor(255, 255, 255, 255);
+        }
+        var starMesh = starBuilder.build();
+        if (starMesh != null) {
+            BufferUploader.drawWithShader(starMesh);
+        }
+
+        RenderSystem.enableBlend();
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, SUN_TEXTURE);
+        BufferBuilder sunBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        float sunDist = 100.0F;
+        float sunSize = 18.0F;
+        sunBuilder.addVertex(starMatrix, -sunSize, sunDist, -sunSize).setUv(0.0F, 0.0F);
+        sunBuilder.addVertex(starMatrix, sunSize, sunDist, -sunSize).setUv(1.0F, 0.0F);
+        sunBuilder.addVertex(starMatrix, sunSize, sunDist, sunSize).setUv(1.0F, 1.0F);
+        sunBuilder.addVertex(starMatrix, -sunSize, sunDist, sunSize).setUv(0.0F, 1.0F);
+        BufferUploader.drawWithShader(sunBuilder.buildOrThrow());
+        poseStack.popPose();
     }
 
     private static float[] generateStars() {

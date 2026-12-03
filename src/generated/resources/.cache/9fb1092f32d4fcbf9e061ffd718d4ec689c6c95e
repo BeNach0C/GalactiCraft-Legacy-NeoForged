@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T17:55:38.487241698	Recipes
+// 1.21.1	2026-12-03T18:14:48.614378053	Recipes
 2e5982ea9cfe7b1a0abc75dba0584d77da397560 data/galacticraftcore/advancement/recipes/building_blocks/air_lock_frame.json
 43cc16ef40b9ab21d4b13c1fdab3c6cdf88016e3 data/galacticraftcore/advancement/recipes/building_blocks/block_aluminum_gc.json
 3b460c850ce03b1ca720f069f5d5107c154a9ee9 data/galacticraftcore/advancement/recipes/building_blocks/block_copper_gc.json
@@ -74,6 +74,7 @@ d2a5647a58e8e80138f3509c9c7d9a5812d42854 data/galacticraftcore/advancement/recip
 928186d2ed20bf7fcf3b316cb0f67c207c98cf64 data/galacticraftcore/advancement/recipes/misc/solar_basic.json
 85610fc623073c92b47ebd121f754c22e2c59199 data/galacticraftcore/advancement/recipes/misc/solar_module_0.json
 67ebabb0a0660dbaf5aed35fa4c75fb38b48a57f data/galacticraftcore/advancement/recipes/misc/solar_module_1.json
+67fba2c2dc8549256ff64fd50bdb1a802e380836 data/galacticraftcore/advancement/recipes/misc/spin_thruster.json
 8c321870e4659b90b11bc23ae4658247f63cf327 data/galacticraftcore/advancement/recipes/redstone/air_lock_controller.json
 c3abb526e0b425c507f089f1b8d271d7106b8bf9 data/galacticraftcore/advancement/recipes/redstone/aluminum_wire.json
 6f1eaa9ab93ed9bfa8062f4e19845c18ff2f8624 data/galacticraftcore/advancement/recipes/redstone/aluminum_wire_heavy.json
@@ -182,6 +183,7 @@ f9c874cf925e5c05df652ff538c79550a233e00d data/galacticraftcore/recipe/solar_adva
 9aae5671bbba6c4a939a343927c4bc328cc7ed53 data/galacticraftcore/recipe/space_glass_clear.json
 9be517ca5ace5249698990047f4c6d183af5f1f8 data/galacticraftcore/recipe/space_glass_strong.json
 3b2c02caa2d7fecd0c19251582af7b332bde6a50 data/galacticraftcore/recipe/space_glass_vanilla.json
+355f6268ed88ff70664541e9cb8595bec03fd6d9 data/galacticraftcore/recipe/spin_thruster.json
 a4293ec15d8f5add30d52d47c9f1c4664ce84ca4 data/galacticraftcore/recipe/steel_axe.json
 6a889afb19b85247e78cc37bdb4d5d8a5927eb7d data/galacticraftcore/recipe/steel_boots.json
 c6c08352d8ecda0f51d6523198998bd13ef36110 data/galacticraftcore/recipe/steel_chestplate.json

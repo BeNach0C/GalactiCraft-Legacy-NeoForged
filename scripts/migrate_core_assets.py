@@ -299,6 +299,10 @@ def main() -> None:
         "container.galacticraftcore.nasa_workbench": "NASA Workbench",
         "key.galacticraftcore.open_celestial_map": "Open Celestial Map",
         "gui.galacticraftcore.celestial_selection": "Celestial Selection",
+
+        # Phase 5 Space Station Blocks
+        "block.galacticraftcore.space_station_base": "Space Station Base",
+        "block.galacticraftcore.spin_thruster": legacy_or("tile.spin_thruster.name", "Spin Thruster"),
     })
 
     with open(en_us_path, "w", encoding="utf-8") as out:

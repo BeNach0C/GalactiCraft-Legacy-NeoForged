@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    },
+    "X": {
+      "tag": "c:ingots/meteoric_iron"
+    },
+    "Y": {
+      "item": "galacticraftcore:fuel_canister"
+    },
+    "Z": {
+      "item": "galacticraftcore:rocket_engine_t1"
+    }
+  },
+  "pattern": [
+    "YWZ",
+    "PXP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:spin_thruster"
+  }
+}

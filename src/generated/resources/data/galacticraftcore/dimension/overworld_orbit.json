@@ -1,0 +1,7 @@
+{
+  "type": "galacticraftcore:overworld_orbit",
+  "generator": {
+    "type": "galacticraftcore:orbit",
+    "biome": "galacticraftcore:orbit"
+  }
+}

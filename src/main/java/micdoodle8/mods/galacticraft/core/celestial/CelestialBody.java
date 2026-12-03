@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 /**
  * Celestial body metadata used by rockets, Celestial Selection UI, and dimension travel.
  */
-public sealed interface CelestialBody permits CelestialBody.SolarSystem, CelestialBody.Planet, CelestialBody.Moon {
+public sealed interface CelestialBody permits CelestialBody.SolarSystem, CelestialBody.Planet, CelestialBody.Moon, CelestialBody.Satellite {
     ResourceLocation id();
 
     String displayName();
@@ -51,11 +51,23 @@ public sealed interface CelestialBody permits CelestialBody.SolarSystem, Celesti
             ResourceLocation iconTexture) implements CelestialBody {
     }
 
+    record Satellite(
+            ResourceLocation id,
+            String displayName,
+            ResourceLocation parentPlanetId,
+            ResourceKey<Level> dimension,
+            int tierRequired,
+            float gravityMultiplier,
+            boolean breathable,
+            ResourceLocation iconTexture) implements CelestialBody {
+    }
+
     default boolean isReachable(int rocketTier) {
         return switch (this) {
             case SolarSystem ignored -> false;
             case Planet p -> p.dimension() != null && p.tierRequired() <= rocketTier;
             case Moon m -> m.dimension() != null && m.tierRequired() <= rocketTier;
+            case Satellite s -> s.dimension() != null && s.tierRequired() <= rocketTier;
         };
     }
 
@@ -64,6 +76,7 @@ public sealed interface CelestialBody permits CelestialBody.SolarSystem, Celesti
             case SolarSystem ignored -> null;
             case Planet p -> p.dimension();
             case Moon m -> m.dimension();
+            case Satellite s -> s.dimension();
         };
     }
 
@@ -72,6 +85,7 @@ public sealed interface CelestialBody permits CelestialBody.SolarSystem, Celesti
             case SolarSystem ignored -> Integer.MAX_VALUE;
             case Planet p -> p.tierRequired();
             case Moon m -> m.tierRequired();
+            case Satellite s -> s.tierRequired();
         };
     }
 
@@ -80,6 +94,7 @@ public sealed interface CelestialBody permits CelestialBody.SolarSystem, Celesti
             case SolarSystem ignored -> 1.0F;
             case Planet p -> p.gravityMultiplier();
             case Moon m -> m.gravityMultiplier();
+            case Satellite s -> s.gravityMultiplier();
         };
     }
 
@@ -88,6 +103,7 @@ public sealed interface CelestialBody permits CelestialBody.SolarSystem, Celesti
             case SolarSystem ignored -> true;
             case Planet p -> p.breathable();
             case Moon m -> m.breathable();
+            case Satellite s -> s.breathable();
         };
     }
 }

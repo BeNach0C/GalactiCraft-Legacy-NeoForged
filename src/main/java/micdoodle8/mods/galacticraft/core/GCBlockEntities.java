@@ -28,6 +28,7 @@ import micdoodle8.mods.galacticraft.core.tile.OxygenSealerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.SpaceStationBaseBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -170,6 +171,11 @@ public final class GCBlockEntities {
             BLOCK_ENTITIES.register("nasa_workbench", () -> BlockEntityType.Builder.of(
                     (pos, state) -> new NasaWorkbenchBlockEntity(GCBlockEntities.NASA_WORKBENCH.get(), pos, state),
                     GCBlocks.NASA_WORKBENCH.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpaceStationBaseBlockEntity>> SPACE_STATION_BASE =
+            BLOCK_ENTITIES.register("space_station_base", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new SpaceStationBaseBlockEntity(GCBlockEntities.SPACE_STATION_BASE.get(), pos, state),
+                    GCBlocks.SPACE_STATION_BASE.get()).build(null));
 
     private GCBlockEntities() {
     }

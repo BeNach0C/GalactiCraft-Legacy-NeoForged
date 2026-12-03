@@ -11,6 +11,7 @@ import java.util.List;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialBody;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialRegistry;
+import micdoodle8.mods.galacticraft.core.client.ClientOrbitState;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -19,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * Legacy-style Celestial Selection map screen for choosing planetary destinations.
+ * Legacy-style Celestial Selection map screen for choosing planetary destinations and Space Stations.
  */
 public class CelestialSelectionScreen extends Screen {
     private CelestialBody selected = CelestialRegistry.MOON;
@@ -31,7 +32,9 @@ public class CelestialSelectionScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        List<CelestialBody> targets = CelestialRegistry.reachableDestinations(1);
+        List<CelestialBody> targets = CelestialRegistry.reachableDestinations(1).stream()
+                .filter(body -> !(body instanceof CelestialBody.Satellite))
+                .toList();
         int y = 48;
         for (CelestialBody body : targets) {
             addRenderableWidget(Button.builder(Component.literal(body.displayName()), btn -> selected = body)
@@ -39,6 +42,25 @@ public class CelestialSelectionScreen extends Screen {
                     .build());
             y += 26;
         }
+
+        // Right-hand Space Stations panel
+        int rightX = this.width - 170;
+        int stationY = 48;
+        for (ClientOrbitState.StationSummary station : ClientOrbitState.STATIONS) {
+            final int id = station.id();
+            addRenderableWidget(Button.builder(Component.literal(station.name()), btn -> {
+                PacketDistributor.sendToServer(new GCNetwork.TravelToStationPayload(id));
+                onClose();
+            }).bounds(rightX, stationY, 146, 20).build());
+            stationY += 24;
+        }
+
+        addRenderableWidget(Button.builder(
+                        Component.literal("Create Space Station"),
+                        btn -> PacketDistributor.sendToServer(new GCNetwork.CreateSpaceStationPayload()))
+                .bounds(rightX, Math.max(stationY + 6, 80), 146, 20)
+                .build());
+
         addRenderableWidget(Button.builder(Component.literal("Launch"), btn -> {
             if (selected != null) {
                 PacketDistributor.sendToServer(new GCNetwork.TravelToBodyPayload(selected.id()));
@@ -47,15 +69,21 @@ public class CelestialSelectionScreen extends Screen {
         }).bounds(this.width - 130, this.height - 40, 100, 22).build());
     }
 
+    public void rebuildStationWidgets() {
+        this.rebuildWidgets();
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, this.width, this.height, 0xFF040714);
         super.render(graphics, mouseX, mouseY, partialTick);
 
         graphics.drawCenteredString(this.font, "Solar System: Sol", this.width / 2, 16, 0xFF88CCFF);
+        graphics.drawString(this.font, "Space Stations", this.width - 170, 34, 0xFF88FFAA, true);
+        graphics.drawString(this.font, "32 Tin, 16 Alum, 24 Iron, 1 Adv. Wafer", this.width - 196, this.height - 62, 0xFFCCCCCC, true);
 
         // Draw body icons across orbital view
-        int centerX = this.width / 2 + 30;
+        int centerX = this.width / 2 + 10;
         int centerY = this.height / 2;
         graphics.blit(Constants.rl("textures/gui/celestialbodies/sol.png"), centerX - 16, centerY - 16, 0, 0, 32, 32, 32, 32);
         graphics.blit(Constants.rl("textures/gui/celestialbodies/earth.png"), centerX + 52, centerY - 12, 0, 0, 24, 24, 24, 24);

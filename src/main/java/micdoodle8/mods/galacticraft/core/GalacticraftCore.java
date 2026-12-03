@@ -31,8 +31,10 @@ public class GalacticraftCore {
         GCEntities.register(modEventBus);
         GCMenus.register(modEventBus);
         GCRecipes.register(modEventBus);
+        GCChunkGenerators.register(modEventBus);
         GCCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(GCDimensions.MOON);
+        OxygenAtmosphereManager.registerVacuumDimension(GCDimensions.OVERWORLD_ORBIT);
         LOGGER.info("Galacticraft Legacy Core (NeoForge 1.21.1) initialized.");
     }
 }
