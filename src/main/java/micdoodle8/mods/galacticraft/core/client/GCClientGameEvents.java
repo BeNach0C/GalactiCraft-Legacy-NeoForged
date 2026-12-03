@@ -9,6 +9,8 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenHudOverlay;
+import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
+import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -34,6 +36,16 @@ public final class GCClientGameEvents {
         }
         while (GCClientEvents.OPEN_CELESTIAL_MAP.consumeClick()) {
             ClientScreenOpener.openCelestialScreen();
+        }
+        if (mc.player.getVehicle() instanceof Tier1RocketEntity rocket
+                && rocket.getLaunchPhase() == Tier1RocketEntity.PHASE_IDLE
+                && mc.options.keyJump.isDown()) {
+            PacketDistributor.sendToServer(new GCNetwork.RocketLaunchPayload());
+        } else if (mc.player.getVehicle() instanceof LanderEntity lander) {
+            boolean wantBrake = mc.options.keyJump.isDown();
+            if (wantBrake != lander.isBraking()) {
+                PacketDistributor.sendToServer(new GCNetwork.LanderBrakePayload(wantBrake));
+            }
         }
     }
 

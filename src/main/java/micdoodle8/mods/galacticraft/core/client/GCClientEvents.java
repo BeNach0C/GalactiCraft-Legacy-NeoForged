@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCMenus;
 import micdoodle8.mods.galacticraft.core.client.gui.CircuitFabricatorScreen;
@@ -28,12 +29,16 @@ import micdoodle8.mods.galacticraft.core.client.gui.OxygenSealerScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenStorageModuleScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
+import micdoodle8.mods.galacticraft.core.client.render.BuggyRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.LanderRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
+import micdoodle8.mods.galacticraft.core.client.render.RocketRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -66,6 +71,13 @@ public final class GCClientEvents {
     @SubscribeEvent
     public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Constants.rl("moon"), new MoonDimensionEffects());
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(GCEntities.TIER_1_ROCKET.get(), RocketRenderer::new);
+        event.registerEntityRenderer(GCEntities.LANDER.get(), LanderRenderer::new);
+        event.registerEntityRenderer(GCEntities.BUGGY.get(), BuggyRenderer::new);
     }
 
     @SubscribeEvent

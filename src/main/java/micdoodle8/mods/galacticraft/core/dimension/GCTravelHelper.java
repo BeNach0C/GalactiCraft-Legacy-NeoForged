@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.dimension;
 
+import micdoodle8.mods.galacticraft.core.GCEntities;
+import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -48,7 +50,16 @@ public final class GCTravelHelper {
                 player.getYRot(),
                 player.getXRot(),
                 DimensionTransition.DO_NOTHING));
-        if (safeDescent) {
+        if (safeDescent && targetKey.equals(GCDimensions.MOON)) {
+            LanderEntity lander = GCEntities.LANDER.get().create(targetLevel);
+            if (lander != null) {
+                lander.setPos(player.getX(), destY, player.getZ());
+                targetLevel.addFreshEntity(lander);
+                player.startRiding(lander, true);
+            } else {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false));
+            }
+        } else if (safeDescent) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false));
         }
         player.resetFallDistance();

@@ -12,10 +12,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.items.BatteryItem;
+import micdoodle8.mods.galacticraft.core.items.BuggyItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem;
 import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
 import micdoodle8.mods.galacticraft.core.items.ParachuteItem;
+import micdoodle8.mods.galacticraft.core.items.RocketItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
@@ -198,6 +200,10 @@ public final class GCItems {
             () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> CHEESEBURGER = registerItem("cheeseburger",
             () -> new Item(new Item.Properties().food(CHEESEBURGER_FOOD)));
+    public static final DeferredItem<RocketItem> ROCKET_T1 = registerItem("rocket_t1",
+            () -> new RocketItem(new Item.Properties()));
+    public static final DeferredItem<BuggyItem> BUGGY = registerItem("buggy",
+            () -> new BuggyItem(new Item.Properties()));
 
     private GCItems() {
     }
