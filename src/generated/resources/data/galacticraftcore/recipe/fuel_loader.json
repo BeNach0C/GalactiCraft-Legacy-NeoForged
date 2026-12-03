@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "galacticraftcore:canister_tin"
+    },
+    "T": {
+      "tag": "c:plates/tin"
+    },
+    "U": {
+      "tag": "c:plates/copper"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_basic"
+    }
+  },
+  "pattern": [
+    "UUU",
+    "UCU",
+    "TWT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:fuel_loader"
+  }
+}

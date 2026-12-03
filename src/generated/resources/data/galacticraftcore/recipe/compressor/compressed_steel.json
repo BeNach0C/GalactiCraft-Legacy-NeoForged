@@ -1,0 +1,19 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:compressed_steel"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "tag": "c:ingots/aluminum"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "AAA",
+    "WWW"
+  ],
+  "result": {
+    "count": 6,
+    "id": "galacticraftcore:aluminum_wire"
+  }
+}

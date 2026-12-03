@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftcore:circuit_fabricator",
+  "group": "circuit_fabricator",
+  "ingredient": {
+    "item": "minecraft:repeater"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:wafer_advanced"
+  }
+}

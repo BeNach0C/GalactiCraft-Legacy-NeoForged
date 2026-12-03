@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "c:gems/diamond"
+    },
+    "H": {
+      "item": "galacticraftcore:aluminum_wire_heavy"
+    },
+    "M": {
+      "item": "galacticraftcore:energy_storage_module"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "MWM",
+    "MHM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:energy_storage_cluster"
+  }
+}

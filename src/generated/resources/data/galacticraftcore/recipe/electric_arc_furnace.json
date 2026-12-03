@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "galacticraftcore:electric_furnace"
+    },
+    "M": {
+      "tag": "c:plates/meteoric_iron"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "MFM",
+    "MWM",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:electric_arc_furnace"
+  }
+}

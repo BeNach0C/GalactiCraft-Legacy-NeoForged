@@ -15,6 +15,18 @@
     "galacticraftcore:tin_wall_1",
     "galacticraftcore:tin_wall_2",
     "galacticraftcore:space_glass_strong",
-    "galacticraftcore:space_glass_strong_tin"
+    "galacticraftcore:space_glass_strong_tin",
+    "galacticraftcore:coal_generator",
+    "galacticraftcore:compressor",
+    "galacticraftcore:electric_compressor",
+    "galacticraftcore:solar_basic",
+    "galacticraftcore:solar_advanced",
+    "galacticraftcore:energy_storage_module",
+    "galacticraftcore:energy_storage_cluster",
+    "galacticraftcore:electric_furnace",
+    "galacticraftcore:electric_arc_furnace",
+    "galacticraftcore:circuit_fabricator",
+    "galacticraftcore:refinery",
+    "galacticraftcore:fuel_loader"
   ]
 }

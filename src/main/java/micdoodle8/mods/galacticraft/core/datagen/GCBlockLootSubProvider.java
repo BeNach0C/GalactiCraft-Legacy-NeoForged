@@ -56,6 +56,23 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GCBlocks.GLOWSTONE_TORCH.get());
         dropSelf(GCBlocks.CHEESE_BLOCK.get());
         add(GCBlocks.FALLEN_METEOR.get(), block -> createOreDrop(block, GCItems.METEORIC_IRON_RAW.get()));
+
+        dropSelf(GCBlocks.ALUMINUM_WIRE.get());
+        dropSelf(GCBlocks.ALUMINUM_WIRE_HEAVY.get());
+        dropSelf(GCBlocks.ALUMINUM_WIRE_SWITCH.get());
+        dropSelf(GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY.get());
+        dropSelf(GCBlocks.COAL_GENERATOR.get());
+        dropSelf(GCBlocks.COMPRESSOR.get());
+        dropSelf(GCBlocks.ELECTRIC_COMPRESSOR.get());
+        dropSelf(GCBlocks.SOLAR_BASIC.get());
+        dropSelf(GCBlocks.SOLAR_ADVANCED.get());
+        dropSelf(GCBlocks.ENERGY_STORAGE_MODULE.get());
+        dropSelf(GCBlocks.ENERGY_STORAGE_CLUSTER.get());
+        dropSelf(GCBlocks.ELECTRIC_FURNACE.get());
+        dropSelf(GCBlocks.ELECTRIC_ARC_FURNACE.get());
+        dropSelf(GCBlocks.CIRCUIT_FABRICATOR.get());
+        dropSelf(GCBlocks.REFINERY.get());
+        dropSelf(GCBlocks.FUEL_LOADER.get());
     }
 
     @Override

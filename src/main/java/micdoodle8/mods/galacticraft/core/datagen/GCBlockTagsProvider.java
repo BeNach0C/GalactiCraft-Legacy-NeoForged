@@ -49,7 +49,23 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.TIN_WALL_2.get(),
                 GCBlocks.SPACE_GLASS_STRONG.get(),
                 GCBlocks.SPACE_GLASS_STRONG_TIN.get(),
-                GCBlocks.FALLEN_METEOR.get());
+                GCBlocks.FALLEN_METEOR.get(),
+                GCBlocks.ALUMINUM_WIRE.get(),
+                GCBlocks.ALUMINUM_WIRE_HEAVY.get(),
+                GCBlocks.ALUMINUM_WIRE_SWITCH.get(),
+                GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY.get(),
+                GCBlocks.COAL_GENERATOR.get(),
+                GCBlocks.COMPRESSOR.get(),
+                GCBlocks.ELECTRIC_COMPRESSOR.get(),
+                GCBlocks.SOLAR_BASIC.get(),
+                GCBlocks.SOLAR_ADVANCED.get(),
+                GCBlocks.ENERGY_STORAGE_MODULE.get(),
+                GCBlocks.ENERGY_STORAGE_CLUSTER.get(),
+                GCBlocks.ELECTRIC_FURNACE.get(),
+                GCBlocks.ELECTRIC_ARC_FURNACE.get(),
+                GCBlocks.CIRCUIT_FABRICATOR.get(),
+                GCBlocks.REFINERY.get(),
+                GCBlocks.FUEL_LOADER.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 GCBlocks.ORE_COPPER.get(),
@@ -67,7 +83,19 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.TIN_WALL_1.get(),
                 GCBlocks.TIN_WALL_2.get(),
                 GCBlocks.SPACE_GLASS_STRONG.get(),
-                GCBlocks.SPACE_GLASS_STRONG_TIN.get());
+                GCBlocks.SPACE_GLASS_STRONG_TIN.get(),
+                GCBlocks.COAL_GENERATOR.get(),
+                GCBlocks.COMPRESSOR.get(),
+                GCBlocks.ELECTRIC_COMPRESSOR.get(),
+                GCBlocks.SOLAR_BASIC.get(),
+                GCBlocks.SOLAR_ADVANCED.get(),
+                GCBlocks.ENERGY_STORAGE_MODULE.get(),
+                GCBlocks.ENERGY_STORAGE_CLUSTER.get(),
+                GCBlocks.ELECTRIC_FURNACE.get(),
+                GCBlocks.ELECTRIC_ARC_FURNACE.get(),
+                GCBlocks.CIRCUIT_FABRICATOR.get(),
+                GCBlocks.REFINERY.get(),
+                GCBlocks.FUEL_LOADER.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(GCBlocks.FALLEN_METEOR.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(GCBlocks.BLOCK_METEORIC_IRON.get());

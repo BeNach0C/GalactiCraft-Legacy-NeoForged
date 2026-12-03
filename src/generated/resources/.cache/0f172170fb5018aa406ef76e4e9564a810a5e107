@@ -1,7 +1,8 @@
-// 1.21.1	2026-12-03T15:15:41.667367325	Item Models: galacticraftcore
+// 1.21.1	2026-12-03T16:15:16.207132871	Item Models: galacticraftcore
 717969f2bd5cff2f404fc19b463cd44e0df44dec assets/galacticraftcore/models/item/air_fan.json
 0c6144912566303172bb1b239beaff3e4fe388f4 assets/galacticraftcore/models/item/air_vent.json
 eadfa05b2efdbf74e18ef5ee38dbaa6efd50e8e6 assets/galacticraftcore/models/item/ambient_thermal_controller.json
+a7682be5083fb41007cb5dfac64aa397b51de16c assets/galacticraftcore/models/item/battery.json
 068be3808b11718f09b6dae62732f384b20d35ff assets/galacticraftcore/models/item/bucket_fuel.json
 073341bc3519fda833c948e23a9c671d7f58828e assets/galacticraftcore/models/item/bucket_oil.json
 79f4c0ce9fd44be4ea4546ed00e2edd3eade1287 assets/galacticraftcore/models/item/buggy_seat.json
@@ -26,6 +27,8 @@ dc1088499aae6e45a769260b2b046260a09cca30 assets/galacticraftcore/models/item/deh
 be70b1436ced27a3497e809fd460239eaa4448ca assets/galacticraftcore/models/item/flag_pole.json
 01c2466ed9ff4d7fa0709b7e78ee2c69502dc4ae assets/galacticraftcore/models/item/frequency_module.json
 2863cf5ed37d9dc2c9a2d0879c29a6ae6dedf3cb assets/galacticraftcore/models/item/fuel_canister.json
+3224c418fd714c8ef97afd4fa5687a5234927bbc assets/galacticraftcore/models/item/heavy_plating.json
+a7682be5083fb41007cb5dfac64aa397b51de16c assets/galacticraftcore/models/item/infinite_battery.json
 cac8b1c2861f5fc92bbff9653647f877afcdb501 assets/galacticraftcore/models/item/ingot_aluminum.json
 3c680a24d1f1e9fbfbdd99d4a6271b3b224ce23f assets/galacticraftcore/models/item/ingot_copper.json
 3de4d02360caea93078ede734f14c8ecbb3b584a assets/galacticraftcore/models/item/ingot_tin.json

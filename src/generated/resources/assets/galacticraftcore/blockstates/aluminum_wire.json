@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_center"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_east"
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "galacticraftcore:block/aluminum_wire_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    }
+  ]
+}

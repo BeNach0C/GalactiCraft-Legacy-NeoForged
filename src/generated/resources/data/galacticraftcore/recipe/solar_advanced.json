@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "galacticraftcore:aluminum_wire_heavy"
+    },
+    "P": {
+      "item": "galacticraftcore:solar_basic"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "T": {
+      "item": "galacticraftcore:flag_pole"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "APA",
+    "TWT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:solar_advanced"
+  }
+}
