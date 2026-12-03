@@ -36,6 +36,13 @@
     "galacticraftcore:oxygen_sealer",
     "galacticraftcore:oxygen_detector",
     "galacticraftcore:air_lock_frame",
-    "galacticraftcore:air_lock_controller"
+    "galacticraftcore:air_lock_controller",
+    "galacticraftcore:ore_copper_moon",
+    "galacticraftcore:ore_tin_moon",
+    "galacticraftcore:ore_cheese_moon",
+    "galacticraftcore:ore_sapphire_moon",
+    "galacticraftcore:landing_pad",
+    "galacticraftcore:buggy_pad",
+    "galacticraftcore:nasa_workbench"
   ]
 }

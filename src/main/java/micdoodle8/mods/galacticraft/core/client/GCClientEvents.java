@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCMenus;
 import micdoodle8.mods.galacticraft.core.client.gui.CircuitFabricatorScreen;
@@ -19,6 +20,7 @@ import micdoodle8.mods.galacticraft.core.client.gui.EnergyStorageScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.ExtendedInventoryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.FuelLoaderScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.NasaWorkbenchScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenCollectorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenCompressorScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenDecompressorScreen;
@@ -27,11 +29,17 @@ import micdoodle8.mods.galacticraft.core.client.gui.OxygenSealerScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenStorageModuleScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
+import micdoodle8.mods.galacticraft.core.client.render.BuggyRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.LanderRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
+import micdoodle8.mods.galacticraft.core.client.render.RocketRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -45,6 +53,11 @@ public final class GCClientEvents {
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_O,
             "key.categories.galacticraftcore");
+    public static final KeyMapping OPEN_CELESTIAL_MAP = new KeyMapping(
+            "key.galacticraftcore.open_celestial_map",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_M,
+            "key.categories.galacticraftcore");
 
     private GCClientEvents() {
     }
@@ -52,6 +65,19 @@ public final class GCClientEvents {
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_EXTENDED_INVENTORY);
+        event.register(OPEN_CELESTIAL_MAP);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(Constants.rl("moon"), new MoonDimensionEffects());
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(GCEntities.TIER_1_ROCKET.get(), RocketRenderer::new);
+        event.registerEntityRenderer(GCEntities.LANDER.get(), LanderRenderer::new);
+        event.registerEntityRenderer(GCEntities.BUGGY.get(), BuggyRenderer::new);
     }
 
     @SubscribeEvent
@@ -72,6 +98,7 @@ public final class GCClientEvents {
         event.register(GCMenus.OXYGEN_DECOMPRESSOR.get(), OxygenDecompressorScreen::new);
         event.register(GCMenus.OXYGEN_DISTRIBUTOR.get(), OxygenDistributorScreen::new);
         event.register(GCMenus.OXYGEN_SEALER.get(), OxygenSealerScreen::new);
+        event.register(GCMenus.NASA_WORKBENCH.get(), NasaWorkbenchScreen::new);
     }
 
     @SubscribeEvent

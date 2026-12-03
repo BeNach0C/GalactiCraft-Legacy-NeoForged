@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "group": "ingot_tin",
+  "ingredient": {
+    "item": "galacticraftcore:ore_tin_moon"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:ingot_tin"
+  }
+}

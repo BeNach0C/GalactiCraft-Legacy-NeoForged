@@ -76,7 +76,23 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.OXYGEN_SEALER.get(),
                 GCBlocks.OXYGEN_DETECTOR.get(),
                 GCBlocks.AIR_LOCK_FRAME.get(),
-                GCBlocks.AIR_LOCK_CONTROLLER.get());
+                GCBlocks.AIR_LOCK_CONTROLLER.get(),
+                GCBlocks.MOON_STONE.get(),
+                GCBlocks.MOON_DUNGEON_BRICK.get(),
+                GCBlocks.ORE_COPPER_MOON.get(),
+                GCBlocks.ORE_TIN_MOON.get(),
+                GCBlocks.ORE_CHEESE_MOON.get(),
+                GCBlocks.ORE_SAPPHIRE_MOON.get(),
+                GCBlocks.LANDING_PAD.get(),
+                GCBlocks.BUGGY_PAD.get(),
+                GCBlocks.NASA_WORKBENCH.get());
+
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
+                GCBlocks.MOON_TURF.get(),
+                GCBlocks.MOON_DIRT.get());
+
+        tag(BlockTags.MINEABLE_WITH_AXE).add(
+                GCBlocks.PARACHEST.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL).add(
                 GCBlocks.ORE_COPPER.get(),
@@ -115,7 +131,14 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.OXYGEN_SEALER.get(),
                 GCBlocks.OXYGEN_DETECTOR.get(),
                 GCBlocks.AIR_LOCK_FRAME.get(),
-                GCBlocks.AIR_LOCK_CONTROLLER.get());
+                GCBlocks.AIR_LOCK_CONTROLLER.get(),
+                GCBlocks.ORE_COPPER_MOON.get(),
+                GCBlocks.ORE_TIN_MOON.get(),
+                GCBlocks.ORE_CHEESE_MOON.get(),
+                GCBlocks.ORE_SAPPHIRE_MOON.get(),
+                GCBlocks.LANDING_PAD.get(),
+                GCBlocks.BUGGY_PAD.get(),
+                GCBlocks.NASA_WORKBENCH.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(GCBlocks.FALLEN_METEOR.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(GCBlocks.BLOCK_METEORIC_IRON.get());
@@ -124,15 +147,19 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(GCBlocks.TIN_SLAB_1.get(), GCBlocks.TIN_SLAB_2.get());
         tag(BlockTags.WALLS).add(GCBlocks.TIN_WALL_1.get(), GCBlocks.TIN_WALL_2.get());
 
-        tag(GCTags.Blocks.ORES_COPPER).add(GCBlocks.ORE_COPPER.get());
-        tag(GCTags.Blocks.ORES_TIN).add(GCBlocks.ORE_TIN.get());
+        tag(GCTags.Blocks.ORES_COPPER).add(GCBlocks.ORE_COPPER.get(), GCBlocks.ORE_COPPER_MOON.get());
+        tag(GCTags.Blocks.ORES_TIN).add(GCBlocks.ORE_TIN.get(), GCBlocks.ORE_TIN_MOON.get());
         tag(GCTags.Blocks.ORES_ALUMINUM).add(GCBlocks.ORE_ALUMINUM.get());
         tag(GCTags.Blocks.ORES_SILICON).add(GCBlocks.ORE_SILICON.get());
         tag(Tags.Blocks.ORES).add(
                 GCBlocks.ORE_COPPER.get(),
                 GCBlocks.ORE_TIN.get(),
                 GCBlocks.ORE_ALUMINUM.get(),
-                GCBlocks.ORE_SILICON.get());
+                GCBlocks.ORE_SILICON.get(),
+                GCBlocks.ORE_COPPER_MOON.get(),
+                GCBlocks.ORE_TIN_MOON.get(),
+                GCBlocks.ORE_CHEESE_MOON.get(),
+                GCBlocks.ORE_SAPPHIRE_MOON.get());
 
         tag(GCTags.Blocks.STORAGE_BLOCKS_COPPER).add(GCBlocks.BLOCK_COPPER.get());
         tag(GCTags.Blocks.STORAGE_BLOCKS_TIN).add(GCBlocks.BLOCK_TIN.get());

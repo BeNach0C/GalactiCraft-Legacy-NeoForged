@@ -41,8 +41,8 @@ public class GCRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // Smelting + Blasting
-        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_COPPER.get()), GCItems.INGOT_COPPER.get(), 0.7F, "ingot_copper");
-        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_TIN.get()), GCItems.INGOT_TIN.get(), 0.7F, "ingot_tin");
+        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_COPPER.get(), GCBlocks.ORE_COPPER_MOON.get()), GCItems.INGOT_COPPER.get(), 0.7F, "ingot_copper");
+        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_TIN.get(), GCBlocks.ORE_TIN_MOON.get()), GCItems.INGOT_TIN.get(), 0.7F, "ingot_tin");
         oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_ALUMINUM.get()), GCItems.INGOT_ALUMINUM.get(), 0.7F, "ingot_aluminum");
         oreSmeltingAndBlasting(output, List.of(GCItems.METEORIC_IRON_RAW.get()), GCItems.METEORIC_IRON_INGOT.get(), 1.0F, "meteoric_iron_ingot");
 
@@ -540,6 +540,83 @@ public class GCRecipeProvider extends RecipeProvider {
                 .requires(GCBlocks.AIR_LOCK_FRAME.get())
                 .requires(GCItems.WAFER_BASIC.get())
                 .unlockedBy("has_air_lock_frame", has(GCBlocks.AIR_LOCK_FRAME.get()))
+                .save(output);
+
+        // Phase 4 Rocket Parts, Pads, NASA Workbench & Cheeseburger
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.NOSE_CONE.get())
+                .pattern(" T ")
+                .pattern("P P")
+                .pattern("P P")
+                .define('T', Blocks.REDSTONE_TORCH)
+                .define('P', GCItems.HEAVY_PLATING_T1.get())
+                .unlockedBy("has_heavy_plating", has(GCItems.HEAVY_PLATING_T1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.ROCKET_FINS.get())
+                .pattern(" S ")
+                .pattern("PSP")
+                .pattern("P P")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('P', GCItems.HEAVY_PLATING_T1.get())
+                .unlockedBy("has_heavy_plating", has(GCItems.HEAVY_PLATING_T1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.ROCKET_ENGINE_T1.get())
+                .pattern(" B ")
+                .pattern("PFP")
+                .pattern("PVV")
+                .define('B', Items.FLINT_AND_STEEL)
+                .define('P', GCItems.HEAVY_PLATING_T1.get())
+                .define('F', GCItems.CANISTER_TIN.get())
+                .define('V', GCItems.AIR_VENT.get())
+                .unlockedBy("has_heavy_plating", has(GCItems.HEAVY_PLATING_T1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.ROCKET_BOOSTER_T1.get())
+                .pattern("MFM")
+                .pattern("PWP")
+                .pattern("PVP")
+                .define('M', GCTags.Items.PLATES_METEORIC_IRON)
+                .define('F', GCItems.FUEL_CANISTER.get())
+                .define('P', GCItems.HEAVY_PLATING_T1.get())
+                .define('W', Items.FLINT_AND_STEEL)
+                .define('V', GCItems.AIR_VENT.get())
+                .unlockedBy("has_heavy_plating", has(GCItems.HEAVY_PLATING_T1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.LANDING_PAD.get(), 9)
+                .pattern("CCC")
+                .pattern("III")
+                .define('C', GCTags.Items.PLATES_IRON)
+                .define('I', Items.IRON_BLOCK)
+                .unlockedBy("has_compressed_iron", has(GCTags.Items.PLATES_IRON))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.BUGGY_PAD.get(), 9)
+                .pattern("CCC")
+                .pattern("SSS")
+                .define('C', GCTags.Items.PLATES_STEEL)
+                .define('S', Items.IRON_BLOCK)
+                .unlockedBy("has_compressed_steel", has(GCTags.Items.PLATES_STEEL))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.NASA_WORKBENCH.get())
+                .pattern("SWS")
+                .pattern("LCL")
+                .pattern("SRS")
+                .define('S', GCTags.Items.PLATES_STEEL)
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('L', Items.LEVER)
+                .define('C', Blocks.CRAFTING_TABLE)
+                .define('R', Items.REDSTONE_TORCH)
+                .unlockedBy("has_wafer_advanced", has(GCItems.WAFER_ADVANCED.get()))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, GCItems.CHEESEBURGER.get())
+                .requires(Items.BREAD)
+                .requires(Items.COOKED_BEEF)
+                .requires(GCItems.CHEESE_SLICE.get())
+                .unlockedBy("has_cheese_slice", has(GCItems.CHEESE_SLICE.get()))
                 .save(output);
     }
 

@@ -16,6 +16,8 @@ import micdoodle8.mods.galacticraft.core.tile.ElectricFurnaceBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.EnergyStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.FuelLoaderBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.LandingPadBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.NasaWorkbenchBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
@@ -157,6 +159,17 @@ public final class GCBlockEntities {
                             GCBlockEntities.AIR_LOCK_CONTROLLER.get(), pos, state,
                             GCBlocks.AIR_LOCK_FRAME, GCBlocks.AIR_LOCK_SEAL),
                     GCBlocks.AIR_LOCK_CONTROLLER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<LandingPadBlockEntity>> LANDING_PAD =
+            BLOCK_ENTITIES.register("landing_pad", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new LandingPadBlockEntity(GCBlockEntities.LANDING_PAD.get(), pos, state),
+                    GCBlocks.LANDING_PAD.get(),
+                    GCBlocks.BUGGY_PAD.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NasaWorkbenchBlockEntity>> NASA_WORKBENCH =
+            BLOCK_ENTITIES.register("nasa_workbench", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new NasaWorkbenchBlockEntity(GCBlockEntities.NASA_WORKBENCH.get(), pos, state),
+                    GCBlocks.NASA_WORKBENCH.get()).build(null));
 
     private GCBlockEntities() {
     }

@@ -9,12 +9,19 @@ package micdoodle8.mods.galacticraft.core.network;
 
 import io.netty.buffer.ByteBuf;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.celestial.CelestialBody;
+import micdoodle8.mods.galacticraft.core.celestial.CelestialRegistry;
 import micdoodle8.mods.galacticraft.core.client.ClientOxygenHudState;
+import micdoodle8.mods.galacticraft.core.client.ClientScreenOpener;
+import micdoodle8.mods.galacticraft.core.dimension.GCTravelHelper;
+import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
+import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,6 +40,31 @@ public final class GCNetwork {
                 new Type<>(Constants.rl("open_extended_inventory"));
         public static final StreamCodec<ByteBuf, OpenExtendedInventoryPayload> STREAM_CODEC =
                 StreamCodec.unit(new OpenExtendedInventoryPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record RocketLaunchPayload() implements CustomPacketPayload {
+        public static final Type<RocketLaunchPayload> TYPE =
+                new Type<>(Constants.rl("rocket_launch"));
+        public static final StreamCodec<ByteBuf, RocketLaunchPayload> STREAM_CODEC =
+                StreamCodec.unit(new RocketLaunchPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record LanderBrakePayload(boolean braking) implements CustomPacketPayload {
+        public static final Type<LanderBrakePayload> TYPE =
+                new Type<>(Constants.rl("lander_brake"));
+        public static final StreamCodec<ByteBuf, LanderBrakePayload> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, LanderBrakePayload::braking,
+                LanderBrakePayload::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -64,6 +96,31 @@ public final class GCNetwork {
         }
     }
 
+    public record OpenCelestialScreenPayload() implements CustomPacketPayload {
+        public static final Type<OpenCelestialScreenPayload> TYPE =
+                new Type<>(Constants.rl("open_celestial_screen"));
+        public static final StreamCodec<ByteBuf, OpenCelestialScreenPayload> STREAM_CODEC =
+                StreamCodec.unit(new OpenCelestialScreenPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record TravelToBodyPayload(ResourceLocation bodyId) implements CustomPacketPayload {
+        public static final Type<TravelToBodyPayload> TYPE =
+                new Type<>(Constants.rl("travel_to_body"));
+        public static final StreamCodec<ByteBuf, TravelToBodyPayload> STREAM_CODEC = StreamCodec.composite(
+                ResourceLocation.STREAM_CODEC, TravelToBodyPayload::bodyId,
+                TravelToBodyPayload::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     @SubscribeEvent
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(Constants.MOD_ID_CORE).versioned("1");
@@ -71,10 +128,26 @@ public final class GCNetwork {
                 OpenExtendedInventoryPayload.TYPE,
                 OpenExtendedInventoryPayload.STREAM_CODEC,
                 GCNetwork::handleOpenExtendedInventory);
+        registrar.playToServer(
+                TravelToBodyPayload.TYPE,
+                TravelToBodyPayload.STREAM_CODEC,
+                GCNetwork::handleTravelToBody);
+        registrar.playToServer(
+                RocketLaunchPayload.TYPE,
+                RocketLaunchPayload.STREAM_CODEC,
+                GCNetwork::handleRocketLaunch);
+        registrar.playToServer(
+                LanderBrakePayload.TYPE,
+                LanderBrakePayload.STREAM_CODEC,
+                GCNetwork::handleLanderBrake);
         registrar.playToClient(
                 SyncOxygenHudPayload.TYPE,
                 SyncOxygenHudPayload.STREAM_CODEC,
                 GCNetwork::handleSyncOxygenHud);
+        registrar.playToClient(
+                OpenCelestialScreenPayload.TYPE,
+                OpenCelestialScreenPayload.STREAM_CODEC,
+                GCNetwork::handleOpenCelestialScreen);
     }
 
     private static void handleOpenExtendedInventory(OpenExtendedInventoryPayload payload, IPayloadContext context) {
@@ -95,6 +168,40 @@ public final class GCNetwork {
             ClientOxygenHudState.tank2Max = payload.tank2Max();
             ClientOxygenHudState.hasGear = payload.hasGear();
             ClientOxygenHudState.breathable = payload.breathable();
+        });
+    }
+
+    private static void handleOpenCelestialScreen(OpenCelestialScreenPayload payload, IPayloadContext context) {
+        context.enqueueWork(ClientScreenOpener::openCelestialScreen);
+    }
+
+    private static void handleTravelToBody(TravelToBodyPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof ServerPlayer serverPlayer)) {
+                return;
+            }
+            CelestialBody body = CelestialRegistry.get(payload.bodyId()).orElse(null);
+            if (body != null && body.isReachable(1) && body.targetDimension() != null) {
+                GCTravelHelper.travelPlayer(serverPlayer, body.targetDimension(), true);
+            }
+        });
+    }
+
+    private static void handleRocketLaunch(RocketLaunchPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer
+                    && serverPlayer.getVehicle() instanceof Tier1RocketEntity rocket) {
+                rocket.startLaunchCountdown();
+            }
+        });
+    }
+
+    private static void handleLanderBrake(LanderBrakePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer
+                    && serverPlayer.getVehicle() instanceof LanderEntity lander) {
+                lander.setBraking(payload.braking());
+            }
         });
     }
 }

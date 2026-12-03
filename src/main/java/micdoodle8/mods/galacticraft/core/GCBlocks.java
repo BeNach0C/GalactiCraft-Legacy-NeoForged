@@ -14,6 +14,8 @@ import java.util.function.Supplier;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockControllerBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AirLockSealBlock;
 import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.LandingPadBlock;
+import micdoodle8.mods.galacticraft.core.blocks.NasaWorkbenchBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenDetectorBlock;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
@@ -340,6 +342,68 @@ public final class GCBlocks {
                     GCBlockEntities.AIR_LOCK_CONTROLLER,
                     GCBlocks.AIR_LOCK_FRAME,
                     GCBlocks.AIR_LOCK_SEAL));
+
+    // Phase 4 Moon Terrain, Ores & Structures
+    public static final DeferredBlock<Block> MOON_TURF = registerBlock("moon_turf",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(SoundType.GRAVEL)
+                    .strength(0.5F)));
+    public static final DeferredBlock<Block> MOON_DIRT = registerBlock("moon_dirt",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(SoundType.GRAVEL)
+                    .strength(0.5F)));
+    public static final DeferredBlock<Block> MOON_STONE = registerBlock("moon_stone",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(1.5F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> MOON_DUNGEON_BRICK = registerBlock("moon_dungeon_brick",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .sound(SoundType.STONE)
+                    .strength(4.0F, 12.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_COPPER_MOON = registerBlock("ore_copper_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_TIN_MOON = registerBlock("ore_tin_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_CHEESE_MOON = registerBlock("ore_cheese_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_SAPPHIRE_MOON = registerBlock("ore_sapphire_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> PARACHEST = registerBlock("parachest",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .sound(SoundType.WOOD)
+                    .strength(2.5F)));
+
+    public static final DeferredBlock<LandingPadBlock> LANDING_PAD = registerBlock("landing_pad",
+            () -> new LandingPadBlock(metalDecoProps().noOcclusion(),
+                    LandingPadBlock.PadType.ROCKET, GCBlockEntities.LANDING_PAD));
+    public static final DeferredBlock<LandingPadBlock> BUGGY_PAD = registerBlock("buggy_pad",
+            () -> new LandingPadBlock(metalDecoProps().noOcclusion(),
+                    LandingPadBlock.PadType.BUGGY, GCBlockEntities.LANDING_PAD));
+    public static final DeferredBlock<NasaWorkbenchBlock> NASA_WORKBENCH = registerBlock("nasa_workbench",
+            () -> new NasaWorkbenchBlock(machineProps(), GCBlockEntities.NASA_WORKBENCH));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",

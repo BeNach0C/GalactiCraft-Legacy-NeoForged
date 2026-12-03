@@ -8,6 +8,8 @@
 package micdoodle8.mods.galacticraft.core;
 
 import com.mojang.logging.LogUtils;
+import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
+import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -26,9 +28,11 @@ public class GalacticraftCore {
         GCBlocks.register(modEventBus);
         GCItems.register(modEventBus);
         GCBlockEntities.register(modEventBus);
+        GCEntities.register(modEventBus);
         GCMenus.register(modEventBus);
         GCRecipes.register(modEventBus);
         GCCreativeTabs.register(modEventBus);
+        OxygenAtmosphereManager.registerVacuumDimension(GCDimensions.MOON);
         LOGGER.info("Galacticraft Legacy Core (NeoForge 1.21.1) initialized.");
     }
 }

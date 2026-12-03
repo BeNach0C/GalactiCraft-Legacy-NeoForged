@@ -28,6 +28,16 @@ public final class GCDataComponents {
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FUEL =
+            DATA_COMPONENTS.registerComponentType("fuel", builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHEST_COUNT =
+            DATA_COMPONENTS.registerComponentType("chest_count", builder -> builder
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT));
+
     private GCDataComponents() {
     }
 

@@ -15,6 +15,7 @@ import micdoodle8.mods.galacticraft.core.inventory.EnergyStorageMenu;
 import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import micdoodle8.mods.galacticraft.core.inventory.FuelLoaderMenu;
 import micdoodle8.mods.galacticraft.core.inventory.IngotCompressorMenu;
+import micdoodle8.mods.galacticraft.core.inventory.NasaWorkbenchMenu;
 import micdoodle8.mods.galacticraft.core.inventory.OxygenCollectorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.OxygenCompressorMenu;
 import micdoodle8.mods.galacticraft.core.inventory.OxygenDecompressorMenu;
@@ -81,6 +82,9 @@ public final class GCMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<OxygenSealerMenu>> OXYGEN_SEALER =
             MENUS.register("oxygen_sealer", () -> IMenuTypeExtension.create(OxygenSealerMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<NasaWorkbenchMenu>> NASA_WORKBENCH =
+            MENUS.register("nasa_workbench", () -> IMenuTypeExtension.create(NasaWorkbenchMenu::new));
 
     private GCMenus() {
     }
