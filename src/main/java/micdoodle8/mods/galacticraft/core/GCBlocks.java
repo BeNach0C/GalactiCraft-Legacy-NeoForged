@@ -11,6 +11,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Supplier;
+import micdoodle8.mods.galacticraft.core.blocks.AluminumWireBlock;
+import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
+import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.item.BlockItem;
@@ -192,6 +197,27 @@ public final class GCBlocks {
                     .strength(3.0F, 10.0F)
                     .requiresCorrectToolForDrops()));
 
+    // Aluminum Wires
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE = registerBlock("aluminum_wire",
+            () -> new AluminumWireBlock(200, false, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_HEAVY = registerBlock("aluminum_wire_heavy",
+            () -> new AluminumWireBlock(400, false, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH = registerBlock("aluminum_wire_switch",
+            () -> new AluminumWireBlock(200, true, wireProps()));
+    public static final DeferredBlock<AluminumWireBlock> ALUMINUM_WIRE_SWITCH_HEAVY = registerBlock("aluminum_wire_switch_heavy",
+            () -> new AluminumWireBlock(400, true, wireProps()));
+
+    // Core Machines (Golden References + Phase 2)
+    public static final DeferredBlock<AbstractMachineBlock<CoalGeneratorBlockEntity>> COAL_GENERATOR =
+            registerBlock("coal_generator", () -> new AbstractMachineBlock<>(
+                    machineProps(), CoalGeneratorBlockEntity::new, GCBlockEntities.COAL_GENERATOR));
+    public static final DeferredBlock<AbstractMachineBlock<IngotCompressorBlockEntity>> COMPRESSOR =
+            registerBlock("compressor", () -> new AbstractMachineBlock<>(
+                    machineProps(), IngotCompressorBlockEntity::new, GCBlockEntities.COMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
+            registerBlock("electric_compressor", () -> new AbstractMachineBlock<>(
+                    machineProps(), ElectricCompressorBlockEntity::new, GCBlockEntities.ELECTRIC_COMPRESSOR));
+
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
             () -> new LiquidBlock(GCFluids.OIL_STILL.get(), BlockBehaviour.Properties.of()
@@ -223,6 +249,22 @@ public final class GCBlocks {
                 .mapColor(MapColor.METAL)
                 .sound(SoundType.METAL)
                 .strength(2.0F, 6.0F)
+                .requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties wireProps() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(SoundType.METAL)
+                .strength(0.3F, 1.5F)
+                .noOcclusion();
+    }
+
+    public static BlockBehaviour.Properties machineProps() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(SoundType.METAL)
+                .strength(5.0F, 10.0F)
                 .requiresCorrectToolForDrops();
     }
 

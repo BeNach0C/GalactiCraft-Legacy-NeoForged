@@ -94,6 +94,7 @@ public final class GCItems {
     public static final DeferredItem<Item> BUGGY_WHEEL = registerBasic("buggy_wheel");
     public static final DeferredItem<Item> BUGGY_SEAT = registerBasic("buggy_seat");
     public static final DeferredItem<Item> BUGGY_STORAGE = registerBasic("buggy_storage");
+    public static final DeferredItem<Item> HEAVY_PLATING_T1 = registerBasic("heavy_plating");
 
     // Fluid buckets
     public static final DeferredItem<BucketItem> BUCKET_OIL = registerItem("bucket_oil",

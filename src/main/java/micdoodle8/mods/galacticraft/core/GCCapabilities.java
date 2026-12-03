@@ -1,0 +1,36 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core;
+
+import micdoodle8.mods.galacticraft.core.tile.AbstractMachineBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+@EventBusSubscriber(modid = Constants.MOD_ID_CORE)
+public final class GCCapabilities {
+    private GCCapabilities() {
+    }
+
+    @SubscribeEvent
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        registerMachine(event, GCBlockEntities.COAL_GENERATOR.get(), true);
+        registerMachine(event, GCBlockEntities.COMPRESSOR.get(), false);
+        registerMachine(event, GCBlockEntities.ELECTRIC_COMPRESSOR.get(), true);
+    }
+
+    private static <T extends AbstractMachineBlockEntity> void registerMachine(
+            RegisterCapabilitiesEvent event, BlockEntityType<T> type, boolean exposeEnergy) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (be, side) -> be.getInventory());
+        if (exposeEnergy) {
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.getEnergyStorage());
+        }
+    }
+}

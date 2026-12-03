@@ -1,0 +1,50 @@
+/*
+ * Copyright (c) 2026 Team Galacticraft & Port Contributors
+ *
+ * Licensed under the MIT license.
+ * See LICENSE file in the project root for details.
+ */
+
+package micdoodle8.mods.galacticraft.core;
+
+import micdoodle8.mods.galacticraft.core.tile.AluminumWireBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class GCBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Constants.MOD_ID_CORE);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AluminumWireBlockEntity>> ALUMINUM_WIRE =
+            BLOCK_ENTITIES.register("aluminum_wire", () -> BlockEntityType.Builder.of(
+                    AluminumWireBlockEntity::new,
+                    GCBlocks.ALUMINUM_WIRE.get(),
+                    GCBlocks.ALUMINUM_WIRE_HEAVY.get(),
+                    GCBlocks.ALUMINUM_WIRE_SWITCH.get(),
+                    GCBlocks.ALUMINUM_WIRE_SWITCH_HEAVY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoalGeneratorBlockEntity>> COAL_GENERATOR =
+            BLOCK_ENTITIES.register("coal_generator", () -> BlockEntityType.Builder.of(
+                    CoalGeneratorBlockEntity::new, GCBlocks.COAL_GENERATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IngotCompressorBlockEntity>> COMPRESSOR =
+            BLOCK_ENTITIES.register("compressor", () -> BlockEntityType.Builder.of(
+                    IngotCompressorBlockEntity::new, GCBlocks.COMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
+            BLOCK_ENTITIES.register("electric_compressor", () -> BlockEntityType.Builder.of(
+                    ElectricCompressorBlockEntity::new, GCBlocks.ELECTRIC_COMPRESSOR.get()).build(null));
+
+    private GCBlockEntities() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        BLOCK_ENTITIES.register(modEventBus);
+    }
+}

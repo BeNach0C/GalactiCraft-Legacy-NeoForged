@@ -9,16 +9,28 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCFluids;
+import micdoodle8.mods.galacticraft.core.GCMenus;
+import micdoodle8.mods.galacticraft.core.client.gui.CoalGeneratorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.ElectricCompressorScreen;
+import micdoodle8.mods.galacticraft.core.client.gui.IngotCompressorScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = Constants.MOD_ID_CORE, value = Dist.CLIENT)
 public final class GCClientEvents {
     private GCClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(GCMenus.COAL_GENERATOR.get(), CoalGeneratorScreen::new);
+        event.register(GCMenus.COMPRESSOR.get(), IngotCompressorScreen::new);
+        event.register(GCMenus.ELECTRIC_COMPRESSOR.get(), ElectricCompressorScreen::new);
     }
 
     @SubscribeEvent
