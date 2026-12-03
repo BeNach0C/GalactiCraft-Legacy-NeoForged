@@ -51,7 +51,7 @@ public class LanderRenderer extends EntityRenderer<LanderEntity> {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
     }
 
-    private static void addBox(
+    public static void addBox(
             PoseStack.Pose pose, VertexConsumer vc,
             float x0, float y0, float z0,
             float x1, float y1, float z1, int light) {

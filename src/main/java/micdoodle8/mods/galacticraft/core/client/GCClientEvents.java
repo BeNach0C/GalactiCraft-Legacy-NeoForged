@@ -29,11 +29,19 @@ import micdoodle8.mods.galacticraft.core.client.gui.OxygenSealerScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenStorageModuleScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
+import micdoodle8.mods.galacticraft.core.client.render.AlienVillagerRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.BuggyRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.EvolvedCreeperRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.EvolvedEndermanRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.EvolvedSkeletonRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.EvolvedSpiderRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.EvolvedZombieRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.LanderRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.MeteorRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
 import micdoodle8.mods.galacticraft.core.client.render.OrbitDimensionEffects;
 import micdoodle8.mods.galacticraft.core.client.render.RocketRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.SkeletonBossRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -80,6 +88,14 @@ public final class GCClientEvents {
         event.registerEntityRenderer(GCEntities.TIER_1_ROCKET.get(), RocketRenderer::new);
         event.registerEntityRenderer(GCEntities.LANDER.get(), LanderRenderer::new);
         event.registerEntityRenderer(GCEntities.BUGGY.get(), BuggyRenderer::new);
+        event.registerEntityRenderer(GCEntities.EVOLVED_ZOMBIE.get(), EvolvedZombieRenderer::new);
+        event.registerEntityRenderer(GCEntities.EVOLVED_SKELETON.get(), EvolvedSkeletonRenderer::new);
+        event.registerEntityRenderer(GCEntities.EVOLVED_SPIDER.get(), EvolvedSpiderRenderer::new);
+        event.registerEntityRenderer(GCEntities.EVOLVED_CREEPER.get(), EvolvedCreeperRenderer::new);
+        event.registerEntityRenderer(GCEntities.EVOLVED_ENDERMAN.get(), EvolvedEndermanRenderer::new);
+        event.registerEntityRenderer(GCEntities.ALIEN_VILLAGER.get(), AlienVillagerRenderer::new);
+        event.registerEntityRenderer(GCEntities.SKELETON_BOSS.get(), SkeletonBossRenderer::new);
+        event.registerEntityRenderer(GCEntities.METEOR.get(), MeteorRenderer::new);
     }
 
     @SubscribeEvent

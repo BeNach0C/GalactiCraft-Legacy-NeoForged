@@ -87,7 +87,8 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.BUGGY_PAD.get(),
                 GCBlocks.NASA_WORKBENCH.get(),
                 GCBlocks.SPACE_STATION_BASE.get(),
-                GCBlocks.SPIN_THRUSTER.get());
+                GCBlocks.SPIN_THRUSTER.get(),
+                GCBlocks.TREASURE_CHEST_T1.get());
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
                 GCBlocks.MOON_TURF.get(),
@@ -142,7 +143,8 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.BUGGY_PAD.get(),
                 GCBlocks.NASA_WORKBENCH.get(),
                 GCBlocks.SPACE_STATION_BASE.get(),
-                GCBlocks.SPIN_THRUSTER.get());
+                GCBlocks.SPIN_THRUSTER.get(),
+                GCBlocks.TREASURE_CHEST_T1.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(GCBlocks.FALLEN_METEOR.get());
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(GCBlocks.BLOCK_METEORIC_IRON.get());

@@ -998,5 +998,22 @@
   "key.galacticraftcore.open_celestial_map": "Open Celestial Map",
   "gui.galacticraftcore.celestial_selection": "Celestial Selection",
   "block.galacticraftcore.space_station_base": "Space Station Base",
-  "block.galacticraftcore.spin_thruster": "Spin Thruster"
+  "block.galacticraftcore.spin_thruster": "Spin Thruster",
+  "block.galacticraftcore.treasure_chest_t1": "Treasure Chest",
+  "block.galacticraftcore.dungeon_spawner": "Moon Dungeon Boss Spawner",
+  "entity.galacticraftcore.evolved_zombie": "Evolved Zombie",
+  "entity.galacticraftcore.evolved_skeleton": "Evolved Skeleton",
+  "entity.galacticraftcore.evolved_spider": "Evolved Spider",
+  "entity.galacticraftcore.evolved_creeper": "Evolved Creeper",
+  "entity.galacticraftcore.evolved_enderman": "Evolved Enderman",
+  "entity.galacticraftcore.alien_villager": "Alien Villager",
+  "entity.galacticraftcore.skeleton_boss": "Evolved Skeleton Boss",
+  "entity.galacticraftcore.meteor": "Meteor",
+  "item.galacticraftcore.evolved_zombie_spawn_egg": "Evolved Zombie Spawn Egg",
+  "item.galacticraftcore.evolved_skeleton_spawn_egg": "Evolved Skeleton Spawn Egg",
+  "item.galacticraftcore.evolved_spider_spawn_egg": "Evolved Spider Spawn Egg",
+  "item.galacticraftcore.evolved_creeper_spawn_egg": "Evolved Creeper Spawn Egg",
+  "item.galacticraftcore.evolved_enderman_spawn_egg": "Evolved Enderman Spawn Egg",
+  "item.galacticraftcore.alien_villager_spawn_egg": "Alien Villager Spawn Egg",
+  "item.galacticraftcore.skeleton_boss_spawn_egg": "Evolved Skeleton Boss Spawn Egg"
 }

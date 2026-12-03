@@ -103,6 +103,9 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         // Phase 5 Space Station Blocks
         dropSelf(GCBlocks.SPACE_STATION_BASE.get());
         dropSelf(GCBlocks.SPIN_THRUSTER.get());
+
+        // Phase 6 Moon Dungeon Blocks
+        dropSelf(GCBlocks.TREASURE_CHEST_T1.get());
     }
 
     @Override
@@ -111,7 +114,8 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
                 .map(DeferredHolder::get)
                 .filter(block -> !(block instanceof LiquidBlock)
                         && block != GCBlocks.GLOWSTONE_WALL_TORCH.get()
-                        && block != GCBlocks.AIR_LOCK_SEAL.get())
+                        && block != GCBlocks.AIR_LOCK_SEAL.get()
+                        && block != GCBlocks.DUNGEON_SPAWNER.get())
                 .collect(Collectors.toList());
     }
 }

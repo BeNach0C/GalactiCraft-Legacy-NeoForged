@@ -124,6 +124,19 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.CHEESEBURGER, "cheeseburger");
         generatedItem(GCItems.ROCKET_T1, "nose_cone");
         generatedItem(GCItems.BUGGY, "buggymat.seat");
+
+        // Phase 6 Spawn Eggs
+        spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_ZOMBIE);
+        spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_SKELETON);
+        spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_SPIDER);
+        spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_CREEPER);
+        spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_ENDERMAN);
+        spawnEggItem(GCItems.SPAWN_EGG_ALIEN_VILLAGER);
+        spawnEggItem(GCItems.SPAWN_EGG_SKELETON_BOSS);
+    }
+
+    protected void spawnEggItem(DeferredItem<? extends Item> item) {
+        withExistingParent(item.getId().getPath(), mcLoc("item/template_spawn_egg"));
     }
 
     protected void generatedItem(DeferredItem<? extends Item> item, String textureName) {

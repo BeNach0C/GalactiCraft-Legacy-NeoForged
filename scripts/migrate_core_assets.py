@@ -303,6 +303,25 @@ def main() -> None:
         # Phase 5 Space Station Blocks
         "block.galacticraftcore.space_station_base": "Space Station Base",
         "block.galacticraftcore.spin_thruster": legacy_or("tile.spin_thruster.name", "Spin Thruster"),
+
+        # Phase 6 Moon Dungeon Blocks, Entities & Spawn Eggs
+        "block.galacticraftcore.treasure_chest_t1": legacy_or("tile.treasure_chest.name", "Tier 1 Treasure Chest"),
+        "block.galacticraftcore.dungeon_spawner": "Moon Dungeon Boss Spawner",
+        "entity.galacticraftcore.evolved_zombie": legacy_or("entity.evolved_zombie.name", "Evolved Zombie"),
+        "entity.galacticraftcore.evolved_skeleton": legacy_or("entity.evolved_skeleton.name", "Evolved Skeleton"),
+        "entity.galacticraftcore.evolved_spider": legacy_or("entity.evolved_spider.name", "Evolved Spider"),
+        "entity.galacticraftcore.evolved_creeper": legacy_or("entity.evolved_creeper.name", "Evolved Creeper"),
+        "entity.galacticraftcore.evolved_enderman": legacy_or("entity.evolved_enderman.name", "Evolved Enderman"),
+        "entity.galacticraftcore.alien_villager": legacy_or("entity.alien_villager.name", "Alien Villager"),
+        "entity.galacticraftcore.skeleton_boss": legacy_or("entity.evolved_skeleton_boss.name", "Evolved Skeleton Boss"),
+        "entity.galacticraftcore.meteor": legacy_or("entity.meteor.name", "Meteor"),
+        "item.galacticraftcore.evolved_zombie_spawn_egg": "Evolved Zombie Spawn Egg",
+        "item.galacticraftcore.evolved_skeleton_spawn_egg": "Evolved Skeleton Spawn Egg",
+        "item.galacticraftcore.evolved_spider_spawn_egg": "Evolved Spider Spawn Egg",
+        "item.galacticraftcore.evolved_creeper_spawn_egg": "Evolved Creeper Spawn Egg",
+        "item.galacticraftcore.evolved_enderman_spawn_egg": "Evolved Enderman Spawn Egg",
+        "item.galacticraftcore.alien_villager_spawn_egg": "Alien Villager Spawn Egg",
+        "item.galacticraftcore.skeleton_boss_spawn_egg": "Evolved Skeleton Boss Spawn Egg",
     })
 
     with open(en_us_path, "w", encoding="utf-8") as out:

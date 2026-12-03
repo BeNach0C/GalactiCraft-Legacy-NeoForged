@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:14:48.612341331	Loot Tables
+// 1.21.1	2026-12-03T18:28:52.765876655	Loot Tables
 b303b5bd324e1a631d3dff8e0ae283ea9f01a868 data/galacticraftcore/loot_table/blocks/air_lock_controller.json
 f941ce888e1646561be0898b20e72eac5b1ba87b data/galacticraftcore/loot_table/blocks/air_lock_frame.json
 265be42666579af08382639f63399750f878170c data/galacticraftcore/loot_table/blocks/aluminum_wire.json
@@ -66,3 +66,4 @@ fd1d3f6932b82d9eb22f7929435dd1c067c6c05a data/galacticraftcore/loot_table/blocks
 1589d11e10de8c0ae9dab7b58e9899a875af7bb8 data/galacticraftcore/loot_table/blocks/tin_stairs_2.json
 db4e8cc937428a8a3bc717e9a93775912c67b153 data/galacticraftcore/loot_table/blocks/tin_wall_1.json
 29ce0140cae2fe604b31bb11bd4babd144257041 data/galacticraftcore/loot_table/blocks/tin_wall_2.json
+90e75b232213ece669d015e3c337dfd4c5dbcef6 data/galacticraftcore/loot_table/blocks/treasure_chest_t1.json
