@@ -27,11 +27,13 @@ import micdoodle8.mods.galacticraft.core.client.gui.OxygenSealerScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.OxygenStorageModuleScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.RefineryScreen;
 import micdoodle8.mods.galacticraft.core.client.gui.SolarPanelScreen;
+import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -45,6 +47,11 @@ public final class GCClientEvents {
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_O,
             "key.categories.galacticraftcore");
+    public static final KeyMapping OPEN_CELESTIAL_MAP = new KeyMapping(
+            "key.galacticraftcore.open_celestial_map",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_M,
+            "key.categories.galacticraftcore");
 
     private GCClientEvents() {
     }
@@ -52,6 +59,12 @@ public final class GCClientEvents {
     @SubscribeEvent
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_EXTENDED_INVENTORY);
+        event.register(OPEN_CELESTIAL_MAP);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(Constants.rl("moon"), new MoonDimensionEffects());
     }
 
     @SubscribeEvent

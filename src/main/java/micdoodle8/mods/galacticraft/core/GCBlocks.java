@@ -341,6 +341,59 @@ public final class GCBlocks {
                     GCBlocks.AIR_LOCK_FRAME,
                     GCBlocks.AIR_LOCK_SEAL));
 
+    // Phase 4 Moon Terrain, Ores & Structures
+    public static final DeferredBlock<Block> MOON_TURF = registerBlock("moon_turf",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(SoundType.GRAVEL)
+                    .strength(0.5F)));
+    public static final DeferredBlock<Block> MOON_DIRT = registerBlock("moon_dirt",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(SoundType.GRAVEL)
+                    .strength(0.5F)));
+    public static final DeferredBlock<Block> MOON_STONE = registerBlock("moon_stone",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(1.5F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> MOON_DUNGEON_BRICK = registerBlock("moon_dungeon_brick",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .sound(SoundType.STONE)
+                    .strength(4.0F, 12.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_COPPER_MOON = registerBlock("ore_copper_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_TIN_MOON = registerBlock("ore_tin_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_CHEESE_MOON = registerBlock("ore_cheese_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> ORE_SAPPHIRE_MOON = registerBlock("ore_sapphire_moon",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .sound(SoundType.STONE)
+                    .strength(3.0F, 6.0F)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> PARACHEST = registerBlock("parachest",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .sound(SoundType.WOOD)
+                    .strength(2.5F)));
+
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
             () -> new LiquidBlock(GCFluids.OIL_STILL.get(), BlockBehaviour.Properties.of()

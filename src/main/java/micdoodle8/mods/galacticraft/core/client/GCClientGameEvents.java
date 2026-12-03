@@ -32,6 +32,9 @@ public final class GCClientGameEvents {
         while (GCClientEvents.OPEN_EXTENDED_INVENTORY.consumeClick()) {
             PacketDistributor.sendToServer(new GCNetwork.OpenExtendedInventoryPayload());
         }
+        while (GCClientEvents.OPEN_CELESTIAL_MAP.consumeClick()) {
+            ClientScreenOpener.openCelestialScreen();
+        }
     }
 
     @SubscribeEvent

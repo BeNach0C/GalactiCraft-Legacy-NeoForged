@@ -36,6 +36,8 @@ public final class GCItems {
 
     private static final FoodProperties CHEESE_FOOD = new FoodProperties.Builder()
             .nutrition(1).saturationModifier(0.1F).build();
+    private static final FoodProperties CHEESEBURGER_FOOD = new FoodProperties.Builder()
+            .nutrition(8).saturationModifier(0.8F).build();
     private static final FoodProperties DEHYDRATED_APPLE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.3F).build();
     private static final FoodProperties DEHYDRATED_CARROT_FOOD = new FoodProperties.Builder()
@@ -180,6 +182,22 @@ public final class GCItems {
     public static final DeferredItem<ParachuteItem> PARACHUTE_RED = registerParachute("parachute_red");
     public static final DeferredItem<ParachuteItem> PARACHUTE_TEAL = registerParachute("parachute_teal");
     public static final DeferredItem<ParachuteItem> PARACHUTE_YELLOW = registerParachute("parachute_yellow");
+
+    // Phase 4 Rocket Parts, Schematics & Moon Items
+    public static final DeferredItem<Item> NOSE_CONE = registerBasic("nose_cone");
+    public static final DeferredItem<Item> ROCKET_FINS = registerBasic("rocket_fins");
+    public static final DeferredItem<Item> ROCKET_ENGINE_T1 = registerBasic("rocket_engine_t1");
+    public static final DeferredItem<Item> ROCKET_BOOSTER_T1 = registerBasic("rocket_booster_t1");
+    public static final DeferredItem<Item> SCHEMATIC_BUGGY = registerItem("schematic_buggy",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SCHEMATIC_ROCKET_T2 = registerItem("schematic_rocket_t2",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> DUNGEON_KEY_T1 = registerItem("dungeon_key_t1",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> DUNGEON_FINDER = registerItem("dungeon_finder",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> CHEESEBURGER = registerItem("cheeseburger",
+            () -> new Item(new Item.Properties().food(CHEESEBURGER_FOOD)));
 
     private GCItems() {
     }
