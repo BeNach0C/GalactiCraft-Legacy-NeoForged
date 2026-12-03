@@ -10,6 +10,11 @@ package micdoodle8.mods.galacticraft.planets;
 import com.mojang.logging.LogUtils;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsArmorMaterials;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlockEntities;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
+import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
+import micdoodle8.mods.galacticraft.planets.asteroids.dimension.AsteroidsDimensions;
 import micdoodle8.mods.galacticraft.planets.mars.MarsArmorMaterials;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlockEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
@@ -37,8 +42,15 @@ public class GalacticraftPlanets {
         MarsBlockEntities.register(modEventBus);
         MarsEntities.register(modEventBus);
         MarsStructures.register(modEventBus);
+
+        AsteroidsArmorMaterials.register(modEventBus);
+        AsteroidsBlocks.register(modEventBus);
+        AsteroidsItems.register(modEventBus);
+        AsteroidsBlockEntities.register(modEventBus);
+
         MarsCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
+        OxygenAtmosphereManager.registerVacuumDimension(AsteroidsDimensions.ASTEROIDS);
         LOGGER.info("Galacticraft Legacy Planets (NeoForge 1.21.1) initialized.");
     }
 }
