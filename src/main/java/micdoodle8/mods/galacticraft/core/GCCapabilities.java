@@ -43,6 +43,8 @@ public final class GCCapabilities {
         registerOxygenMachine(event, GCBlockEntities.OXYGEN_STORAGE_MODULE.get(), false);
         registerOxygenMachine(event, GCBlockEntities.OXYGEN_COMPRESSOR.get(), true);
         registerOxygenMachine(event, GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), true);
+        registerOxygenMachine(event, GCBlockEntities.OXYGEN_SEALER.get(), true);
 
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());

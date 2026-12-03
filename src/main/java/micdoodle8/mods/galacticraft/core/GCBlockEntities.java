@@ -18,7 +18,9 @@ import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDistributorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenPipeBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenSealerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
@@ -129,6 +131,18 @@ public final class GCBlockEntities {
                     (pos, state) -> new OxygenDecompressorBlockEntity(
                             GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), pos, state, GCMenus.OXYGEN_DECOMPRESSOR),
                     GCBlocks.OXYGEN_DECOMPRESSOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenDistributorBlockEntity>> OXYGEN_DISTRIBUTOR =
+            BLOCK_ENTITIES.register("oxygen_distributor", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new OxygenDistributorBlockEntity(
+                            GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), pos, state, GCMenus.OXYGEN_DISTRIBUTOR),
+                    GCBlocks.OXYGEN_DISTRIBUTOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<OxygenSealerBlockEntity>> OXYGEN_SEALER =
+            BLOCK_ENTITIES.register("oxygen_sealer", () -> BlockEntityType.Builder.of(
+                    (pos, state) -> new OxygenSealerBlockEntity(
+                            GCBlockEntities.OXYGEN_SEALER.get(), pos, state, GCMenus.OXYGEN_SEALER, GCItems.AMBIENT_THERMAL_CONTROLLER),
+                    GCBlocks.OXYGEN_SEALER.get()).build(null));
 
     private GCBlockEntities() {
     }

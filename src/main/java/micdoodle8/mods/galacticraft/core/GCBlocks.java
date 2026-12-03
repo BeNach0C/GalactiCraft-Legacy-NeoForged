@@ -24,6 +24,8 @@ import micdoodle8.mods.galacticraft.core.tile.IngotCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenCompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDistributorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenSealerBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.RefineryBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.SolarPanelBlockEntity;
@@ -308,6 +310,18 @@ public final class GCBlocks {
                     (pos, state) -> new OxygenDecompressorBlockEntity(
                             GCBlockEntities.OXYGEN_DECOMPRESSOR.get(), pos, state, GCMenus.OXYGEN_DECOMPRESSOR),
                     GCBlockEntities.OXYGEN_DECOMPRESSOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenDistributorBlockEntity>> OXYGEN_DISTRIBUTOR =
+            registerBlock("oxygen_distributor", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenDistributorBlockEntity(
+                            GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), pos, state, GCMenus.OXYGEN_DISTRIBUTOR),
+                    GCBlockEntities.OXYGEN_DISTRIBUTOR));
+    public static final DeferredBlock<AbstractMachineBlock<OxygenSealerBlockEntity>> OXYGEN_SEALER =
+            registerBlock("oxygen_sealer", () -> new AbstractMachineBlock<>(
+                    machineProps(),
+                    (pos, state) -> new OxygenSealerBlockEntity(
+                            GCBlockEntities.OXYGEN_SEALER.get(), pos, state, GCMenus.OXYGEN_SEALER, GCItems.AMBIENT_THERMAL_CONTROLLER),
+                    GCBlockEntities.OXYGEN_SEALER));
 
     // Fluid blocks (no BlockItem)
     public static final DeferredBlock<LiquidBlock> CRUDE_OIL = BLOCKS.register("oil",
