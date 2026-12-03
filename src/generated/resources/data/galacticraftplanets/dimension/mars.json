@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftplanets:mars",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticraftplanets:mars"
+    },
+    "settings": "galacticraftplanets:mars"
+  }
+}

@@ -57,7 +57,7 @@ neoForge {
         data {
             data()
             gameDirectory = project.file('run/data')
-            programArguments.addAll '--mod', mod_id, '--all',
+            programArguments.addAll '--mod', mod_id, '--mod', 'galacticraftplanets', '--all', '--flat',
                     '--output', file('src/generated/resources/').getAbsolutePath(),
                     '--existing', file('src/main/resources/').getAbsolutePath()
         }

@@ -1,0 +1,27 @@
+{
+  "feature": "galacticraftplanets:ore_tin_mars",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 23
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 60
+        },
+        "min_inclusive": {
+          "absolute": -24
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "galacticraftcore:compressor",
+  "group": "compressor",
+  "ingredients": [
+    {
+      "item": "galacticraftcore:heavy_plating"
+    },
+    {
+      "item": "galacticraftcore:compressed_meteoric_iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:heavy_plating_t2"
+  }
+}

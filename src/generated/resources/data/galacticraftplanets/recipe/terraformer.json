@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "O": {
+      "item": "galacticraftcore:oxygen_concentrator"
+    },
+    "P": {
+      "item": "galacticraftcore:oxygen_pipe"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "DWD",
+    "OCO",
+    "DPD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:terraformer"
+  }
+}

@@ -14,6 +14,7 @@ import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.core.dimension.GCTravelHelper;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationData;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
+import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -35,6 +36,7 @@ public final class GCCommands {
         dispatcher.register(Commands.literal("gcplanet")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("moon").executes(ctx -> teleport(ctx.getSource(), GCDimensions.MOON, "Moon")))
+                .then(Commands.literal("mars").executes(ctx -> teleport(ctx.getSource(), MarsDimensions.MARS, "Mars")))
                 .then(Commands.literal("overworld").executes(ctx -> teleport(ctx.getSource(), Level.OVERWORLD, "Overworld")))
                 .then(Commands.literal("orbit").executes(ctx -> teleportToOrbit(ctx.getSource()))));
 

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:red_bed"
+    },
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t2"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "PBP",
+    "DWD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:cryogenic_chamber"
+  }
+}

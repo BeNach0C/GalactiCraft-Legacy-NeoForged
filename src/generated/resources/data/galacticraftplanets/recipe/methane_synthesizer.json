@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftplanets:carbon_fragments"
+    },
+    "C": {
+      "item": "galacticraftcore:canister_tin"
+    },
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "O": {
+      "item": "galacticraftcore:oxygen_concentrator"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "DBD",
+    "OWO",
+    "DCD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:methane_synthesizer"
+  }
+}

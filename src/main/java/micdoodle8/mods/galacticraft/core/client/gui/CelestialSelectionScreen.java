@@ -23,16 +23,22 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * Legacy-style Celestial Selection map screen for choosing planetary destinations and Space Stations.
  */
 public class CelestialSelectionScreen extends Screen {
+    private final int rocketTier;
     private CelestialBody selected = CelestialRegistry.MOON;
 
     public CelestialSelectionScreen() {
+        this(1);
+    }
+
+    public CelestialSelectionScreen(int rocketTier) {
         super(Component.literal("Celestial Selection"));
+        this.rocketTier = Math.max(1, rocketTier);
     }
 
     @Override
     protected void init() {
         super.init();
-        List<CelestialBody> targets = CelestialRegistry.reachableDestinations(1).stream()
+        List<CelestialBody> targets = CelestialRegistry.reachableDestinations(this.rocketTier).stream()
                 .filter(body -> !(body instanceof CelestialBody.Satellite))
                 .toList();
         int y = 48;
@@ -63,7 +69,7 @@ public class CelestialSelectionScreen extends Screen {
 
         addRenderableWidget(Button.builder(Component.literal("Launch"), btn -> {
             if (selected != null) {
-                PacketDistributor.sendToServer(new GCNetwork.TravelToBodyPayload(selected.id()));
+                PacketDistributor.sendToServer(new GCNetwork.TravelToBodyPayload(selected.id(), this.rocketTier));
                 onClose();
             }
         }).bounds(this.width - 130, this.height - 40, 100, 22).build());
@@ -78,7 +84,7 @@ public class CelestialSelectionScreen extends Screen {
         graphics.fill(0, 0, this.width, this.height, 0xFF040714);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        graphics.drawCenteredString(this.font, "Solar System: Sol", this.width / 2, 16, 0xFF88CCFF);
+        graphics.drawCenteredString(this.font, "Solar System: Sol (Tier " + this.rocketTier + ")", this.width / 2, 16, 0xFF88CCFF);
         graphics.drawString(this.font, "Space Stations", this.width - 170, 34, 0xFF88FFAA, true);
         graphics.drawString(this.font, "32 Tin, 16 Alum, 24 Iron, 1 Adv. Wafer", this.width - 196, this.height - 62, 0xFFCCCCCC, true);
 
@@ -88,6 +94,8 @@ public class CelestialSelectionScreen extends Screen {
         graphics.blit(Constants.rl("textures/gui/celestialbodies/sol.png"), centerX - 16, centerY - 16, 0, 0, 32, 32, 32, 32);
         graphics.blit(Constants.rl("textures/gui/celestialbodies/earth.png"), centerX + 52, centerY - 12, 0, 0, 24, 24, 24, 24);
         graphics.blit(Constants.rl("textures/gui/celestialbodies/moon.png"), centerX + 86, centerY - 6, 0, 0, 12, 12, 12, 12);
+        graphics.blit(Constants.rl(Constants.MOD_ID_PLANETS, "textures/gui/planets/mars.png"),
+                centerX + 116, centerY - 10, 0, 0, 20, 20, 20, 20);
 
         if (selected != null) {
             int infoX = 24;

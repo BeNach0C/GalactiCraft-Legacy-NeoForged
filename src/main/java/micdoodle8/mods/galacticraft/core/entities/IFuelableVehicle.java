@@ -16,4 +16,12 @@ public interface IFuelableVehicle {
     int getFuelStored();
 
     int getMaxFuelCapacity();
+
+    default boolean triggerLaunch() {
+        return false;
+    }
+
+    default boolean canLaunch() {
+        return false;
+    }
 }

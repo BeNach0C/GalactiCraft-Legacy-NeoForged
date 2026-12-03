@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "galacticraftplanets:compressed_desh"
+    },
+    "F": {
+      "item": "galacticraftcore:frequency_module"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t2"
+    },
+    "R": {
+      "tag": "c:plates/aluminum"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "WDW",
+    "DRD",
+    "PFP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:launch_controller"
+  }
+}

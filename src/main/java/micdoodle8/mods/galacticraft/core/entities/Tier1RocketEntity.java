@@ -134,6 +134,17 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
     }
 
     @Override
+    public boolean canLaunch() {
+        return this.getLaunchPhase() == PHASE_IDLE;
+    }
+
+    @Override
+    public boolean triggerLaunch() {
+        this.startLaunchCountdown();
+        return this.getLaunchPhase() == PHASE_IGNITED;
+    }
+
+    @Override
     public void tick() {
         super.tick();
 
@@ -188,7 +199,7 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
                         serverPlayer.stopRiding();
                         serverPlayer.getInventory().placeItemBackInInventory(stack);
                         GCNetwork.syncStationsToPlayer(serverPlayer);
-                        PacketDistributor.sendToPlayer(serverPlayer, new GCNetwork.OpenCelestialScreenPayload());
+                        PacketDistributor.sendToPlayer(serverPlayer, new GCNetwork.OpenCelestialScreenPayload(1));
                     }
                     this.discard();
                 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "D": {
+      "item": "galacticraftplanets:desh_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "tag": "c:strings"
+    }
+  },
+  "pattern": [
+    "LSL",
+    "DCD",
+    "LSL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:slimeling_cargo_bag"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "ingot_copper_mars",
+  "ingredient": {
+    "item": "galacticraftplanets:ore_copper_mars"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:ingot_copper"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "ingot_tin_mars",
+  "ingredient": {
+    "item": "galacticraftplanets:ore_tin_mars"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:ingot_tin"
+  }
+}

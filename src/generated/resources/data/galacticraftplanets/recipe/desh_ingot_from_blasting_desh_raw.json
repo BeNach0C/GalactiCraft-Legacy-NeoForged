@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.2,
+  "group": "desh_ingot",
+  "ingredient": {
+    "item": "galacticraftplanets:desh_raw"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:desh_ingot"
+  }
+}
