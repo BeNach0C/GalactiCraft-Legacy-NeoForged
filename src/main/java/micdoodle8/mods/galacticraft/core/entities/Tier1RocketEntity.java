@@ -134,6 +134,16 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
     }
 
     @Override
+    public boolean triggerLaunch() {
+        if (this.getLaunchPhase() == PHASE_IDLE && this.getFuelStored() > 0) {
+            this.setLaunchPhase(PHASE_IGNITED);
+            this.setCountdown(COUNTDOWN_TICKS);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public void tick() {
         super.tick();
 

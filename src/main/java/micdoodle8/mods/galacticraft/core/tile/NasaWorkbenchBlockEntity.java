@@ -103,15 +103,26 @@ public class NasaWorkbenchBlockEntity extends BlockEntity implements MenuProvide
                     && isEmptyOrItem(16, Items.CHEST);
 
             if (isRocketPattern) {
-                Item rocketItem = BuiltInRegistries.ITEM.getOptional(Constants.rl("rocket_t1")).orElse(Items.AIR);
-                if (rocketItem != Items.AIR) {
-                    ItemStack result = new ItemStack(rocketItem);
-                    result.set(GCDataComponents.CHEST_COUNT.get(), countNonEmptyAddons());
-                    result.set(GCDataComponents.FUEL.get(), 0);
-                    inventory.setStackInSlot(OUTPUT_SLOT, result);
-                } else {
-                    inventory.setStackInSlot(OUTPUT_SLOT, ItemStack.EMPTY);
-                }
+                setVehicleOutput(Constants.rl("rocket_t1"));
+                return;
+            }
+
+            Item platingT2 = BuiltInRegistries.ITEM
+                    .getOptional(Constants.rl(Constants.MOD_ID_PLANETS, "heavy_plating_t2")).orElse(Items.AIR);
+            Item finsT2 = BuiltInRegistries.ITEM
+                    .getOptional(Constants.rl(Constants.MOD_ID_PLANETS, "rocket_fins_t2")).orElse(Items.AIR);
+            if (platingT2 != Items.AIR && finsT2 != Items.AIR
+                    && cone.is(GCItems.NOSE_CONE.get())
+                    && allSlotsMatch(1, 8, platingT2)
+                    && inventory.getStackInSlot(9).is(finsT2)
+                    && inventory.getStackInSlot(10).is(finsT2)
+                    && inventory.getStackInSlot(11).is(GCItems.ROCKET_ENGINE_T1.get())
+                    && inventory.getStackInSlot(12).is(finsT2)
+                    && inventory.getStackInSlot(13).is(finsT2)
+                    && isEmptyOrItem(14, Items.CHEST)
+                    && isEmptyOrItem(15, Items.CHEST)
+                    && isEmptyOrItem(16, Items.CHEST)) {
+                setVehicleOutput(Constants.rl(Constants.MOD_ID_PLANETS, "rocket_t2"));
                 return;
             }
 
@@ -142,6 +153,27 @@ public class NasaWorkbenchBlockEntity extends BlockEntity implements MenuProvide
             inventory.setStackInSlot(OUTPUT_SLOT, ItemStack.EMPTY);
         } finally {
             updatingOutput = false;
+        }
+    }
+
+    private boolean allSlotsMatch(int from, int to, Item expected) {
+        for (int i = from; i <= to; i++) {
+            if (!inventory.getStackInSlot(i).is(expected)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void setVehicleOutput(net.minecraft.resources.ResourceLocation id) {
+        Item vehicleItem = BuiltInRegistries.ITEM.getOptional(id).orElse(Items.AIR);
+        if (vehicleItem != Items.AIR) {
+            ItemStack result = new ItemStack(vehicleItem);
+            result.set(GCDataComponents.CHEST_COUNT.get(), countNonEmptyAddons());
+            result.set(GCDataComponents.FUEL.get(), 0);
+            inventory.setStackInSlot(OUTPUT_SLOT, result);
+        } else {
+            inventory.setStackInSlot(OUTPUT_SLOT, ItemStack.EMPTY);
         }
     }
 

@@ -10,6 +10,12 @@ package micdoodle8.mods.galacticraft.planets;
 import com.mojang.logging.LogUtils;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
+import micdoodle8.mods.galacticraft.planets.mars.MarsArmorMaterials;
+import micdoodle8.mods.galacticraft.planets.mars.MarsBlockEntities;
+import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
+import micdoodle8.mods.galacticraft.planets.mars.MarsCreativeTabs;
+import micdoodle8.mods.galacticraft.planets.mars.MarsFluids;
+import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -22,6 +28,12 @@ public class GalacticraftPlanets {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GalacticraftPlanets(IEventBus modEventBus, ModContainer modContainer) {
+        MarsArmorMaterials.register(modEventBus);
+        MarsFluids.register(modEventBus);
+        MarsBlocks.register(modEventBus);
+        MarsItems.register(modEventBus);
+        MarsBlockEntities.register(modEventBus);
+        MarsCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
         LOGGER.info("Galacticraft Legacy Planets (NeoForge 1.21.1) initialized.");
     }
