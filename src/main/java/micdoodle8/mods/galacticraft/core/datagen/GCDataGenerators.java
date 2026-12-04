@@ -42,5 +42,7 @@ public final class GCDataGenerators {
         generator.addProvider(event.includeServer(), new GCLootTableProvider(packOutput, lookupProvider));
         generator.addProvider(event.includeServer(), new GCRecipeProvider(packOutput, lookupProvider));
         generator.addProvider(event.includeServer(), new GCWorldgenProvider(packOutput, lookupProvider));
+        generator.addProvider(
+                event.includeServer(), new GCAdvancementProvider(packOutput, lookupProvider, existingFileHelper));
     }
 }

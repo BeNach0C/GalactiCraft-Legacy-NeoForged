@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/key_t1",
+  "criteria": {
+    "got_schematic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:schematic_buggy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.moon_buggy_schematic.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:schematic_buggy"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.moon_buggy_schematic.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_schematic"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

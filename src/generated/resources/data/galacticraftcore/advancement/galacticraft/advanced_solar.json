@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/basic_solar",
+  "criteria": {
+    "advanced_solar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:solar_advanced"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.advanced_solar.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:solar_advanced"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.advanced_solar.title"
+    }
+  },
+  "requirements": [
+    [
+      "advanced_solar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

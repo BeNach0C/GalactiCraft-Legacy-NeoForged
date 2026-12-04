@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/basic_wafer",
+  "criteria": {
+    "advanced_wafer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:wafer_advanced"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.advanced_wafer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:wafer_advanced"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.advanced_wafer.title"
+    }
+  },
+  "requirements": [
+    [
+      "advanced_wafer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

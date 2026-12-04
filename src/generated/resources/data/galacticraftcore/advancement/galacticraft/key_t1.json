@@ -1,0 +1,34 @@
+{
+  "parent": "galacticraftcore:galacticraft/moon_dungeon",
+  "criteria": {
+    "got_key": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:dungeon_key_t1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.dungeon_key_moon.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:dungeon_key_t1"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.dungeon_key_moon.title"
+    }
+  },
+  "requirements": [
+    [
+      "got_key"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

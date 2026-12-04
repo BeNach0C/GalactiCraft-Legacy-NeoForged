@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/circuit_fabricator",
+  "criteria": {
+    "basic_wafer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:wafer_basic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.basic_wafer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:wafer_basic"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.basic_wafer.title"
+    }
+  },
+  "requirements": [
+    [
+      "basic_wafer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
