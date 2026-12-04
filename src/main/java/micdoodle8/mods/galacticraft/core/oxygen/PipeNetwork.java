@@ -16,7 +16,10 @@ import java.util.Set;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCTags;
 import micdoodle8.mods.galacticraft.core.blocks.OxygenPipeBlock;
+import micdoodle8.mods.galacticraft.core.tile.OxygenCollectorBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenDecompressorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.OxygenPipeBlockEntity;
+import micdoodle8.mods.galacticraft.core.tile.OxygenStorageModuleBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -68,15 +71,21 @@ public final class PipeNetwork {
 
                 IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, neighbor, dir.getOpposite());
                 if (handler != null && seenEndpoints.add(neighbor)) {
-                    if (currentPull) {
+                    var neighborBe = level.getBlockEntity(neighbor);
+                    boolean isOxygenProducer = neighborBe instanceof OxygenCollectorBlockEntity
+                            || neighborBe instanceof OxygenDecompressorBlockEntity
+                            || neighborBe instanceof OxygenStorageModuleBlockEntity;
+                    if (currentPull || isOxygenProducer) {
                         FluidStack sim = handler.drain(new FluidStack(GCFluids.OXYGEN_GAS.get(), 1), IFluidHandler.FluidAction.SIMULATE);
                         if (!sim.isEmpty() && sim.is(GCTags.Fluids.OXYGEN)) {
                             pullSources.add(handler);
                         }
                     }
-                    int accepted = handler.fill(new FluidStack(GCFluids.OXYGEN_GAS.get(), 1), IFluidHandler.FluidAction.SIMULATE);
-                    if (accepted > 0) {
-                        sinks.add(handler);
+                    if (!(neighborBe instanceof OxygenCollectorBlockEntity || neighborBe instanceof OxygenDecompressorBlockEntity)) {
+                        int accepted = handler.fill(new FluidStack(GCFluids.OXYGEN_GAS.get(), 1), IFluidHandler.FluidAction.SIMULATE);
+                        if (accepted > 0) {
+                            sinks.add(handler);
+                        }
                     }
                 }
             }

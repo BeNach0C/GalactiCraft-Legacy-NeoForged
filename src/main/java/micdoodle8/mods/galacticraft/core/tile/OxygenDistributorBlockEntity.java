@@ -79,7 +79,10 @@ public class OxygenDistributorBlockEntity extends AbstractOxygenMachineBlockEnti
 
     @Override
     protected int getOxygenExtraData(int index) {
-        return index == 0 ? Math.round(bubbleRadius * 10.0F) : 0;
+        if (index == 0) {
+            return level != null && level.isClientSide ? syncedRadiusTenths : Math.round(bubbleRadius * 10.0F);
+        }
+        return 0;
     }
 
     @Override

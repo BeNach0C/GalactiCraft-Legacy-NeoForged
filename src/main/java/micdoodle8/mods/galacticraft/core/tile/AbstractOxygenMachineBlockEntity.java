@@ -178,7 +178,8 @@ public abstract class AbstractOxygenMachineBlockEntity extends AbstractMachineBl
                 break;
             }
             BlockPos neighborPos = worldPosition.relative(dir);
-            if (level.getBlockEntity(neighborPos) instanceof OxygenPipeBlockEntity) {
+            var neighborBe = level.getBlockEntity(neighborPos);
+            if (neighborBe instanceof OxygenPipeBlockEntity || neighborBe instanceof AbstractOxygenMachineBlockEntity) {
                 continue;
             }
             IFluidHandler target = level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, dir.getOpposite());

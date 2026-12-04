@@ -168,7 +168,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 break;
             }
             BlockPos neighborPos = worldPosition.relative(dir);
-            if (level.getBlockEntity(neighborPos) instanceof AluminumWireBlockEntity) {
+            BlockEntity neighborBe = level.getBlockEntity(neighborPos);
+            if (neighborBe instanceof AluminumWireBlockEntity || neighborBe instanceof AbstractMachineBlockEntity) {
                 continue;
             }
             IEnergyStorage neighbor = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, dir.getOpposite());
