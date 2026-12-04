@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -70,10 +71,10 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(AsteroidsBlocks.BLOCK_TITANIUM, "block_titanium");
         simpleCube(AsteroidsBlocks.DENSE_ICE, "dense_ice");
         simpleCube(AsteroidsBlocks.WALKWAY, "walkway");
-        simpleCube(AsteroidsBlocks.BEAM_REFLECTOR, "beam_reflector");
-        simpleCube(AsteroidsBlocks.BEAM_RECEIVER, "beam_receiver");
-        simpleCube(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "telepad_short");
-        simpleCube(AsteroidsBlocks.MINER_BASE, "minerbase");
+        objBlock(AsteroidsBlocks.BEAM_REFLECTOR, "models/block/reflector.obj", "beam_reflector");
+        objBlock(AsteroidsBlocks.BEAM_RECEIVER, "models/block/receiver.obj", "beam_receiver");
+        objBlock(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "models/block/telepad_short.obj", "telepad_short");
+        objBlock(AsteroidsBlocks.MINER_BASE, "models/minerbase.obj", "minerbase");
 
         // Venus Blocks, Machines, Chest & Acid
         simpleCube(VenusBlocks.VENUS_ROCK_0, "venus_rock_0");
@@ -93,7 +94,7 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(VenusBlocks.BLOCK_LEAD, "block_lead");
         simpleCube(VenusBlocks.SPOUT, "spout");
         simpleCube(VenusBlocks.CRASHED_PROBE, "probe");
-        simpleCube(VenusBlocks.LASER_TURRET, "laser");
+        objBlock(VenusBlocks.LASER_TURRET, "models/laser.obj", "laser");
         simpleCube(VenusBlocks.VENUS_DUNGEON_SPAWNER, "dungeon_brick_venus_1");
 
         ModelFile webTorchModel = models().cross("web_torch", planetBlock("web_torch_0")).renderType("cutout");
@@ -151,6 +152,17 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(block.get(), model);
     }
 
+    protected void objBlock(DeferredBlock<? extends Block> block, String objPath, String particleTex) {
+        String path = block.getId().getPath();
+        ModelFile model = models().getBuilder(path)
+                .customLoader(ObjModelBuilder::begin)
+                .modelLocation(Constants.rl(Constants.MOD_ID_PLANETS, objPath))
+                .flipV(true)
+                .end()
+                .texture("particle", planetBlock(particleTex));
+        simpleBlockWithItem(block.get(), model);
+    }
+
     protected void chestBlock(DeferredBlock<? extends Block> block, String texName) {
         String path = block.getId().getPath();
         ResourceLocation tex = planetBlock(texName);
@@ -159,7 +171,7 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
                 .texture("chest", tex)
                 .texture("particle", tex)
                 .element().from(1, 0, 1).to(15, 14, 15)
-                .allFaces((dir, face) -> face.texture("#chest").uvs(0, 0, 16, 16))
+                .allFaces((dir, face) -> face.texture("#chest").uvs(0, 0, 14, 14))
                 .end();
         horizontalBlock(block.get(), state -> model);
         simpleBlockItem(block.get(), model);

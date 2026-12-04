@@ -36,6 +36,7 @@ import micdoodle8.mods.galacticraft.core.client.render.EvolvedEndermanRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedSkeletonRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedSpiderRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedZombieRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.GCModelLayers;
 import micdoodle8.mods.galacticraft.core.client.render.LanderRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.MeteorRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.MoonDimensionEffects;
@@ -96,6 +97,15 @@ public final class GCClientEvents {
         event.registerEntityRenderer(GCEntities.ALIEN_VILLAGER.get(), AlienVillagerRenderer::new);
         event.registerEntityRenderer(GCEntities.SKELETON_BOSS.get(), SkeletonBossRenderer::new);
         event.registerEntityRenderer(GCEntities.METEOR.get(), MeteorRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(GCModelLayers.EVOLVED_CREEPER, GCModelLayers::createEvolvedCreeperLayer);
+        event.registerLayerDefinition(GCModelLayers.EVOLVED_SKELETON, GCModelLayers::createEvolvedSkeletonLayer);
+        event.registerLayerDefinition(GCModelLayers.EVOLVED_SPIDER, GCModelLayers::createEvolvedSpiderLayer);
+        event.registerLayerDefinition(GCModelLayers.EVOLVED_ZOMBIE, GCModelLayers::createEvolvedZombieLayer);
+        event.registerLayerDefinition(GCModelLayers.SPIDER_QUEEN, GCModelLayers::createSpiderQueenLayer);
     }
 
     @SubscribeEvent

@@ -8,20 +8,21 @@
 package micdoodle8.mods.galacticraft.core.client.render;
 
 import micdoodle8.mods.galacticraft.core.Constants;
-import net.minecraft.client.renderer.entity.CreeperRenderer;
+import micdoodle8.mods.galacticraft.core.entities.EvolvedCreeperEntity;
+import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.monster.Creeper;
 
-public class EvolvedCreeperRenderer extends CreeperRenderer {
+public class EvolvedCreeperRenderer extends MobRenderer<EvolvedCreeperEntity, CreeperModel<EvolvedCreeperEntity>> {
     private static final ResourceLocation TEXTURE = Constants.rl("textures/model/creeper.png");
 
     public EvolvedCreeperRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, new CreeperModel<>(context.bakeLayer(GCModelLayers.EVOLVED_CREEPER)), 0.5F);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(Creeper entity) {
+    public ResourceLocation getTextureLocation(EvolvedCreeperEntity entity) {
         return TEXTURE;
     }
 }

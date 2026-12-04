@@ -11,7 +11,9 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -122,8 +124,8 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.DUNGEON_KEY_T1, "dungeon_key_t1");
         generatedItem(GCItems.DUNGEON_FINDER, "dungeonfinder");
         generatedItem(GCItems.CHEESEBURGER, "cheeseburger");
-        generatedItem(GCItems.ROCKET_T1, "nose_cone");
-        generatedItem(GCItems.BUGGY, "buggymat.seat");
+        objItem(GCItems.ROCKET_T1, "models/rocket_t1.obj", 0.25F, 0.0F, -6.0F);
+        objItem(GCItems.BUGGY, "models/buggy_inv.obj", 0.35F, 0.0F, 0.0F);
 
         // Phase 6 Spawn Eggs
         spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_ZOMBIE);
@@ -137,6 +139,30 @@ public class GCItemModelProvider extends ItemModelProvider {
 
     protected void spawnEggItem(DeferredItem<? extends Item> item) {
         withExistingParent(item.getId().getPath(), mcLoc("item/template_spawn_egg"));
+    }
+
+    protected void objItem(DeferredItem<? extends Item> item, String modelPath, float guiScale, float transX, float transY) {
+        getBuilder(item.getId().getPath())
+                .customLoader(ObjModelBuilder::begin)
+                .modelLocation(Constants.rl(modelPath))
+                .flipV(true)
+                .end()
+                .transforms()
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .translation(transX, transY, 0)
+                .scale(guiScale, guiScale, guiScale)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(75, 45, 0)
+                .translation(0, 2.5F, 0)
+                .scale(0.2F, 0.2F, 0.2F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(0.25F, 0.25F, 0.25F)
+                .end()
+                .end();
     }
 
     protected void generatedItem(DeferredItem<? extends Item> item, String textureName) {

@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "galacticraftplanets:models/minerbase.obj",
   "textures": {
-    "all": "galacticraftplanets:block/minerbase"
+    "particle": "galacticraftplanets:block/minerbase"
   }
 }

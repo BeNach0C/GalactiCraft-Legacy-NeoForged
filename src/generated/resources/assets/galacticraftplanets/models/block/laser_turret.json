@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "galacticraftplanets:models/laser.obj",
   "textures": {
-    "all": "galacticraftplanets:block/laser"
+    "particle": "galacticraftplanets:block/laser"
   }
 }

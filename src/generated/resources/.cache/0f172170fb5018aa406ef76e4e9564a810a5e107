@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:28:52.771075326	Item Models: galacticraftcore
+// 1.21.1	2026-12-04T18:57:33.498351704	Item Models: galacticraftcore
 717969f2bd5cff2f404fc19b463cd44e0df44dec assets/galacticraftcore/models/item/air_fan.json
 0c6144912566303172bb1b239beaff3e4fe388f4 assets/galacticraftcore/models/item/air_vent.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/alien_villager_spawn_egg.json
@@ -6,7 +6,7 @@ eadfa05b2efdbf74e18ef5ee38dbaa6efd50e8e6 assets/galacticraftcore/models/item/amb
 a7682be5083fb41007cb5dfac64aa397b51de16c assets/galacticraftcore/models/item/battery.json
 068be3808b11718f09b6dae62732f384b20d35ff assets/galacticraftcore/models/item/bucket_fuel.json
 073341bc3519fda833c948e23a9c671d7f58828e assets/galacticraftcore/models/item/bucket_oil.json
-79f4c0ce9fd44be4ea4546ed00e2edd3eade1287 assets/galacticraftcore/models/item/buggy.json
+73ab8b97b82b86493887c04c81ac8a3ac5ce45de assets/galacticraftcore/models/item/buggy.json
 79f4c0ce9fd44be4ea4546ed00e2edd3eade1287 assets/galacticraftcore/models/item/buggy_seat.json
 dfe9f7a6d256ff9b628bb62f47001d94a7c834a4 assets/galacticraftcore/models/item/buggy_storage.json
 b2c5926ed0760c52c1201b02412154764b934c5d assets/galacticraftcore/models/item/buggy_wheel.json
@@ -74,7 +74,7 @@ a24b9967cc1c29c15f5ee30d5bdc6e619628c32c assets/galacticraftcore/models/item/par
 f62079eb9f571f035eac89c140a3880a71fdf543 assets/galacticraftcore/models/item/rocket_booster_t1.json
 4576a7c13c2ed6a01b097911893fdcc45d8dc7fc assets/galacticraftcore/models/item/rocket_engine_t1.json
 01fbe35165d9acf051904c8a8eb1725511e79c29 assets/galacticraftcore/models/item/rocket_fins.json
-4492c7f32213486ce54d709f3275cc2c7a4a9358 assets/galacticraftcore/models/item/rocket_t1.json
+61cdd1e9d13c70686d5ce9fabb8d8876a6927c0c assets/galacticraftcore/models/item/rocket_t1.json
 89bfb9edb194e5f4962f806b0068d006bff475b9 assets/galacticraftcore/models/item/schematic_buggy.json
 ab3e00c599cacc17d344cfc08dd0482f68e0bb3f assets/galacticraftcore/models/item/schematic_rocket_t2.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/skeleton_boss_spawn_egg.json

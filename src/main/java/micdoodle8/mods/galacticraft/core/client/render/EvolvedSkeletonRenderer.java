@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.client.render;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.entities.EvolvedSkeletonEntity;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +18,7 @@ public class EvolvedSkeletonRenderer extends SkeletonRenderer<EvolvedSkeletonEnt
     private static final ResourceLocation TEXTURE = Constants.rl("textures/model/skeleton.png");
 
     public EvolvedSkeletonRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, GCModelLayers.EVOLVED_SKELETON, ModelLayers.SKELETON_INNER_ARMOR, ModelLayers.SKELETON_OUTER_ARMOR);
     }
 
     @Override

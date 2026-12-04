@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core.client.render;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ZombieRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -17,7 +18,7 @@ public class EvolvedZombieRenderer extends ZombieRenderer {
     private static final ResourceLocation TEXTURE = Constants.rl("textures/model/zombie.png");
 
     public EvolvedZombieRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, GCModelLayers.EVOLVED_ZOMBIE, ModelLayers.ZOMBIE_INNER_ARMOR, ModelLayers.ZOMBIE_OUTER_ARMOR);
     }
 
     @Override

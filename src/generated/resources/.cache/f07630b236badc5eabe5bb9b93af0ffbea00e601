@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:28:52.769155015	Block States: galacticraftcore
+// 1.21.1	2026-12-04T18:57:33.496461295	Block States: galacticraftcore
 09fb5770b4ad4ad8561291e5bafe086f2ff9d3b8 assets/galacticraftcore/blockstates/air_lock_controller.json
 d64819622d377a93c408abd8c81ed77414946595 assets/galacticraftcore/blockstates/air_lock_frame.json
 13a011207b90bc57c3bf7eaee65065bf835a9022 assets/galacticraftcore/blockstates/air_lock_seal.json
@@ -164,8 +164,8 @@ b30d19d3b23a28d009cf68b48fc4429d27b197d3 assets/galacticraftcore/models/block/ox
 87720d95ac9a196494561c8ca2c203555c785021 assets/galacticraftcore/models/block/oxygen_storage_module.json
 c80d45521aa03cd82d849efa6a37dc8d237fe23f assets/galacticraftcore/models/block/parachest.json
 3ef68ea5e0db6b50ee147bb0cd25a585357d5774 assets/galacticraftcore/models/block/refinery.json
-e7f4abcefc9269663db7ca1a4861e063922ee5e3 assets/galacticraftcore/models/block/solar_advanced.json
-9fdf57841ea1e3f5eb6ec224a9b3752e267209e3 assets/galacticraftcore/models/block/solar_basic.json
+9d31792508ddcbf19d4ebcdf4536b6adac34050a assets/galacticraftcore/models/block/solar_advanced.json
+92bba4cef98dad6e09fae320fb4afa1d32a0939e assets/galacticraftcore/models/block/solar_basic.json
 e5e71ab5ba4f2314ef0c1afd8f2dcbb8bd486049 assets/galacticraftcore/models/block/space_glass_clear.json
 e5e71ab5ba4f2314ef0c1afd8f2dcbb8bd486049 assets/galacticraftcore/models/block/space_glass_clear_tin.json
 64bc2152f106bc910bd87c8249387bcc9e5c558f assets/galacticraftcore/models/block/space_glass_strong.json
@@ -190,7 +190,7 @@ e7ebc5a5e75fc59297668a108ad10451f296ddd1 assets/galacticraftcore/models/block/ti
 79fbbdd14d9209a3d70b9cce8d79685758f3eb18 assets/galacticraftcore/models/block/tin_wall_2_post.json
 79ae499d244b5850b7c6232d4850c76d7f809c5f assets/galacticraftcore/models/block/tin_wall_2_side.json
 6399071117167f66830122c28c12ab63d69f101b assets/galacticraftcore/models/block/tin_wall_2_side_tall.json
-96713a8b68698e87cd19f7de5c979621e2fb22bf assets/galacticraftcore/models/block/treasure_chest_t1.json
+dcaf95a25bf5b2e5e80afceadff2c4e973a93f36 assets/galacticraftcore/models/block/treasure_chest_t1.json
 6cc4b977a1dee8fad5ebd4acc717515d6f00bb4e assets/galacticraftcore/models/item/air_lock_controller.json
 c707e5b7c2141af713cd71b0a5c634729f67da51 assets/galacticraftcore/models/item/air_lock_frame.json
 77069ba3e83746904704b5d662592fb4063a5299 assets/galacticraftcore/models/item/air_lock_seal.json

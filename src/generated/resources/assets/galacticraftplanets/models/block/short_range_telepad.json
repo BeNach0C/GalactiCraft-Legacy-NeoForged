@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "galacticraftplanets:models/block/telepad_short.obj",
   "textures": {
-    "all": "galacticraftplanets:block/telepad_short"
+    "particle": "galacticraftplanets:block/telepad_short"
   }
 }

@@ -13,7 +13,9 @@ import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
 import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -51,8 +53,8 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
         generatedItem(MarsItems.DESH_LEGGINGS, "desh_leggings");
         generatedItem(MarsItems.DESH_BOOTS, "desh_boots");
 
-        generatedItem(MarsItems.ROCKET_T2, "heavy_nose_cone");
-        generatedItem(MarsItems.CARGO_ROCKET, "heavy_nose_cone");
+        objItem(MarsItems.ROCKET_T2, "models/rocket_t2.obj", 0.22F, 0.0F, -6.0F);
+        objItem(MarsItems.CARGO_ROCKET, "models/cargo_rocket.obj", 0.22F, 0.0F, -6.0F);
 
         spawnEggItem(MarsItems.SPAWN_EGG_SLUDGELING);
         spawnEggItem(MarsItems.SPAWN_EGG_SLIMELING);
@@ -91,9 +93,9 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
         generatedItem(AsteroidsItems.TITANIUM_LEGGINGS, "titanium_leggings");
         generatedItem(AsteroidsItems.TITANIUM_BOOTS, "titanium_boots");
 
-        generatedBlockIcon(AsteroidsItems.ROCKET_T3, "tier3rocket");
-        generatedBlockIcon(AsteroidsItems.ASTRO_MINER, "astro_miner");
-        generatedBlockIcon(AsteroidsItems.GRAPPLE_HOOK, "grapple");
+        objItem(AsteroidsItems.ROCKET_T3, "models/tier3rocket.obj", 0.20F, 0.0F, -6.0F);
+        objItem(AsteroidsItems.ASTRO_MINER, "models/astro_miner_inv.obj", 0.35F, 0.0F, 0.0F);
+        objItem(AsteroidsItems.GRAPPLE_HOOK, "models/grapple.obj", 0.55F, 0.0F, 0.0F);
 
         // Venus Items, Endgame Tools, Thermal T2 Armor & Spawn Eggs
         generatedItem(VenusItems.SHIELD_CONTROLLER, "shield_controller");
@@ -128,6 +130,30 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
 
     protected void spawnEggItem(DeferredItem<? extends Item> item) {
         withExistingParent(item.getId().getPath(), mcLoc("item/template_spawn_egg"));
+    }
+
+    protected void objItem(DeferredItem<? extends Item> item, String modelPath, float guiScale, float transX, float transY) {
+        getBuilder(item.getId().getPath())
+                .customLoader(ObjModelBuilder::begin)
+                .modelLocation(Constants.rl(Constants.MOD_ID_PLANETS, modelPath))
+                .flipV(true)
+                .end()
+                .transforms()
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .translation(transX, transY, 0)
+                .scale(guiScale, guiScale, guiScale)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(75, 45, 0)
+                .translation(0, 2.5F, 0)
+                .scale(0.2F, 0.2F, 0.2F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(0.25F, 0.25F, 0.25F)
+                .end()
+                .end();
     }
 
     protected void generatedItem(DeferredItem<? extends Item> item, String textureName) {

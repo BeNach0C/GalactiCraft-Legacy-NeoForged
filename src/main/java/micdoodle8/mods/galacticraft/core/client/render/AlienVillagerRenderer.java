@@ -20,6 +20,7 @@ public class AlienVillagerRenderer extends MobRenderer<AlienVillagerEntity, Vill
 
     public AlienVillagerRenderer(EntityRendererProvider.Context context) {
         super(context, new VillagerModel<>(context.bakeLayer(ModelLayers.VILLAGER)), 0.5F);
+        this.model.hatVisible(false);
     }
 
     @Override

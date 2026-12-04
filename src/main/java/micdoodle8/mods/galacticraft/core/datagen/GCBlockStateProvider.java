@@ -100,8 +100,8 @@ public class GCBlockStateProvider extends BlockStateProvider {
         machineBlock(GCBlocks.COAL_GENERATOR, "coal_generator", "machine_side", "machine");
         machineBlock(GCBlocks.COMPRESSOR, "compressor", "machine_side", "machine");
         machineBlock(GCBlocks.ELECTRIC_COMPRESSOR, "electric_compressor", "machine_side", "machine");
-        machineBlock(GCBlocks.SOLAR_BASIC, "solar_basic_0", "solar_basic_0", "solar_basic_1");
-        machineBlock(GCBlocks.SOLAR_ADVANCED, "solar_advanced_0", "solar_advanced_0", "solar_advanced_1");
+        solarPanelBlock(GCBlocks.SOLAR_BASIC, "solar_basic_0", "solar_basic_1");
+        solarPanelBlock(GCBlocks.SOLAR_ADVANCED, "solar_advanced_0", "solar_advanced_1");
         machineBlock(GCBlocks.ENERGY_STORAGE_MODULE, "energy_storage_module_0", "machine_side", "machine");
         machineBlock(GCBlocks.ENERGY_STORAGE_CLUSTER, "energy_storage_module_16", "machine_side", "machine");
         machineBlock(GCBlocks.ELECTRIC_FURNACE, "electric_furnace", "machine_side", "machine");
@@ -150,6 +150,27 @@ public class GCBlockStateProvider extends BlockStateProvider {
         simpleCube(GCBlocks.DUNGEON_SPAWNER, "brick");
     }
 
+    protected void solarPanelBlock(DeferredBlock<? extends Block> block, String sideTex, String topTex) {
+        String path = block.getId().getPath();
+        ResourceLocation side = Constants.rl("block/" + sideTex);
+        ResourceLocation top = Constants.rl("block/" + topTex);
+        ResourceLocation frame = Constants.rl("block/machine_side");
+        ModelFile model = models().getBuilder(path)
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("side", side)
+                .texture("top", top)
+                .texture("frame", frame)
+                .texture("particle", side)
+                .element().from(0, 0, 0).to(16, 16, 16)
+                .allFaces((dir, face) -> face.texture(dir.getAxis().isVertical() ? "#frame" : "#side"))
+                .end()
+                .element().from(-16, 16, -16).to(32, 19, 32)
+                .allFaces((dir, face) -> face.texture(dir == Direction.UP ? "#top" : "#frame"))
+                .end();
+        horizontalBlock(block.get(), state -> model);
+        simpleBlockItem(block.get(), model);
+    }
+
     protected void chestBlock(DeferredBlock<? extends Block> block, String texName) {
         String path = block.getId().getPath();
         ResourceLocation tex = Constants.rl("block/" + texName);
@@ -158,7 +179,7 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("chest", tex)
                 .texture("particle", tex)
                 .element().from(1, 0, 1).to(15, 14, 15)
-                .allFaces((dir, face) -> face.texture("#chest").uvs(0, 0, 16, 16))
+                .allFaces((dir, face) -> face.texture("#chest").uvs(0, 0, 14, 14))
                 .end();
         horizontalBlock(block.get(), state -> model);
         simpleBlockItem(block.get(), model);

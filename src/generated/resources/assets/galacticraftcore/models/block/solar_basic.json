@@ -1,7 +1,74 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        -16,
+        16,
+        -16
+      ],
+      "to": [
+        32,
+        19,
+        32
+      ]
+    }
+  ],
   "textures": {
-    "front": "galacticraftcore:block/solar_basic_0",
+    "frame": "galacticraftcore:block/machine_side",
+    "particle": "galacticraftcore:block/solar_basic_0",
     "side": "galacticraftcore:block/solar_basic_0",
     "top": "galacticraftcore:block/solar_basic_1"
   }

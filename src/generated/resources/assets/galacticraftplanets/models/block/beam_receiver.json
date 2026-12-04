@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "flip_v": true,
+  "loader": "neoforge:obj",
+  "model": "galacticraftplanets:models/block/receiver.obj",
   "textures": {
-    "all": "galacticraftplanets:block/beam_receiver"
+    "particle": "galacticraftplanets:block/beam_receiver"
   }
 }

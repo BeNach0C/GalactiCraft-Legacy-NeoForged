@@ -91,7 +91,7 @@ public class CelestialSelectionScreen extends Screen {
         // Draw body icons across orbital view
         int centerX = this.width / 2 + 10;
         int centerY = this.height / 2;
-        graphics.blit(Constants.rl("textures/gui/celestialbodies/sol.png"), centerX - 16, centerY - 16, 0, 0, 32, 32, 32, 32);
+        graphics.blit(Constants.rl("textures/gui/celestialbodies/sun.png"), centerX - 16, centerY - 16, 0, 0, 32, 32, 32, 32);
         graphics.blit(Constants.rl("textures/gui/celestialbodies/earth.png"), centerX + 52, centerY - 12, 0, 0, 24, 24, 24, 24);
         graphics.blit(Constants.rl("textures/gui/celestialbodies/moon.png"), centerX + 86, centerY - 6, 0, 0, 12, 12, 12, 12);
         graphics.blit(Constants.rl(Constants.MOD_ID_PLANETS, "textures/gui/planets/mars.png"),

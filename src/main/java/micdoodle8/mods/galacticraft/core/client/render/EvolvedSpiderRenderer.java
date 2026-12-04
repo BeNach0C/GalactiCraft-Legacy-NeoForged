@@ -17,7 +17,7 @@ public class EvolvedSpiderRenderer extends SpiderRenderer<EvolvedSpiderEntity> {
     private static final ResourceLocation TEXTURE = Constants.rl("textures/model/spider.png");
 
     public EvolvedSpiderRenderer(EntityRendererProvider.Context context) {
-        super(context);
+        super(context, GCModelLayers.EVOLVED_SPIDER);
     }
 
     @Override
