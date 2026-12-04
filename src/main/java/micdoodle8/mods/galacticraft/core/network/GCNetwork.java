@@ -22,6 +22,7 @@ import micdoodle8.mods.galacticraft.core.dimension.SpaceStationData;
 import micdoodle8.mods.galacticraft.core.dimension.SpaceStationRecipe;
 import micdoodle8.mods.galacticraft.core.entities.IFuelableVehicle;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
+import micdoodle8.mods.galacticraft.core.entities.Tier1RocketEntity;
 import micdoodle8.mods.galacticraft.core.inventory.ExtendedInventoryMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -47,6 +48,18 @@ public final class GCNetwork {
                 new Type<>(Constants.rl("open_extended_inventory"));
         public static final StreamCodec<ByteBuf, OpenExtendedInventoryPayload> STREAM_CODEC =
                 StreamCodec.unit(new OpenExtendedInventoryPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record OpenRocketInventoryPayload() implements CustomPacketPayload {
+        public static final Type<OpenRocketInventoryPayload> TYPE =
+                new Type<>(Constants.rl("open_rocket_inventory"));
+        public static final StreamCodec<ByteBuf, OpenRocketInventoryPayload> STREAM_CODEC =
+                StreamCodec.unit(new OpenRocketInventoryPayload());
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -193,6 +206,10 @@ public final class GCNetwork {
                 OpenExtendedInventoryPayload.STREAM_CODEC,
                 GCNetwork::handleOpenExtendedInventory);
         registrar.playToServer(
+                OpenRocketInventoryPayload.TYPE,
+                OpenRocketInventoryPayload.STREAM_CODEC,
+                GCNetwork::handleOpenRocketInventory);
+        registrar.playToServer(
                 TravelToBodyPayload.TYPE,
                 TravelToBodyPayload.STREAM_CODEC,
                 GCNetwork::handleTravelToBody);
@@ -280,6 +297,22 @@ public final class GCNetwork {
             ClientOrbitState.STATIONS.clear();
             ClientOrbitState.STATIONS.addAll(payload.stations());
             ClientScreenOpener.refreshCelestialScreen();
+        });
+    }
+
+    private static void handleOpenRocketInventory(OpenRocketInventoryPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (!(context.player() instanceof ServerPlayer serverPlayer)) {
+                return;
+            }
+            if (serverPlayer.getVehicle() instanceof Tier1RocketEntity rocket) {
+                rocket.openInventory(serverPlayer);
+            } else if (serverPlayer.getVehicle() instanceof IFuelableVehicle vehicle) {
+                serverPlayer.displayClientMessage(
+                        Component.literal("Vehicle Fuel: " + vehicle.getFuelStored()
+                                + " / " + vehicle.getMaxFuelCapacity() + " mB"),
+                        false);
+            }
         });
     }
 

@@ -7,24 +7,30 @@
 
 package micdoodle8.mods.galacticraft.core.entities;
 
+import micdoodle8.mods.galacticraft.core.GCAttachments;
 import micdoodle8.mods.galacticraft.core.GCDataComponents;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.advancement.GCTriggers;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -50,6 +56,7 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
     private static final EntityDataAccessor<Integer> DATA_CHEST_COUNT =
             SynchedEntityData.defineId(Tier1RocketEntity.class, EntityDataSerializers.INT);
 
+    private final SimpleContainer cargo = new SimpleContainer(27);
     private int fuelTickCounter = 0;
 
     public Tier1RocketEntity(EntityType<?> type, Level level) {
@@ -128,10 +135,27 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
             return;
         }
         boolean creativeRider = this.getFirstPassenger() instanceof Player player && player.isCreative();
-        if (this.getFuelStored() > 0 || creativeRider) {
-            this.setLaunchPhase(PHASE_IGNITED);
-            this.setCountdown(COUNTDOWN_TICKS);
+        if (this.getFuelStored() <= 0 && !creativeRider) {
+            if (this.getFirstPassenger() instanceof Player player) {
+                player.displayClientMessage(
+                        Component.literal("§cCannot launch: Rocket has no fuel! Fill it with a Fuel Loader."), true);
+            }
+            return;
         }
+        if (this.getFirstPassenger() instanceof Player player && !creativeRider) {
+            if (!player.getData(GCAttachments.PLAYER_GEAR.get()).hasMaskAndGear()) {
+                player.displayClientMessage(
+                        Component.literal("§eWarning: No Oxygen Mask/Gear equipped! Sneak to cancel takeoff."), false);
+            }
+        }
+        this.setLaunchPhase(PHASE_IGNITED);
+        this.setCountdown(COUNTDOWN_TICKS);
+    }
+
+    public void openInventory(ServerPlayer player) {
+        player.openMenu(new SimpleMenuProvider(
+                (id, inv, p) -> ChestMenu.threeRows(id, inv, cargo),
+                Component.literal("Rocket Cargo (" + getFuelStored() + " / " + MAX_FUEL + " mB Fuel)")));
     }
 
     @Override
@@ -170,6 +194,12 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
 
         if (phase == PHASE_IGNITED) {
             if (!this.level().isClientSide) {
+                if (!this.isVehicle()) {
+                    // Dismounting during countdown cancels takeoff
+                    this.setLaunchPhase(PHASE_IDLE);
+                    this.setCountdown(COUNTDOWN_TICKS);
+                    return;
+                }
                 int next = this.getCountdown() - 1;
                 this.setCountdown(next);
                 if (next <= 0) {
@@ -220,7 +250,8 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (!this.level().isClientSide && this.getLaunchPhase() == PHASE_IDLE && !this.isVehicle()) {
+        if (!this.level().isClientSide && !this.isVehicle()
+                && (this.getLaunchPhase() == PHASE_IDLE || this.getLaunchPhase() == PHASE_IGNITED)) {
             player.startRiding(this);
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
@@ -245,6 +276,7 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
             this.setCountdown(tag.getInt("Countdown"));
         }
         this.setChestCount(tag.getInt("ChestCount"));
+        ContainerHelper.loadAllItems(tag, this.cargo.getItems(), this.registryAccess());
     }
 
     @Override
@@ -253,5 +285,6 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
         tag.putInt("LaunchPhase", this.getLaunchPhase());
         tag.putInt("Countdown", this.getCountdown());
         tag.putInt("ChestCount", this.getChestCount());
+        ContainerHelper.saveAllItems(tag, this.cargo.getItems(), this.registryAccess());
     }
 }

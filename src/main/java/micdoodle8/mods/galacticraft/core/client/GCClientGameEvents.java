@@ -13,11 +13,15 @@ import micdoodle8.mods.galacticraft.core.entities.IFuelableVehicle;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = Constants.MOD_ID_CORE, value = Dist.CLIENT)
@@ -53,5 +57,27 @@ public final class GCClientGameEvents {
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Post event) {
         OxygenHudOverlay.render(event.getGuiGraphics());
+    }
+
+    @SubscribeEvent
+    public static void onInventoryInit(ScreenEvent.Init.Post event) {
+        if (!(event.getScreen() instanceof InventoryScreen invScreen)) {
+            return;
+        }
+        int x = invScreen.getGuiLeft() + 126;
+        int y = invScreen.getGuiTop() + 61;
+        event.addListener(Button.builder(Component.literal("GC Gear"), btn ->
+                PacketDistributor.sendToServer(new GCNetwork.OpenExtendedInventoryPayload()))
+                .bounds(x, y, 46, 14)
+                .build());
+
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.player.getVehicle() instanceof IFuelableVehicle rocket) {
+            event.addListener(Button.builder(
+                    Component.literal("Fuel: " + rocket.getFuelStored() + "/" + rocket.getMaxFuelCapacity()),
+                    btn -> PacketDistributor.sendToServer(new GCNetwork.OpenRocketInventoryPayload()))
+                    .bounds(invScreen.getGuiLeft(), invScreen.getGuiTop() - 18, 96, 16)
+                    .build());
+        }
     }
 }
