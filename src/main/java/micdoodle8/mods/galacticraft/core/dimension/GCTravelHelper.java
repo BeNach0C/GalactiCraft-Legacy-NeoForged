@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.dimension;
 
+import micdoodle8.mods.galacticraft.core.GCAttachments;
 import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.entities.LanderEntity;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
@@ -57,10 +58,8 @@ public final class GCTravelHelper {
                 lander.setPos(player.getX(), destY, player.getZ());
                 targetLevel.addFreshEntity(lander);
                 player.startRiding(lander, true);
-            } else {
-                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false));
             }
-        } else if (safeDescent) {
+        } else if (safeDescent && player.getData(GCAttachments.PLAYER_GEAR.get()).hasParachute()) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false));
         }
         player.resetFallDistance();

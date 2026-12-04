@@ -18,12 +18,17 @@ import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
 import micdoodle8.mods.galacticraft.core.items.ParachuteItem;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -51,6 +56,8 @@ public final class OxygenEvents {
                 || player.getOffhandItem().getItem() instanceof ParachuteItem
                 || CuriosCompat.hasEquipped(player, stack -> stack.getItem() instanceof ParachuteItem);
         boolean parachuteActive = hasParachute
+                && player.fallDistance > 4.0F
+                && (OxygenAtmosphereManager.isVacuumDimension(level) || player.getY() > 120.0)
                 && !player.onGround()
                 && !player.isInWater()
                 && !player.getAbilities().flying
@@ -104,6 +111,26 @@ public final class OxygenEvents {
                     tankMax(t2),
                     hasMaskAndGear,
                     breathable));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof Level level) || level.isClientSide) {
+            return;
+        }
+        if (!event.getPlacedBlock().is(Blocks.TORCH) && !event.getPlacedBlock().is(Blocks.WALL_TORCH)) {
+            return;
+        }
+        BlockPos pos = event.getPos();
+        if (OxygenAtmosphereManager.isVacuumDimension(level)
+                && !OxygenAtmosphereManager.isPositionBreathable(level, pos)) {
+            event.setCanceled(true);
+            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, 1.2F);
+            if (event.getEntity() instanceof Player player) {
+                player.displayClientMessage(
+                        Component.literal("§eTorches cannot burn in vacuum! Use a Glowstone Torch."), true);
+            }
         }
     }
 

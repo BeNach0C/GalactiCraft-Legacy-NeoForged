@@ -18,6 +18,11 @@ public class EvolvedZombieEntity extends Zombie implements IBreathableEntity {
         super(type, level);
     }
 
+    @Override
+    protected boolean isSunBurnTick() {
+        return false;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return Zombie.createAttributes()
                 .add(Attributes.MAX_HEALTH, 30.0)

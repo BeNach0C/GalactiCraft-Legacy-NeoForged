@@ -19,6 +19,11 @@ public class EvolvedSkeletonEntity extends Skeleton implements IBreathableEntity
         super(type, level);
     }
 
+    @Override
+    protected boolean isSunBurnTick() {
+        return false;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return AbstractSkeleton.createAttributes()
                 .add(Attributes.MAX_HEALTH, 25.0)
