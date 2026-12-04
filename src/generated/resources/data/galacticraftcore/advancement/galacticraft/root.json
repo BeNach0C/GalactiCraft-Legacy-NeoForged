@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/stone.png",
+    "description": {
+      "translate": "advancement.galacticraft.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:rocket_t1"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancement.galacticraft.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

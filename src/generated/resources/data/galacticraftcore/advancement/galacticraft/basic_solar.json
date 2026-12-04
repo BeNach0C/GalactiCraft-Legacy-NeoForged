@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/basic_wafer",
+  "criteria": {
+    "solar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:solar_basic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.solar.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:solar_basic"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.solar.title"
+    }
+  },
+  "requirements": [
+    [
+      "solar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

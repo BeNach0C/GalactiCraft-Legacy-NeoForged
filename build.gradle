@@ -27,6 +27,21 @@ sourceSets {
 repositories {
     mavenCentral()
     maven { url = 'https://maven.parchmentmc.org' }
+    maven {
+        name = 'Jared Maven (JEI)'
+        url = 'https://maven.blamejared.com'
+    }
+    maven {
+        name = 'Modrinth Maven (Jade)'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    maven {
+        name = 'IllusiveSoulworks Maven (Curios)'
+        url = 'https://maven.theillusivec4.top'
+    }
 }
 
 neoForge {
@@ -83,6 +98,11 @@ neoForge {
 dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.34'
     annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    // Optional mod integrations (compileOnly so runtime has zero hard dependency)
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge-api:19.21.0.247'
+    compileOnly 'maven.modrinth:jade:15.10.6+neoforge'
+    compileOnly 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1'
 
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.11.0'

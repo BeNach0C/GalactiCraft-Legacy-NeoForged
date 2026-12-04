@@ -18,6 +18,7 @@ import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.asteroids.dimension.AsteroidsDimensions;
 import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidsStructures;
 import micdoodle8.mods.galacticraft.planets.asteroids.worldgen.AsteroidsWorldgen;
+import micdoodle8.mods.galacticraft.planets.config.PlanetsConfig;
 import micdoodle8.mods.galacticraft.planets.mars.MarsArmorMaterials;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlockEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
@@ -38,6 +39,7 @@ import micdoodle8.mods.galacticraft.planets.venus.worldgen.VenusStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 @Mod(Constants.MOD_ID_PLANETS)
@@ -46,6 +48,7 @@ public class GalacticraftPlanets {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public GalacticraftPlanets(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, PlanetsConfig.COMMON_SPEC);
         MarsArmorMaterials.register(modEventBus);
         MarsFluids.register(modEventBus);
         MarsBlocks.register(modEventBus);

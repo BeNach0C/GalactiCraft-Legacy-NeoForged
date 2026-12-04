@@ -9,8 +9,10 @@ package micdoodle8.mods.galacticraft.core.oxygen;
 
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCAttachments;
+import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.atmosphere.OxygenAtmosphereManager;
 import micdoodle8.mods.galacticraft.core.attachments.GCPlayerGear;
+import micdoodle8.mods.galacticraft.core.compat.curios.CuriosCompat;
 import micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem;
 import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
 import micdoodle8.mods.galacticraft.core.items.ParachuteItem;
@@ -44,9 +46,11 @@ public final class OxygenEvents {
 
         // Parachute glide works on both server and client for smooth motion
         GCPlayerGear gear = player.getData(GCAttachments.PLAYER_GEAR.get());
-        boolean parachuteActive = (gear.hasParachute()
+        boolean hasParachute = gear.hasParachute()
                 || player.getMainHandItem().getItem() instanceof ParachuteItem
-                || player.getOffhandItem().getItem() instanceof ParachuteItem)
+                || player.getOffhandItem().getItem() instanceof ParachuteItem
+                || CuriosCompat.hasEquipped(player, stack -> stack.getItem() instanceof ParachuteItem);
+        boolean parachuteActive = hasParachute
                 && !player.onGround()
                 && !player.isInWater()
                 && !player.getAbilities().flying
@@ -63,12 +67,26 @@ public final class OxygenEvents {
         BlockPos headPos = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ());
         boolean breathable = OxygenAtmosphereManager.isPositionBreathable(level, headPos);
 
+        boolean hasMaskAndGear = gear.hasMaskAndGear()
+                || (CuriosCompat.hasEquipped(player, stack -> stack.is(GCItems.OXYGEN_MASK.get()))
+                && CuriosCompat.hasEquipped(player, stack -> stack.is(GCItems.OXYGEN_GEAR.get())));
+
         if (!breathable && !player.isCreative() && !player.isSpectator()) {
             boolean supplied = false;
-            if (gear.hasMaskAndGear()) {
-                supplied = hasAnyOxygen(gear);
+            if (hasMaskAndGear) {
+                supplied = hasAnyOxygen(gear)
+                        || tankStored(CuriosCompat.findEquipped(player,
+                        stack -> stack.getItem() instanceof OxygenTankItem || stack.getItem() instanceof InfiniteOxygenCanisterItem)) > 0;
                 if (supplied && (player.tickCount % CONSUME_INTERVAL_TICKS) == 0) {
-                    consumeOneOxygenUnit(gear);
+                    if (hasAnyOxygen(gear)) {
+                        consumeOneOxygenUnit(gear);
+                    } else {
+                        ItemStack curioTank = CuriosCompat.findEquipped(player,
+                                stack -> stack.getItem() instanceof OxygenTankItem || stack.getItem() instanceof InfiniteOxygenCanisterItem);
+                        if (curioTank.getItem() instanceof OxygenTankItem tankItem) {
+                            tankItem.consumeOxygen(curioTank, 1);
+                        }
+                    }
                 }
             }
             if (!supplied && (player.tickCount % SUFFOCATE_INTERVAL_TICKS) == 0) {
@@ -84,7 +102,7 @@ public final class OxygenEvents {
                     tankMax(t1),
                     tankStored(t2),
                     tankMax(t2),
-                    gear.hasMaskAndGear(),
+                    hasMaskAndGear,
                     breathable));
         }
     }

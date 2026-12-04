@@ -11,6 +11,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.ArrayList;
 import java.util.List;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.advancement.GCTriggers;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialBody;
 import micdoodle8.mods.galacticraft.core.celestial.CelestialRegistry;
 import micdoodle8.mods.galacticraft.core.client.ClientOrbitState;
@@ -330,6 +331,7 @@ public final class GCNetwork {
                 return;
             }
             SpaceStationData.StationEntry created = data.createStation(serverPlayer);
+            GCTriggers.CREATE_SPACE_STATION.get().trigger(serverPlayer);
             syncStationsToPlayer(serverPlayer);
             serverPlayer.displayClientMessage(
                     Component.literal("Created Space Station: " + created.stationName()), false);

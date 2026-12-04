@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.entities;
 
 import micdoodle8.mods.galacticraft.core.GCDataComponents;
 import micdoodle8.mods.galacticraft.core.GCItems;
+import micdoodle8.mods.galacticraft.core.advancement.GCTriggers;
 import micdoodle8.mods.galacticraft.core.network.GCNetwork;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -173,6 +174,9 @@ public class Tier1RocketEntity extends Entity implements IFuelableVehicle {
                 this.setCountdown(next);
                 if (next <= 0) {
                     this.setLaunchPhase(PHASE_LAUNCHED);
+                    if (this.getFirstPassenger() instanceof ServerPlayer serverPlayer) {
+                        GCTriggers.LAUNCH_ROCKET.get().trigger(serverPlayer);
+                    }
                 }
             }
             return;

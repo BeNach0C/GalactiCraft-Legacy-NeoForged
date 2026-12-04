@@ -1,0 +1,33 @@
+{
+  "parent": "galacticraftcore:galacticraft/rocket_workbench",
+  "criteria": {
+    "rocket_crafted": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftcore:rocket_t1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.galacticraft.rocket_t1.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "galacticraftcore:rocket_t1"
+    },
+    "title": {
+      "translate": "advancement.galacticraft.rocket_t1.title"
+    }
+  },
+  "requirements": [
+    [
+      "rocket_crafted"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
