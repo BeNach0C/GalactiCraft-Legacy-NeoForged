@@ -17,6 +17,7 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.dimension.GCDimensions;
 import micdoodle8.mods.galacticraft.planets.asteroids.dimension.AsteroidsDimensions;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
+import micdoodle8.mods.galacticraft.planets.venus.dimension.VenusDimensions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
@@ -84,6 +85,17 @@ public final class CelestialRegistry {
             false,
             1.8F,
             Constants.rl(Constants.MOD_ID_PLANETS, "textures/block/asteroid0.png")));
+
+    public static final CelestialBody.Planet VENUS = register(new CelestialBody.Planet(
+            Constants.rl(Constants.MOD_ID_PLANETS, "venus"),
+            "Venus",
+            SOL.id(),
+            VenusDimensions.VENUS,
+            3,
+            0.90F,
+            false,
+            0.72F,
+            Constants.rl(Constants.MOD_ID_PLANETS, "textures/block/venus_rock_0.png")));
 
     private CelestialRegistry() {
     }
