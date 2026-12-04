@@ -113,12 +113,12 @@ public class ElectricCompressorBlockEntity extends AbstractMachineBlockEntity {
             return;
         }
         ItemStack out = recipe.getResultItem(level.registryAccess()).copy();
-        int targetSlot = canSlotAccept(OUTPUT_SLOT_1, out) ? OUTPUT_SLOT_1 : OUTPUT_SLOT_2;
-        ItemStack current = inventory.getStackInSlot(targetSlot);
-        if (current.isEmpty()) {
-            inventory.setStackInSlot(targetSlot, out);
-        } else {
-            current.grow(out.getCount());
+        // Legacy Electric Ingot Compressor produces 2x output across both output slots when possible
+        insertIntoSlot(OUTPUT_SLOT_1, out.copy());
+        if (canSlotAccept(OUTPUT_SLOT_2, out)) {
+            insertIntoSlot(OUTPUT_SLOT_2, out.copy());
+        } else if (canSlotAccept(OUTPUT_SLOT_1, out)) {
+            insertIntoSlot(OUTPUT_SLOT_1, out.copy());
         }
         for (int i = 0; i < 9; i++) {
             ItemStack slot = inventory.getStackInSlot(i);
@@ -127,6 +127,18 @@ public class ElectricCompressorBlockEntity extends AbstractMachineBlockEntity {
             }
         }
         setChanged();
+    }
+
+    private void insertIntoSlot(int slot, ItemStack stack) {
+        if (!canSlotAccept(slot, stack)) {
+            return;
+        }
+        ItemStack current = inventory.getStackInSlot(slot);
+        if (current.isEmpty()) {
+            inventory.setStackInSlot(slot, stack);
+        } else {
+            current.grow(stack.getCount());
+        }
     }
 
     @Override

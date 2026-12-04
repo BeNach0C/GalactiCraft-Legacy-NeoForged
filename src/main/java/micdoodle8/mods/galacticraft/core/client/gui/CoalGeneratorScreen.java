@@ -27,7 +27,7 @@ public class CoalGeneratorScreen extends AbstractMachineScreen<CoalGeneratorMenu
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
         String status = menu.getProcess() > 0 ? "Generating (" + menu.getHeatPercent() + "%)" : "Idle";
-        graphics.drawString(this.font, status, 60, 36, 0x404040, false);
-        graphics.drawString(this.font, menu.getEnergy() + " / " + menu.getMaxEnergy() + " gJ", 60, 50, 0x404040, false);
+        graphics.drawString(this.font, status, 92, 24, 0x404040, false);
+        graphics.drawString(this.font, menu.getEnergy() + " / " + menu.getMaxEnergy() + " gJ", 92, 36, 0x404040, false);
     }
 }

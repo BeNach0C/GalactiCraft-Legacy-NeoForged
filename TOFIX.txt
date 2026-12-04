@@ -1,0 +1,75 @@
+Electric Compressor
+===================
+-Bad textures on ui
+-Only outputs one by one instead of two by two if possible
+-Energy indicators on electric compressor does not show level on yellow, it does in text when hovering the mouse on top of the indicator.
+
+
+Coal generator
+==============
+-Text on top of arrow
+
+
+Inventory
+=========
+-Can't equip any body stuff (like oxygen tanks, mask, gear, transmitter, etc) with right click, and the ui of the inventory does not show it. You can do it by pressing o, and the oxygen gui appears on the top right.
+
+
+Moon Dungeons
+=============
+-Moon dungeon's entrances are not exposed, so finding them without spectator mode is impossible.
+-They are extremely simplified as well, they don't even have a boss (nor chests, mobs, spawners, cobwebs, or even a way to get the key to the chest. The chest works fine tho, with it respective items it should have, it just has the same texture issue as it item version).
+
+
+Bad textures (by def. as item)
+==============================
+-Energy beam reflector and receiver
+-Short range telepad
+-Heavy nose cone
+-Tier 1 rocket (shows the cone)
+-Tier 2 & 3 rocket
+-Automatic Cargo
+-Astro miner
+-Grapple
+-Crashed probe
+-Laser turret
+-Block of cheese
+-Parachest
+-Pipes in general (when placed)
+-Treasure chest
+-Tier 1, 2 & 3 DungeonKey
+-Astro miner base & Astro miner
+-Solar system: Sol texture is a purple and black square
+
+
+-Can't open a rocket's inventory while inside, to store items or see the fuel level.
+-NASA workbench looks fine, but it's recipes on JEI look broken
+-Both types of solar panels only have a 1x1 block when placed, instead of the actual pannel on top. They do generate electricity in the day, and not in the night, which is good.
+- Vanilla copper seems to replace GC's copper nicely
+(both items exist for some reason, I would like the vanilla one to exist only)
+-Energy system seems to work fine
+-Integration with JEI and Jade seems good
+-Electric and Electric Arc furnace work great
+-Parachute always slows down a fall, even on the overworld
+-Rockets fly without filling them (only in creative, this is fine), and can't get on them once you get out after starting them. You also can't cancel a takeoff.
+-Fuel loader breaks the whole GUI (screenshoted with F2), and shows 0 present on GUI, but it shows the amount on Jade's overlay. Can only use buckets, not canisters on it.
+-Refinery has a similar issue, it actually works, it's just the amounts of fluid that don't appear on the GUI, but they do on Jade (you can remove the refined fuel with a bucket)
+-Oxygen Tanks only appear on menu filled, not empty (they can be emptied, but not filled again with the compressor :/).
+-Energy and fluids seems to be transmited in every direction (so you can connect energy wired on any face of a block, that's cool and fine), but they seem to be also transfered by blocks (that's not good). An oxygen bubble distribuitor right next to an oxygen collector will get filled up with air, even tho there is no fluid pipe connecting them.
+-The bubble distribuitor seems to not receive air (according to it's menu and Jade), so it also does not work.
+-NASA workbench has no page selector, so it can't be upgraded to make tier 2 & 3 rockets.
+-Oxygen is consumed in survival in the moon.
+-Lunar Villages (with functional Villagers) spawn, but they are not the original Villages, they are VERY simplified.
+-Torches don't turn off in space.
+-Space Villagers don't have a face (screenshoted).
+-All Lunar Villagers seem to do the exact same trades the the exact same prices.
+-Moon caves generate like the overworld with the caves and cliff's update. I would like a "Vanilla 1.12.2 Galacticraft" terrain generation.
+-Bosses seem to work as intended, and they drop their respective keys upon death (except the creeper boss, it doesn't explode after a while after dying).
+-All evolved mobs (and bosses) have broken textures.
+-Dungeon finder just spins, infinitely.
+-Prelaunch check list does nothing.
+-Evolved zombies and skeletons burn in the "day time" in the moon, I don't remeber if they should, but I think not.
+-I think the asteroids in space are a single asteroid (I don't think they were generated procedurally, but they were a lot more, and also a space station)
+-There is no warning
+-Sky on mars is broken (screenshoted)
+-You get a slow falling effect when entering a planet even without a parachute.

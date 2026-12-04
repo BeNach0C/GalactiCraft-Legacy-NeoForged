@@ -97,8 +97,8 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
     @Override
     protected int getExtraData(int extraIndex) {
         return switch (extraIndex) {
-            case 0 -> oilTank.getFluidAmount();
-            case 1 -> fuelTank.getFluidAmount();
+            case 0 -> getSyncedOilAmount();
+            case 1 -> getSyncedFuelAmount();
             default -> 0;
         };
     }

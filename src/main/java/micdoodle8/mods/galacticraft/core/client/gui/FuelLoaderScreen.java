@@ -22,7 +22,7 @@ public class FuelLoaderScreen extends AbstractMachineScreen<FuelLoaderMenu> {
         super(menu, playerInventory, title, TEXTURE);
         this.imageWidth = 176;
         this.imageHeight = 180;
-        this.inventoryLabelY = 86;
+        this.inventoryLabelY = 75;
     }
 
     @Override

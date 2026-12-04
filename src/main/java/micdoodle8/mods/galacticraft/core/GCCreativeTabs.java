@@ -32,8 +32,17 @@ public final class GCCreativeTabs {
                     .title(Component.translatable("itemGroup.galacticraftcore.items"))
                     .withTabsBefore(BLOCKS_TAB.getKey())
                     .icon(() -> new ItemStack(GCItems.INGOT_COPPER.get()))
-                    .displayItems((parameters, output) ->
-                            GCItems.getTabItems().forEach(item -> output.accept(item.get())))
+                    .displayItems((parameters, output) -> {
+                        GCItems.getTabItems().forEach(item -> output.accept(item.get()));
+                        for (var tank : java.util.List.of(
+                                GCItems.OXYGEN_TANK_LIGHT.get(),
+                                GCItems.OXYGEN_TANK_MEDIUM.get(),
+                                GCItems.OXYGEN_TANK_HEAVY.get())) {
+                            ItemStack empty = new ItemStack(tank);
+                            tank.setOxygenStored(empty, 0);
+                            output.accept(empty);
+                        }
+                    })
                     .build());
 
     private GCCreativeTabs() {

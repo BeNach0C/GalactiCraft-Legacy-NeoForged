@@ -7,6 +7,8 @@
 
 package micdoodle8.mods.galacticraft.core.tile;
 
+import micdoodle8.mods.galacticraft.core.GCFluids;
+import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GCTags;
 import micdoodle8.mods.galacticraft.core.inventory.FuelLoaderMenu;
 import net.minecraft.core.BlockPos;
@@ -69,7 +71,7 @@ public class FuelLoaderBlockEntity extends AbstractMachineBlockEntity {
             case 0:
                 return isEnergyItem(stack);
             case 1:
-                return stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
+                return stack.is(GCItems.FUEL_CANISTER.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
             default:
                 return false;
         }
@@ -84,7 +86,7 @@ public class FuelLoaderBlockEntity extends AbstractMachineBlockEntity {
     protected int getExtraData(int index) {
         switch (index) {
             case 0:
-                return fuelTank.getFluidAmount();
+                return getSyncedFuelAmount();
             default:
                 return 0;
         }
@@ -111,9 +113,18 @@ public class FuelLoaderBlockEntity extends AbstractMachineBlockEntity {
 
         ItemStack container = inventory.getStackInSlot(1);
         if (!container.isEmpty()) {
-            FluidActionResult res = FluidUtil.tryEmptyContainer(container, fuelTank, fuelTank.getSpace(), null, true);
-            if (res.isSuccess()) {
-                inventory.setStackInSlot(1, res.getResult());
+            if (container.is(GCItems.FUEL_CANISTER.get())) {
+                if (fuelTank.getSpace() >= 1000) {
+                    int filled = fuelTank.fill(new FluidStack(GCFluids.FUEL_STILL.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+                    if (filled == 1000) {
+                        inventory.setStackInSlot(1, new ItemStack(GCItems.CANISTER_TIN.get()));
+                    }
+                }
+            } else {
+                FluidActionResult res = FluidUtil.tryEmptyContainer(container, fuelTank, fuelTank.getSpace(), null, true);
+                if (res.isSuccess()) {
+                    inventory.setStackInSlot(1, res.getResult());
+                }
             }
         }
 

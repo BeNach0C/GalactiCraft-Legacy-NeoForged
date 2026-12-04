@@ -1016,5 +1016,6 @@
   "item.galacticraftcore.evolved_enderman_spawn_egg": "Evolved Enderman Spawn Egg",
   "item.galacticraftcore.alien_villager_spawn_egg": "Alien Villager Spawn Egg",
   "item.galacticraftcore.skeleton_boss_spawn_egg": "Evolved Skeleton Boss Spawn Egg",
-  "gui.galacticraftcore.jade.energy": "Energy: %s / %s gJ"
+  "gui.galacticraftcore.jade.energy": "Energy: %s / %s gJ",
+  "config.jade.plugin_galacticraftcore.machine_info": "Galacticraft Machine Energy"
 }
