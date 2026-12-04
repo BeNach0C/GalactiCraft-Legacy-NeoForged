@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "galacticraftplanets:item/thermal_leggings_t2"
+  }
+}

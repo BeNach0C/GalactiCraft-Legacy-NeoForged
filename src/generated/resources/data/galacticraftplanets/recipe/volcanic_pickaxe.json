@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": {
+      "item": "galacticraftplanets:desh_stick"
+    },
+    "S": {
+      "item": "galacticraftplanets:solar_dust"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    }
+  },
+  "pattern": [
+    "TTT",
+    " D ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:volcanic_pickaxe"
+  }
+}

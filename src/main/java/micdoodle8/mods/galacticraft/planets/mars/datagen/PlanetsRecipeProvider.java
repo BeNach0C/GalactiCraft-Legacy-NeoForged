@@ -13,11 +13,14 @@ import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GCTags;
+import micdoodle8.mods.galacticraft.core.recipe.CircuitFabricatorRecipe;
 import micdoodle8.mods.galacticraft.core.recipe.CompressorRecipe;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
+import micdoodle8.mods.galacticraft.planets.venus.VenusBlocks;
+import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.data.PackOutput;
@@ -419,6 +422,142 @@ public class PlanetsRecipeProvider extends RecipeProvider {
                 .define('W', GCItems.WAFER_ADVANCED.get())
                 .unlockedBy("has_orion_drive", has(AsteroidsItems.ORION_DRIVE.get()))
                 .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "astro_miner"));
+
+        venusRecipes(output);
+    }
+
+    private void venusRecipes(RecipeOutput output) {
+        // Smelting + Blasting (Legacy RecipeManagerVenus)
+        oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_ALUMINUM_VENUS.get()),
+                GCItems.INGOT_ALUMINUM.get(), 0.5F, "ingot_aluminum_venus");
+        oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_COPPER_VENUS.get()),
+                GCItems.INGOT_COPPER.get(), 0.5F, "ingot_copper_venus");
+        oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_GALENA.get()),
+                VenusItems.INGOT_LEAD.get(), 1.0F, "ingot_lead_venus");
+        oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_QUARTZ_VENUS.get()),
+                Items.QUARTZ, 0.2F, "quartz_venus");
+        oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_TIN_VENUS.get()),
+                GCItems.INGOT_TIN.get(), 0.5F, "ingot_tin_venus");
+
+        // 9 <-> 1 Lead Storage Block
+        nineBlockStorageRecipes(
+                output,
+                RecipeCategory.MISC,
+                VenusItems.INGOT_LEAD.get(),
+                RecipeCategory.BUILDING_BLOCKS,
+                VenusBlocks.BLOCK_LEAD.get(),
+                Constants.MOD_ID_PLANETS + ":block_lead",
+                null,
+                Constants.MOD_ID_PLANETS + ":ingot_lead_from_block",
+                null);
+
+        // Circuit Fabricator Recipe: Thin Solar Wafer -> 3x Solar Array Panel
+        output.accept(
+                Constants.rl(Constants.MOD_ID_PLANETS, "circuit_fabricator/solar_module_2"),
+                new CircuitFabricatorRecipe(
+                        "circuit_fabricator",
+                        Ingredient.of(VenusItems.SOLAR_DUST.get()),
+                        new ItemStack(VenusItems.SOLAR_MODULE_2.get(), 3),
+                        300),
+                null);
+
+        // Thermal Cloth T2 + Armor
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusItems.THERMAL_CLOTH_T2.get(), 2)
+                .pattern("CWC")
+                .pattern("BWB")
+                .pattern("CWC")
+                .define('C', AsteroidsItems.THERMAL_CLOTH.get())
+                .define('W', VenusItems.THERMAL_FABRIC.get())
+                .define('B', Items.BLAZE_POWDER)
+                .unlockedBy("has_thermal_cloth", has(AsteroidsItems.THERMAL_CLOTH.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_cloth_t2"));
+
+        Item t2Cloth = VenusItems.THERMAL_CLOTH_T2.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, VenusItems.THERMAL_HELMET_T2.get())
+                .pattern("XXX").pattern("X X")
+                .define('X', t2Cloth).unlockedBy("has_thermal_cloth_t2", has(t2Cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_helmet_t2"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, VenusItems.THERMAL_CHESTPLATE_T2.get())
+                .pattern("X X").pattern("XXX").pattern("XXX")
+                .define('X', t2Cloth).unlockedBy("has_thermal_cloth_t2", has(t2Cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_chestplate_t2"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, VenusItems.THERMAL_LEGGINGS_T2.get())
+                .pattern("XXX").pattern("X X").pattern("X X")
+                .define('X', t2Cloth).unlockedBy("has_thermal_cloth_t2", has(t2Cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_leggings_t2"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, VenusItems.THERMAL_BOOTS_T2.get())
+                .pattern("X X").pattern("X X")
+                .define('X', t2Cloth).unlockedBy("has_thermal_cloth_t2", has(t2Cloth))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "thermal_boots_t2"));
+
+        // Venus Endgame Machines & Gear
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusItems.ATOMIC_BATTERY.get())
+                .pattern("LRL")
+                .pattern("TBT")
+                .pattern("LRL")
+                .define('L', VenusItems.INGOT_LEAD.get())
+                .define('R', VenusItems.RADIOISOTOPE_CORE.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('B', GCItems.BATTERY.get())
+                .unlockedBy("has_radioisotope_core", has(VenusItems.RADIOISOTOPE_CORE.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "atomic_battery"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, VenusItems.VOLCANIC_PICKAXE.get())
+                .pattern("TTT")
+                .pattern(" D ")
+                .pattern(" S ")
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('D', MarsItems.DESH_STICK.get())
+                .define('S', VenusItems.SOLAR_DUST.get())
+                .unlockedBy("has_solar_dust", has(VenusItems.SOLAR_DUST.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "volcanic_pickaxe"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusBlocks.GEOTHERMAL_GENERATOR.get())
+                .pattern("LWL")
+                .pattern("ACA")
+                .pattern("LPL")
+                .define('L', VenusItems.INGOT_LEAD.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('C', GCItems.COMPRESSED_BRONZE.get())
+                .define('P', MarsItems.HEAVY_PLATING_T2.get())
+                .unlockedBy("has_ingot_lead", has(VenusItems.INGOT_LEAD.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "geothermal_generator"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusBlocks.SOLAR_ARRAY_MODULE.get(), 2)
+                .pattern("MMM")
+                .pattern("LWL")
+                .pattern("AAA")
+                .define('M', VenusItems.SOLAR_MODULE_2.get())
+                .define('L', VenusItems.INGOT_LEAD.get())
+                .define('W', GCBlocks.ALUMINUM_WIRE.get())
+                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .unlockedBy("has_solar_module_2", has(VenusItems.SOLAR_MODULE_2.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "solar_array_module"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusBlocks.SOLAR_ARRAY_CONTROLLER.get())
+                .pattern("LML")
+                .pattern("TWT")
+                .pattern("LPL")
+                .define('L', VenusItems.INGOT_LEAD.get())
+                .define('M', VenusItems.SOLAR_MODULE_2.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('P', AsteroidsItems.HEAVY_PLATING_T3.get())
+                .unlockedBy("has_solar_module_2", has(VenusItems.SOLAR_MODULE_2.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "solar_array_controller"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, VenusBlocks.LASER_TURRET.get())
+                .pattern(" B ")
+                .pattern("LWL")
+                .pattern("TPT")
+                .define('B', AsteroidsItems.BEAM_CORE.get())
+                .define('L', VenusItems.INGOT_LEAD.get())
+                .define('W', GCItems.WAFER_ADVANCED.get())
+                .define('T', AsteroidsItems.COMPRESSED_TITANIUM.get())
+                .define('P', AsteroidsItems.HEAVY_PLATING_T3.get())
+                .unlockedBy("has_beam_core", has(AsteroidsItems.BEAM_CORE.get()))
+                .save(output, Constants.rl(Constants.MOD_ID_PLANETS, "laser_turret"));
     }
 
     private void addCompressor(RecipeOutput output, String name, ItemStack result, Ingredient... ingredients) {

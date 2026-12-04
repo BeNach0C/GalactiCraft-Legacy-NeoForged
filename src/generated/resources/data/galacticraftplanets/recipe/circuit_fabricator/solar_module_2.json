@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftcore:circuit_fabricator",
+  "group": "circuit_fabricator",
+  "ingredient": {
+    "item": "galacticraftplanets:solar_dust"
+  },
+  "result": {
+    "count": 3,
+    "id": "galacticraftplanets:solar_module_2"
+  }
+}

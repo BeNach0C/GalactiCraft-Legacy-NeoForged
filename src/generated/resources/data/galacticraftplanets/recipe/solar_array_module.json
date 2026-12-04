@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "L": {
+      "item": "galacticraftplanets:ingot_lead"
+    },
+    "M": {
+      "item": "galacticraftplanets:solar_module_2"
+    },
+    "W": {
+      "item": "galacticraftcore:aluminum_wire"
+    }
+  },
+  "pattern": [
+    "MMM",
+    "LWL",
+    "AAA"
+  ],
+  "result": {
+    "count": 2,
+    "id": "galacticraftplanets:solar_array_module"
+  }
+}

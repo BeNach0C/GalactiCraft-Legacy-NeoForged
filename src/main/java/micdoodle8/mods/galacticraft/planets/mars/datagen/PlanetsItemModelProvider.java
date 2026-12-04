@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.planets.mars.datagen;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsItems;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
+import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -93,6 +94,28 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
         generatedBlockIcon(AsteroidsItems.ROCKET_T3, "tier3rocket");
         generatedBlockIcon(AsteroidsItems.ASTRO_MINER, "astro_miner");
         generatedBlockIcon(AsteroidsItems.GRAPPLE_HOOK, "grapple");
+
+        // Venus Items, Endgame Tools, Thermal T2 Armor & Spawn Eggs
+        generatedItem(VenusItems.SHIELD_CONTROLLER, "shield_controller");
+        generatedItem(VenusItems.INGOT_LEAD, "ingot_lead");
+        generatedItem(VenusItems.RADIOISOTOPE_CORE, "radioisotope_core");
+        generatedItem(VenusItems.THERMAL_FABRIC, "thermal_fabric");
+        generatedItem(VenusItems.SOLAR_DUST, "solar_dust");
+        generatedItem(VenusItems.SOLAR_ARRAY_WAFER, "thin_solar_wafer");
+        generatedItem(VenusItems.SOLAR_MODULE_2, "solar_module_2");
+        generatedItem(VenusItems.THERMAL_CLOTH_T2, "thermal_cloth_t2");
+        generatedItem(VenusItems.ATOMIC_BATTERY, "atomic_battery");
+        handheldItem(VenusItems.VOLCANIC_PICKAXE, "volcanic_pickaxe");
+        generatedItem(VenusItems.DUNGEON_KEY_T3, "key_t3");
+        generatedItem(VenusItems.BUCKET_SULPHURIC_ACID, "bucket_sulphuric_acid");
+
+        generatedItem(VenusItems.THERMAL_HELMET_T2, "thermal_helm_t2");
+        generatedItem(VenusItems.THERMAL_CHESTPLATE_T2, "thermal_chestplate_t2");
+        generatedItem(VenusItems.THERMAL_LEGGINGS_T2, "thermal_leggings_t2");
+        generatedItem(VenusItems.THERMAL_BOOTS_T2, "thermal_boots_t2");
+
+        spawnEggItem(VenusItems.SPAWN_EGG_JUICER);
+        spawnEggItem(VenusItems.SPAWN_EGG_SPIDER_QUEEN);
     }
 
     protected void generatedBlockIcon(DeferredItem<? extends Item> item, String blockTex) {

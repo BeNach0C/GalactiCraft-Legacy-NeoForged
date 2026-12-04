@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "group": "quartz_venus",
+  "ingredient": {
+    "item": "galacticraftplanets:ore_quartz_venus"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:quartz"
+  }
+}

@@ -23,6 +23,11 @@ import micdoodle8.mods.galacticraft.planets.mars.MarsEntities;
 import micdoodle8.mods.galacticraft.planets.mars.dimension.MarsDimensions;
 import micdoodle8.mods.galacticraft.planets.mars.worldgen.MarsDungeonStructure;
 import micdoodle8.mods.galacticraft.planets.mars.worldgen.MarsStructures;
+import micdoodle8.mods.galacticraft.planets.venus.VenusBlocks;
+import micdoodle8.mods.galacticraft.planets.venus.VenusEntities;
+import micdoodle8.mods.galacticraft.planets.venus.dimension.VenusDimensions;
+import micdoodle8.mods.galacticraft.planets.venus.worldgen.VenusDungeonStructure;
+import micdoodle8.mods.galacticraft.planets.venus.worldgen.VenusStructures;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -93,6 +98,41 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<PlacedFeature> LAKE_SLUDGE_UNDERGROUND_PF =
             ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "lake_sludge_underground"));
 
+    // Venus Features
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_ALUMINUM_VENUS_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_aluminum_venus"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_COPPER_VENUS_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_copper_venus"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GALENA_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_galena"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_QUARTZ_VENUS_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_quartz_venus"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_SILICON_VENUS_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_silicon_venus"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_TIN_VENUS_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_tin_venus"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_SOLAR_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_solar"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> LAKE_ACID_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "lake_sulphuric_acid"));
+
+    public static final ResourceKey<PlacedFeature> ORE_ALUMINUM_VENUS_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_aluminum_venus"));
+    public static final ResourceKey<PlacedFeature> ORE_COPPER_VENUS_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_copper_venus"));
+    public static final ResourceKey<PlacedFeature> ORE_GALENA_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_galena"));
+    public static final ResourceKey<PlacedFeature> ORE_QUARTZ_VENUS_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_quartz_venus"));
+    public static final ResourceKey<PlacedFeature> ORE_SILICON_VENUS_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_silicon_venus"));
+    public static final ResourceKey<PlacedFeature> ORE_TIN_VENUS_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_tin_venus"));
+    public static final ResourceKey<PlacedFeature> ORE_SOLAR_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "ore_solar"));
+    public static final ResourceKey<PlacedFeature> LAKE_ACID_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, Constants.rl(Constants.MOD_ID_PLANETS, "lake_sulphuric_acid"));
+
     private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, MarsWorldgenProvider::bootstrapConfiguredFeatures)
             .add(Registries.PLACED_FEATURE, MarsWorldgenProvider::bootstrapPlacedFeatures)
@@ -131,6 +171,27 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 new LakeFeature.Configuration(
                         BlockStateProvider.simple(MarsBlocks.SLUDGE_BLOCK.get().defaultBlockState()),
                         BlockStateProvider.simple(MarsBlocks.MARS_STONE.get().defaultBlockState()))));
+
+        BlockMatchTest venusStone = new BlockMatchTest(VenusBlocks.VENUS_ROCK_2.get());
+        context.register(ORE_ALUMINUM_VENUS_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_ALUMINUM_VENUS.get().defaultBlockState(), 6)));
+        context.register(ORE_COPPER_VENUS_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_COPPER_VENUS.get().defaultBlockState(), 6)));
+        context.register(ORE_GALENA_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_GALENA.get().defaultBlockState(), 6)));
+        context.register(ORE_QUARTZ_VENUS_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_QUARTZ_VENUS.get().defaultBlockState(), 6)));
+        context.register(ORE_SILICON_VENUS_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_SILICON_VENUS.get().defaultBlockState(), 6)));
+        context.register(ORE_TIN_VENUS_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_TIN_VENUS.get().defaultBlockState(), 6)));
+        context.register(ORE_SOLAR_CF, new ConfiguredFeature<>(
+                Feature.ORE, new OreConfiguration(venusStone, VenusBlocks.ORE_SOLAR.get().defaultBlockState(), 5)));
+        context.register(LAKE_ACID_CF, new ConfiguredFeature<>(
+                Feature.LAKE,
+                new LakeFeature.Configuration(
+                        BlockStateProvider.simple(VenusBlocks.SULPHURIC_ACID_BLOCK.get().defaultBlockState()),
+                        BlockStateProvider.simple(VenusBlocks.VENUS_ROCK_1.get().defaultBlockState()))));
     }
 
     private static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
@@ -149,6 +210,24 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         RarityFilter.onAverageOnceEvery(16),
                         InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(8), VerticalAnchor.absolute(48)),
+                        BiomeFilter.biome())));
+
+        // Legacy BiomeDecoratorVenus ore counts
+        registerOre(context, ORE_ALUMINUM_VENUS_PF, configured.getOrThrow(ORE_ALUMINUM_VENUS_CF), 18, -24, 60);
+        registerOre(context, ORE_COPPER_VENUS_PF, configured.getOrThrow(ORE_COPPER_VENUS_CF), 24, -24, 60);
+        registerOre(context, ORE_GALENA_PF, configured.getOrThrow(ORE_GALENA_CF), 18, -24, 60);
+        registerOre(context, ORE_QUARTZ_VENUS_PF, configured.getOrThrow(ORE_QUARTZ_VENUS_CF), 26, -24, 60);
+        registerOre(context, ORE_SILICON_VENUS_PF, configured.getOrThrow(ORE_SILICON_VENUS_CF), 4, -24, 60);
+        registerOre(context, ORE_TIN_VENUS_PF, configured.getOrThrow(ORE_TIN_VENUS_CF), 22, -24, 60);
+        registerOre(context, ORE_SOLAR_PF, configured.getOrThrow(ORE_SOLAR_CF), 6, -24, 50);
+
+        Holder<ConfiguredFeature<?, ?>> acidLake = configured.getOrThrow(LAKE_ACID_CF);
+        context.register(LAKE_ACID_PF, new PlacedFeature(
+                acidLake,
+                List.of(
+                        RarityFilter.onAverageOnceEvery(18),
+                        InSquarePlacement.spread(),
+                        HeightRangePlacement.uniform(VerticalAnchor.absolute(16), VerticalAnchor.absolute(75)),
                         BiomeFilter.biome())));
     }
 
@@ -200,6 +279,23 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 BlockTags.INFINIBURN_OVERWORLD,
                 Constants.rl(Constants.MOD_ID_PLANETS, "asteroids"),
                 0.05F,
+                new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
+
+        context.register(VenusDimensions.VENUS_TYPE, new DimensionType(
+                OptionalLong.empty(),
+                true,
+                false,
+                false,
+                false,
+                1.0,
+                false,
+                false,
+                -32,
+                384,
+                384,
+                BlockTags.INFINIBURN_OVERWORLD,
+                Constants.rl(Constants.MOD_ID_PLANETS, "venus"),
+                0.15F,
                 new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)));
     }
 
@@ -256,6 +352,43 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 .mobSpawnSettings(asteroidsSpawns.build())
                 .generationSettings(asteroidsGen.build())
                 .build());
+
+        for (ResourceKey<Biome> venusBiomeKey : List.of(
+                VenusDimensions.VENUS_FLAT_BIOME,
+                VenusDimensions.VENUS_MOUNTAIN_BIOME,
+                VenusDimensions.VENUS_VALLEY_BIOME)) {
+            BiomeGenerationSettings.Builder venusGen = new BiomeGenerationSettings.Builder(
+                    context.lookup(Registries.PLACED_FEATURE),
+                    context.lookup(Registries.CONFIGURED_CARVER));
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_ALUMINUM_VENUS_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_COPPER_VENUS_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_GALENA_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_QUARTZ_VENUS_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_SILICON_VENUS_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_TIN_VENUS_PF);
+            venusGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_SOLAR_PF);
+            venusGen.addFeature(GenerationStep.Decoration.LAKES, LAKE_ACID_PF);
+
+            MobSpawnSettings.Builder venusSpawns = new MobSpawnSettings.Builder()
+                    .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_ZOMBIE.get(), 60, 1, 2))
+                    .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_SKELETON.get(), 60, 1, 2))
+                    .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(GCEntities.EVOLVED_CREEPER.get(), 45, 1, 2))
+                    .addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(VenusEntities.JUICER.get(), 40, 1, 3));
+
+            context.register(venusBiomeKey, new Biome.BiomeBuilder()
+                    .hasPrecipitation(false)
+                    .temperature(2.0F)
+                    .downfall(0.0F)
+                    .specialEffects(new BiomeSpecialEffects.Builder()
+                            .fogColor(0xD9AD47)
+                            .skyColor(0xD9AD47)
+                            .waterColor(0xC9B926)
+                            .waterFogColor(0x52490D)
+                            .build())
+                    .mobSpawnSettings(venusSpawns.build())
+                    .generationSettings(venusGen.build())
+                    .build());
+        }
     }
 
     private static void bootstrapNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {
@@ -283,6 +416,30 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 false,
                 false,
                 false));
+
+        SurfaceRules.RuleSource venusSurface = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(
+                        SurfaceRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)),
+                        SurfaceRules.state(Blocks.BEDROCK.defaultBlockState())),
+                SurfaceRules.ifTrue(
+                        SurfaceRules.ON_FLOOR,
+                        SurfaceRules.state(VenusBlocks.VENUS_ROCK_0.get().defaultBlockState())),
+                SurfaceRules.ifTrue(
+                        SurfaceRules.UNDER_FLOOR,
+                        SurfaceRules.state(VenusBlocks.VENUS_ROCK_1.get().defaultBlockState())));
+
+        context.register(VenusDimensions.VENUS_NOISE_SETTINGS, new NoiseGeneratorSettings(
+                NoiseSettings.create(-32, 384, 1, 2),
+                VenusBlocks.VENUS_ROCK_2.get().defaultBlockState(),
+                Blocks.AIR.defaultBlockState(),
+                router,
+                venusSurface,
+                List.of(),
+                -32,
+                false,
+                false,
+                false,
+                false));
     }
 
     private static void bootstrapLevelStems(BootstrapContext<LevelStem> context) {
@@ -299,12 +456,19 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
         context.register(AsteroidsDimensions.ASTEROIDS_LEVEL_STEM, new LevelStem(
                 dimTypes.getOrThrow(AsteroidsDimensions.ASTEROIDS_TYPE),
                 new AsteroidChunkGenerator(biomes.getOrThrow(AsteroidsDimensions.ASTEROIDS_BIOME))));
+
+        context.register(VenusDimensions.VENUS_LEVEL_STEM, new LevelStem(
+                dimTypes.getOrThrow(VenusDimensions.VENUS_TYPE),
+                new NoiseBasedChunkGenerator(
+                        new FixedBiomeSource(biomes.getOrThrow(VenusDimensions.VENUS_FLAT_BIOME)),
+                        noiseSettings.getOrThrow(VenusDimensions.VENUS_NOISE_SETTINGS))));
     }
 
     private static void bootstrapStructures(BootstrapContext<Structure> context) {
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderSet<Biome> marsBiomes = HolderSet.direct(biomes.getOrThrow(MarsDimensions.MARS_BIOME));
         HolderSet<Biome> asteroidsBiomes = HolderSet.direct(biomes.getOrThrow(AsteroidsDimensions.ASTEROIDS_BIOME));
+        HolderSet<Biome> venusBiomes = HolderSet.direct(biomes.getOrThrow(VenusDimensions.VENUS_FLAT_BIOME));
 
         context.register(MarsStructures.MARS_DUNGEON_KEY, new MarsDungeonStructure(
                 new Structure.StructureSettings(
@@ -315,6 +479,11 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
                 new Structure.StructureSettings(
                         asteroidsBiomes, Map.of(),
                         GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE)));
+
+        context.register(VenusStructures.VENUS_DUNGEON_KEY, new VenusDungeonStructure(
+                new Structure.StructureSettings(
+                        venusBiomes, Map.of(),
+                        GenerationStep.Decoration.UNDERGROUND_STRUCTURES, TerrainAdjustment.NONE)));
     }
 
     private static void bootstrapStructureSets(BootstrapContext<StructureSet> context) {
@@ -327,5 +496,9 @@ public class MarsWorldgenProvider extends DatapackBuiltinEntriesProvider {
         context.register(AsteroidsStructures.ABANDONED_BASE_SET, new StructureSet(
                 structures.getOrThrow(AsteroidsStructures.ABANDONED_BASE_KEY),
                 new RandomSpreadStructurePlacement(32, 10, RandomSpreadType.LINEAR, 14357627)));
+
+        context.register(VenusStructures.VENUS_DUNGEON_SET, new StructureSet(
+                structures.getOrThrow(VenusStructures.VENUS_DUNGEON_KEY),
+                new RandomSpreadStructurePlacement(24, 8, RandomSpreadType.LINEAR, 14357631)));
     }
 }

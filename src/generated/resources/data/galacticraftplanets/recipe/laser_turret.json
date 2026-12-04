@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftplanets:beam_core"
+    },
+    "L": {
+      "item": "galacticraftplanets:ingot_lead"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t3"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    " B ",
+    "LWL",
+    "TPT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:laser_turret"
+  }
+}

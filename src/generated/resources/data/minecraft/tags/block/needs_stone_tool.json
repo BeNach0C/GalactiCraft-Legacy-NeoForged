@@ -4,6 +4,9 @@
     "galacticraftplanets:ore_tin_mars",
     "galacticraftplanets:ore_iron_mars",
     "galacticraftplanets:ore_aluminum_asteroids",
-    "galacticraftplanets:ore_iron_asteroids"
+    "galacticraftplanets:ore_iron_asteroids",
+    "galacticraftplanets:ore_aluminum_venus",
+    "galacticraftplanets:ore_copper_venus",
+    "galacticraftplanets:ore_tin_venus"
   ]
 }

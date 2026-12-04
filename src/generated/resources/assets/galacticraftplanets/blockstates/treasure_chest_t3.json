@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,locked=false": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 90
+    },
+    "facing=east,locked=true": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 90
+    },
+    "facing=north,locked=false": {
+      "model": "galacticraftplanets:block/treasure_chest_t3"
+    },
+    "facing=north,locked=true": {
+      "model": "galacticraftplanets:block/treasure_chest_t3"
+    },
+    "facing=south,locked=false": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 180
+    },
+    "facing=south,locked=true": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 180
+    },
+    "facing=west,locked=false": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 270
+    },
+    "facing=west,locked=true": {
+      "model": "galacticraftplanets:block/treasure_chest_t3",
+      "y": 270
+    }
+  }
+}

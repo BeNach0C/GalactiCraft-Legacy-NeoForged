@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.planets.mars.datagen;
 import micdoodle8.mods.galacticraft.core.Constants;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
+import micdoodle8.mods.galacticraft.planets.venus.VenusBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -73,6 +74,45 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(AsteroidsBlocks.BEAM_RECEIVER, "beam_receiver");
         simpleCube(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "telepad_short");
         simpleCube(AsteroidsBlocks.MINER_BASE, "minerbase");
+
+        // Venus Blocks, Machines, Chest & Acid
+        simpleCube(VenusBlocks.VENUS_ROCK_0, "venus_rock_0");
+        simpleCube(VenusBlocks.VENUS_ROCK_1, "venus_rock_1");
+        simpleCube(VenusBlocks.VENUS_ROCK_2, "venus_rock_2");
+        simpleCube(VenusBlocks.VENUS_ROCK_3, "venus_rock_3");
+        simpleCube(VenusBlocks.VENUS_ROCK_SCORCHED, "venus_rock_scorched");
+        simpleCube(VenusBlocks.DUNGEON_BRICK_VENUS_1, "dungeon_brick_venus_1");
+        simpleCube(VenusBlocks.DUNGEON_BRICK_VENUS_2, "dungeon_brick_venus_2");
+        simpleCube(VenusBlocks.ORE_ALUMINUM_VENUS, "ore_aluminum_venus");
+        simpleCube(VenusBlocks.ORE_COPPER_VENUS, "ore_copper_venus");
+        simpleCube(VenusBlocks.ORE_GALENA, "ore_galena");
+        simpleCube(VenusBlocks.ORE_QUARTZ_VENUS, "ore_quartz_venus");
+        simpleCube(VenusBlocks.ORE_SILICON_VENUS, "ore_silicon_venus");
+        simpleCube(VenusBlocks.ORE_TIN_VENUS, "ore_tin_venus");
+        simpleCube(VenusBlocks.ORE_SOLAR, "ore_solar");
+        simpleCube(VenusBlocks.BLOCK_LEAD, "block_lead");
+        simpleCube(VenusBlocks.SPOUT, "spout");
+        simpleCube(VenusBlocks.CRASHED_PROBE, "probe");
+        simpleCube(VenusBlocks.LASER_TURRET, "laser");
+        simpleCube(VenusBlocks.VENUS_DUNGEON_SPAWNER, "dungeon_brick_venus_1");
+
+        ModelFile webTorchModel = models().cross("web_torch", planetBlock("web_torch_0")).renderType("cutout");
+        simpleBlock(VenusBlocks.WEB_TORCH.get(), webTorchModel);
+        itemModels().singleTexture("web_torch", mcLoc("item/generated"), "layer0", planetBlock("web_torch_0"));
+
+        orientableHorizontalMachine(VenusBlocks.GEOTHERMAL_GENERATOR, "geothermal", "machineframe", "machineframe");
+        ModelFile solarModule = models().cubeColumn(
+                "solar_array_module", planetBlock("solar_side"), planetBlock("solar_top"));
+        simpleBlockWithItem(VenusBlocks.SOLAR_ARRAY_MODULE.get(), solarModule);
+        orientableHorizontalMachine(
+                VenusBlocks.SOLAR_ARRAY_CONTROLLER,
+                "solar_controller_output",
+                "solar_controller_side",
+                "solar_controller_top");
+
+        chestBlock(VenusBlocks.TREASURE_CHEST_T3, "treasure_chest_venus");
+        simpleBlock(VenusBlocks.SULPHURIC_ACID_BLOCK.get(), models().getBuilder("sulphuric_acid")
+                .texture("particle", planetBlock("fluids/sulphuric_acid_still")));
     }
 
     private static ResourceLocation planetBlock(String name) {

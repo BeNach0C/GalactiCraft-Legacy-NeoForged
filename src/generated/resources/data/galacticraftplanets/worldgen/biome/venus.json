@@ -1,0 +1,67 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 14265671,
+    "sky_color": 14265671,
+    "water_color": 13220134,
+    "water_fog_color": 5392653
+  },
+  "features": [
+    [],
+    [
+      "galacticraftplanets:lake_sulphuric_acid"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "galacticraftplanets:ore_aluminum_venus",
+      "galacticraftplanets:ore_copper_venus",
+      "galacticraftplanets:ore_galena",
+      "galacticraftplanets:ore_quartz_venus",
+      "galacticraftplanets:ore_silicon_venus",
+      "galacticraftplanets:ore_tin_venus",
+      "galacticraftplanets:ore_solar"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "galacticraftcore:evolved_zombie",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 60
+      },
+      {
+        "type": "galacticraftcore:evolved_skeleton",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 60
+      },
+      {
+        "type": "galacticraftcore:evolved_creeper",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 45
+      },
+      {
+        "type": "galacticraftplanets:juicer",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 40
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 2.0
+}

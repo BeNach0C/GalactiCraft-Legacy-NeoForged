@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "ingot_lead_venus",
+  "ingredient": {
+    "item": "galacticraftplanets:ore_galena"
+  },
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:ingot_lead"
+  }
+}
