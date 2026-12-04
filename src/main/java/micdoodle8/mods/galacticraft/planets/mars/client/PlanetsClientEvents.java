@@ -15,6 +15,13 @@ import micdoodle8.mods.galacticraft.planets.asteroids.client.GrappleRenderer;
 import micdoodle8.mods.galacticraft.planets.asteroids.client.Tier3RocketRenderer;
 import micdoodle8.mods.galacticraft.planets.mars.MarsEntities;
 import micdoodle8.mods.galacticraft.planets.mars.MarsFluids;
+import micdoodle8.mods.galacticraft.planets.venus.VenusEntities;
+import micdoodle8.mods.galacticraft.planets.venus.VenusFluids;
+import micdoodle8.mods.galacticraft.planets.venus.client.EntryPodVenusRenderer;
+import micdoodle8.mods.galacticraft.planets.venus.client.JuicerRenderer;
+import micdoodle8.mods.galacticraft.planets.venus.client.SpiderQueenRenderer;
+import micdoodle8.mods.galacticraft.planets.venus.client.VenusDimensionEffects;
+import micdoodle8.mods.galacticraft.planets.venus.client.WebShotRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,6 +40,7 @@ public final class PlanetsClientEvents {
     public static void onRegisterDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Constants.rl(Constants.MOD_ID_PLANETS, "mars"), new MarsDimensionEffects());
         event.register(Constants.rl(Constants.MOD_ID_PLANETS, "asteroids"), new AsteroidsDimensionEffects());
+        event.register(Constants.rl(Constants.MOD_ID_PLANETS, "venus"), new VenusDimensionEffects());
     }
 
     @SubscribeEvent
@@ -46,6 +54,11 @@ public final class PlanetsClientEvents {
         event.registerEntityRenderer(AsteroidsEntities.TIER_3_ROCKET.get(), Tier3RocketRenderer::new);
         event.registerEntityRenderer(AsteroidsEntities.ASTRO_MINER.get(), AstroMinerRenderer::new);
         event.registerEntityRenderer(AsteroidsEntities.GRAPPLE_HOOK.get(), GrappleRenderer::new);
+
+        event.registerEntityRenderer(VenusEntities.JUICER.get(), JuicerRenderer::new);
+        event.registerEntityRenderer(VenusEntities.WEB_SHOT.get(), WebShotRenderer::new);
+        event.registerEntityRenderer(VenusEntities.SPIDER_QUEEN.get(), SpiderQueenRenderer::new);
+        event.registerEntityRenderer(VenusEntities.ENTRY_POD_VENUS.get(), EntryPodVenusRenderer::new);
     }
 
     @SubscribeEvent
@@ -60,6 +73,11 @@ public final class PlanetsClientEvents {
                         Constants.rl(Constants.MOD_ID_PLANETS, "block/fluids/liquidmethane"),
                         Constants.rl(Constants.MOD_ID_PLANETS, "block/fluids/liquidmethane")),
                 MarsFluids.LIQUID_METHANE_TYPE.get());
+        event.registerFluidType(
+                fluidTextures(
+                        Constants.rl(Constants.MOD_ID_PLANETS, "block/fluids/sulphuric_acid_still"),
+                        Constants.rl(Constants.MOD_ID_PLANETS, "block/fluids/sulphuric_acid_flow")),
+                VenusFluids.SULPHURIC_ACID_TYPE.get());
     }
 
     private static IClientFluidTypeExtensions fluidTextures(ResourceLocation still, ResourceLocation flowing) {

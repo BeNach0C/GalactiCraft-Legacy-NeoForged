@@ -19,6 +19,7 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -60,6 +61,12 @@ public final class VenusItems {
     public static final DeferredItem<ArmorItem> THERMAL_BOOTS_T2 = registerItem("thermal_boots_t2",
             () -> new ArmorItem(VenusArmorMaterials.THERMAL_PADDING_T2, ArmorItem.Type.BOOTS,
                     new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(24))));
+
+    // Venus Spawn Eggs
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_JUICER = registerItem("juicer_spawn_egg",
+            () -> new DeferredSpawnEggItem(VenusEntities.JUICER, 0x2B241A, 0xD4B638, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> SPAWN_EGG_SPIDER_QUEEN = registerItem("spider_queen_spawn_egg",
+            () -> new DeferredSpawnEggItem(VenusEntities.SPIDER_QUEEN, 0x3D134B, 0xA93DE0, new Item.Properties()));
 
     private VenusItems() {
     }
