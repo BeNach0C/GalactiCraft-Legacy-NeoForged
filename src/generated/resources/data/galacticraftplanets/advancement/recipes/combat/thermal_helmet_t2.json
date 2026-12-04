@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "galacticraftplanets:thermal_helmet_t2"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_thermal_cloth_t2": {
+      "conditions": {
+        "items": [
+          {
+            "items": "galacticraftplanets:thermal_cloth_t2"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_thermal_cloth_t2"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "galacticraftplanets:thermal_helmet_t2"
+    ]
+  }
+}

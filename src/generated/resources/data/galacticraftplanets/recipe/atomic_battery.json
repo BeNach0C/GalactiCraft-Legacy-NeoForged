@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "galacticraftcore:battery"
+    },
+    "L": {
+      "item": "galacticraftplanets:ingot_lead"
+    },
+    "R": {
+      "item": "galacticraftplanets:radioisotope_core"
+    },
+    "T": {
+      "item": "galacticraftplanets:compressed_titanium"
+    }
+  },
+  "pattern": [
+    "LRL",
+    "TBT",
+    "LRL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:atomic_battery"
+  }
+}

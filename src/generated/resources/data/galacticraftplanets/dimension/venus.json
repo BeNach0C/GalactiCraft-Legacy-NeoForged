@@ -1,0 +1,11 @@
+{
+  "type": "galacticraftplanets:venus",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "galacticraftplanets:venus"
+    },
+    "settings": "galacticraftplanets:venus"
+  }
+}

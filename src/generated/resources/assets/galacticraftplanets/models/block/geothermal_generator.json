@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "galacticraftplanets:block/geothermal",
+    "side": "galacticraftplanets:block/machineframe",
+    "top": "galacticraftplanets:block/machineframe"
+  }
+}

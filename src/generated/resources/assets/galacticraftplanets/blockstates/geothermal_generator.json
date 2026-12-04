@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "galacticraftplanets:block/geothermal_generator",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "galacticraftplanets:block/geothermal_generator"
+    },
+    "facing=south": {
+      "model": "galacticraftplanets:block/geothermal_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "galacticraftplanets:block/geothermal_generator",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "galacticraftplanets:block/solar_controller_output",
+    "side": "galacticraftplanets:block/solar_controller_side",
+    "top": "galacticraftplanets:block/solar_controller_top"
+  }
+}

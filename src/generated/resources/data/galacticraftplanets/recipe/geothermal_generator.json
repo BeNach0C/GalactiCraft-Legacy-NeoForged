@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:plates/aluminum"
+    },
+    "C": {
+      "item": "galacticraftcore:compressed_bronze"
+    },
+    "L": {
+      "item": "galacticraftplanets:ingot_lead"
+    },
+    "P": {
+      "item": "galacticraftplanets:heavy_plating_t2"
+    },
+    "W": {
+      "item": "galacticraftcore:wafer_advanced"
+    }
+  },
+  "pattern": [
+    "LWL",
+    "ACA",
+    "LPL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftplanets:geothermal_generator"
+  }
+}

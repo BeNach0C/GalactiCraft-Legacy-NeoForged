@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "galacticraftplanets:block/solar_top",
+    "side": "galacticraftplanets:block/solar_side"
+  }
+}

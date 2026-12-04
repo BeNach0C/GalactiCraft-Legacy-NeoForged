@@ -3,6 +3,11 @@
     "galacticraftplanets:ore_desh_mars",
     "galacticraftplanets:block_desh",
     "galacticraftplanets:ore_ilmenite",
-    "galacticraftplanets:block_titanium"
+    "galacticraftplanets:block_titanium",
+    "galacticraftplanets:ore_galena",
+    "galacticraftplanets:ore_quartz_venus",
+    "galacticraftplanets:ore_silicon_venus",
+    "galacticraftplanets:ore_solar",
+    "galacticraftplanets:block_lead"
   ]
 }
