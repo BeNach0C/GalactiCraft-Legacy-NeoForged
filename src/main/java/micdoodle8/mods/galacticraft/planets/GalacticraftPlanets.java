@@ -34,6 +34,7 @@ import micdoodle8.mods.galacticraft.planets.venus.VenusEntities;
 import micdoodle8.mods.galacticraft.planets.venus.VenusFluids;
 import micdoodle8.mods.galacticraft.planets.venus.VenusItems;
 import micdoodle8.mods.galacticraft.planets.venus.dimension.VenusDimensions;
+import micdoodle8.mods.galacticraft.planets.venus.worldgen.VenusStructures;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -67,6 +68,7 @@ public class GalacticraftPlanets {
         VenusItems.register(modEventBus);
         VenusBlockEntities.register(modEventBus);
         VenusEntities.register(modEventBus);
+        VenusStructures.register(modEventBus);
 
         MarsCreativeTabs.register(modEventBus);
         OxygenAtmosphereManager.registerVacuumDimension(MarsDimensions.MARS);
