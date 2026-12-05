@@ -60,6 +60,30 @@ public class MoonDungeonPiece extends StructurePiece {
         tag.putInt("OZ", this.originZ);
     }
 
+    private int lx(int worldX) {
+        return worldX - this.boundingBox.minX();
+    }
+
+    private int ly(int worldY) {
+        return worldY - this.boundingBox.minY();
+    }
+
+    private int lz(int worldZ) {
+        return worldZ - this.boundingBox.minZ();
+    }
+
+    private void box(WorldGenLevel level, BoundingBox bb, int x1, int y1, int z1, int x2, int y2, int z2, BlockState outer, BlockState inner) {
+        this.generateBox(level, bb, lx(x1), ly(y1), lz(z1), lx(x2), ly(y2), lz(z2), outer, inner, false);
+    }
+
+    private void air(WorldGenLevel level, BoundingBox bb, int x1, int y1, int z1, int x2, int y2, int z2) {
+        this.generateAirBox(level, bb, lx(x1), ly(y1), lz(z1), lx(x2), ly(y2), lz(z2));
+    }
+
+    private void set(WorldGenLevel level, BlockState state, int x, int y, int z, BoundingBox bb) {
+        this.placeBlock(level, state, lx(x), ly(y), lz(z), bb);
+    }
+
     @Override
     public void postProcess(
             WorldGenLevel level,
@@ -70,78 +94,78 @@ public class MoonDungeonPiece extends StructurePiece {
             ChunkPos chunkPos,
             BlockPos pos) {
         BlockState brick = GCBlocks.MOON_DUNGEON_BRICK.get().defaultBlockState();
-        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState airState = Blocks.AIR.defaultBlockState();
         BlockState torch = GCBlocks.GLOWSTONE_TORCH.get().defaultBlockState();
         BlockState cobweb = Blocks.COBWEB.defaultBlockState();
 
         // Exposed surface crater/shaft rim & stairway shaft down to dungeon level
-        this.generateBox(level, chunkBB,
+        box(level, chunkBB,
                 this.originX - 2, this.floorY, this.originZ - 23,
                 this.originX + 2, this.surfaceY + 1, this.originZ - 19,
-                brick, air, false);
-        this.generateAirBox(level, chunkBB,
+                brick, airState);
+        air(level, chunkBB,
                 this.originX - 1, this.surfaceY, this.originZ - 22,
                 this.originX + 1, this.surfaceY + 7, this.originZ - 20);
-        this.placeBlock(level, torch, this.originX - 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
-        this.placeBlock(level, torch, this.originX + 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
+        set(level, torch, this.originX - 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
+        set(level, torch, this.originX + 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
 
         // Entry corridor (Z -19..-15)
-        this.generateBox(level, chunkBB,
+        box(level, chunkBB,
                 this.originX - 2, this.floorY, this.originZ - 19,
                 this.originX + 2, this.floorY + 4, this.originZ - 15,
-                brick, air, false);
-        this.generateAirBox(level, chunkBB,
+                brick, airState);
+        air(level, chunkBB,
                 this.originX - 1, this.floorY + 1, this.originZ - 20,
                 this.originX + 1, this.floorY + 3, this.originZ - 14);
-        this.placeBlock(level, cobweb, this.originX - 1, this.floorY + 3, this.originZ - 17, chunkBB);
+        set(level, cobweb, this.originX - 1, this.floorY + 3, this.originZ - 17, chunkBB);
 
         // Spawner & Loot Room (9x5x9, Z -15..-7)
-        this.generateBox(level, chunkBB,
+        box(level, chunkBB,
                 this.originX - 4, this.floorY, this.originZ - 15,
                 this.originX + 4, this.floorY + 4, this.originZ - 7,
-                brick, air, false);
-        this.generateAirBox(level, chunkBB,
+                brick, airState);
+        air(level, chunkBB,
                 this.originX - 1, this.floorY + 1, this.originZ - 15,
                 this.originX + 1, this.floorY + 3, this.originZ - 15);
-        this.placeBlock(level, cobweb, this.originX - 3, this.floorY + 3, this.originZ - 14, chunkBB);
-        this.placeBlock(level, cobweb, this.originX + 3, this.floorY + 3, this.originZ - 8, chunkBB);
-        this.placeBlock(level, torch, this.originX - 3, this.floorY + 1, this.originZ - 11, chunkBB);
-        this.placeBlock(level, torch, this.originX + 3, this.floorY + 1, this.originZ - 11, chunkBB);
+        set(level, cobweb, this.originX - 3, this.floorY + 3, this.originZ - 14, chunkBB);
+        set(level, cobweb, this.originX + 3, this.floorY + 3, this.originZ - 8, chunkBB);
+        set(level, torch, this.originX - 3, this.floorY + 1, this.originZ - 11, chunkBB);
+        set(level, torch, this.originX + 3, this.floorY + 1, this.originZ - 11, chunkBB);
 
         BlockPos spawnerPos = new BlockPos(this.originX, this.floorY + 1, this.originZ - 11);
-        this.placeBlock(level, Blocks.SPAWNER.defaultBlockState(), spawnerPos.getX(), spawnerPos.getY(), spawnerPos.getZ(), chunkBB);
+        set(level, Blocks.SPAWNER.defaultBlockState(), spawnerPos.getX(), spawnerPos.getY(), spawnerPos.getZ(), chunkBB);
         if (chunkBB.isInside(spawnerPos) && level.getBlockEntity(spawnerPos) instanceof SpawnerBlockEntity spawner) {
             spawner.setEntityId(random.nextBoolean() ? GCEntities.EVOLVED_ZOMBIE.get() : GCEntities.EVOLVED_SKELETON.get(), random);
         }
-        this.createChest(level, chunkBB, random, this.originX + 3, this.floorY + 1, this.originZ - 13, BuiltInLootTables.SIMPLE_DUNGEON);
+        this.createChest(level, chunkBB, random, lx(this.originX + 3), ly(this.floorY + 1), lz(this.originZ - 13), BuiltInLootTables.SIMPLE_DUNGEON);
 
         // Boss Room (13x7x13, Z -6..+6) + doorway
-        this.generateBox(level, chunkBB,
+        box(level, chunkBB,
                 this.originX - 6, this.floorY, this.originZ - 6,
                 this.originX + 6, this.floorY + 6, this.originZ + 6,
-                brick, air, false);
-        this.generateAirBox(level, chunkBB,
+                brick, airState);
+        air(level, chunkBB,
                 this.originX - 1, this.floorY + 1, this.originZ - 7,
                 this.originX + 1, this.floorY + 3, this.originZ - 6);
 
         // Corner glowstone torches & Skeleton Boss Spawner in center
-        this.placeBlock(level, torch, this.originX - 4, this.floorY + 1, this.originZ - 4, chunkBB);
-        this.placeBlock(level, torch, this.originX + 4, this.floorY + 1, this.originZ - 4, chunkBB);
-        this.placeBlock(level, torch, this.originX - 4, this.floorY + 1, this.originZ + 4, chunkBB);
-        this.placeBlock(level, torch, this.originX + 4, this.floorY + 1, this.originZ + 4, chunkBB);
-        this.placeBlock(level, GCBlocks.DUNGEON_SPAWNER.get().defaultBlockState(), this.originX, this.floorY + 1, this.originZ, chunkBB);
+        set(level, torch, this.originX - 4, this.floorY + 1, this.originZ - 4, chunkBB);
+        set(level, torch, this.originX + 4, this.floorY + 1, this.originZ - 4, chunkBB);
+        set(level, torch, this.originX - 4, this.floorY + 1, this.originZ + 4, chunkBB);
+        set(level, torch, this.originX + 4, this.floorY + 1, this.originZ + 4, chunkBB);
+        set(level, GCBlocks.DUNGEON_SPAWNER.get().defaultBlockState(), this.originX, this.floorY + 1, this.originZ, chunkBB);
 
         // Rear Treasure Room (7x5x7) + doorway + Locked T1 Treasure Chest
-        this.generateBox(level, chunkBB,
+        box(level, chunkBB,
                 this.originX - 3, this.floorY, this.originZ + 6,
                 this.originX + 3, this.floorY + 4, this.originZ + 12,
-                brick, air, false);
-        this.generateAirBox(level, chunkBB,
+                brick, airState);
+        air(level, chunkBB,
                 this.originX - 1, this.floorY + 1, this.originZ + 6,
                 this.originX + 1, this.floorY + 3, this.originZ + 6);
-        this.placeBlock(level, torch, this.originX - 2, this.floorY + 1, this.originZ + 10, chunkBB);
-        this.placeBlock(level, torch, this.originX + 2, this.floorY + 1, this.originZ + 10, chunkBB);
-        this.placeBlock(level, GCBlocks.TREASURE_CHEST_T1.get().defaultBlockState()
+        set(level, torch, this.originX - 2, this.floorY + 1, this.originZ + 10, chunkBB);
+        set(level, torch, this.originX + 2, this.floorY + 1, this.originZ + 10, chunkBB);
+        set(level, GCBlocks.TREASURE_CHEST_T1.get().defaultBlockState()
                 .setValue(TreasureChestBlock.LOCKED, true)
                 .setValue(TreasureChestBlock.FACING, Direction.NORTH),
                 this.originX, this.floorY + 1, this.originZ + 10, chunkBB);

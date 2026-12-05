@@ -67,28 +67,33 @@ public class AbandonedBasePiece extends StructurePiece {
         BlockState glass = GCBlocks.SPACE_GLASS_CLEAR_TIN.get().defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
 
+        // StructurePiece.setOrientation(Direction.NORTH) transforms local coords relative to boundingBox min.
+        int ox = this.originX - this.boundingBox.minX();
+        int oy = this.originY - this.boundingBox.minY();
+        int oz = this.originZ - this.boundingBox.minZ();
+
         // Main enclosed shelter (7x5x7) + entrance walkway bridge
         this.generateBox(level, chunkBB,
-                this.originX - 3, this.originY, this.originZ - 3,
-                this.originX + 3, this.originY + 4, this.originZ + 3,
+                ox - 3, oy, oz - 3,
+                ox + 3, oy + 4, oz + 3,
                 hull, air, false);
         this.generateBox(level, chunkBB,
-                this.originX - 1, this.originY + 2, this.originZ - 3,
-                this.originX + 1, this.originY + 2, this.originZ - 3,
+                ox - 1, oy + 2, oz - 3,
+                ox + 1, oy + 2, oz - 3,
                 glass, glass, false);
         this.generateAirBox(level, chunkBB,
-                this.originX, this.originY + 1, this.originZ + 3,
-                this.originX, this.originY + 2, this.originZ + 3);
+                ox, oy + 1, oz + 3,
+                ox, oy + 2, oz + 3);
         this.generateBox(level, chunkBB,
-                this.originX - 1, this.originY, this.originZ + 4,
-                this.originX + 1, this.originY, this.originZ + 6,
+                ox - 1, oy, oz + 4,
+                ox + 1, oy, oz + 6,
                 walkway, walkway, false);
 
         this.placeBlock(level, AsteroidsBlocks.SHORT_RANGE_TELEPAD.get().defaultBlockState(),
-                this.originX, this.originY + 1, this.originZ, chunkBB);
+                ox, oy + 1, oz, chunkBB);
         this.placeBlock(level, GCBlocks.GLOWSTONE_TORCH.get().defaultBlockState(),
-                this.originX - 2, this.originY + 1, this.originZ - 2, chunkBB);
+                ox - 2, oy + 1, oz - 2, chunkBB);
         this.placeBlock(level, GCBlocks.GLOWSTONE_TORCH.get().defaultBlockState(),
-                this.originX + 2, this.originY + 1, this.originZ - 2, chunkBB);
+                ox + 2, oy + 1, oz - 2, chunkBB);
     }
 }

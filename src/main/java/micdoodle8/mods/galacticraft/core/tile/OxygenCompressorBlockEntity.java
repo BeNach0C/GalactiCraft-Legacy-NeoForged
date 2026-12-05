@@ -60,7 +60,8 @@ public class OxygenCompressorBlockEntity extends AbstractOxygenMachineBlockEntit
             case 1:
                 return isEnergyItem(stack);
             case 2:
-                return isOxygenSupplyItem(stack);
+                return stack.getItem() instanceof micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem
+                        || (stack.getItem() instanceof OxygenTankItem tank && tank.getOxygenStored(stack) > 0);
             default:
                 return false;
         }

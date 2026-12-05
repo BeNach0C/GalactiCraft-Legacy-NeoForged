@@ -13,6 +13,7 @@ import micdoodle8.mods.galacticraft.planets.mars.MarsBlocks;
 import micdoodle8.mods.galacticraft.planets.venus.VenusBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -71,10 +72,10 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(AsteroidsBlocks.BLOCK_TITANIUM, "block_titanium");
         simpleCube(AsteroidsBlocks.DENSE_ICE, "dense_ice");
         simpleCube(AsteroidsBlocks.WALKWAY, "walkway");
-        objBlock(AsteroidsBlocks.BEAM_REFLECTOR, "models/block/reflector.obj", "beam_reflector");
-        objBlock(AsteroidsBlocks.BEAM_RECEIVER, "models/block/receiver.obj", "beam_receiver");
-        objBlock(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "models/block/telepad_short.obj", "telepad_short");
-        objBlock(AsteroidsBlocks.MINER_BASE, "models/minerbase.obj", "minerbase");
+        objBlock(AsteroidsBlocks.BEAM_REFLECTOR, "models/block/reflector.obj", "beam_reflector", 0.35F);
+        objBlock(AsteroidsBlocks.BEAM_RECEIVER, "models/block/receiver.obj", "beam_receiver", 0.35F);
+        objBlock(AsteroidsBlocks.SHORT_RANGE_TELEPAD, "models/block/telepad_short.obj", "telepad_short", 0.25F);
+        objBlock(AsteroidsBlocks.MINER_BASE, "models/minerbase.obj", "minerbase", 0.35F);
 
         // Venus Blocks, Machines, Chest & Acid
         simpleCube(VenusBlocks.VENUS_ROCK_0, "venus_rock_0");
@@ -94,7 +95,7 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(VenusBlocks.BLOCK_LEAD, "block_lead");
         simpleCube(VenusBlocks.SPOUT, "spout");
         simpleCube(VenusBlocks.CRASHED_PROBE, "probe");
-        objBlock(VenusBlocks.LASER_TURRET, "models/laser.obj", "laser");
+        objBlock(VenusBlocks.LASER_TURRET, "models/laser.obj", "laser", 0.22F);
         simpleCube(VenusBlocks.VENUS_DUNGEON_SPAWNER, "dungeon_brick_venus_1");
 
         ModelFile webTorchModel = models().cross("web_torch", planetBlock("web_torch_0")).renderType("cutout");
@@ -152,14 +153,34 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(block.get(), model);
     }
 
-    protected void objBlock(DeferredBlock<? extends Block> block, String objPath, String particleTex) {
+    protected void objBlock(DeferredBlock<? extends Block> block, String objPath, String particleTex, float guiScale) {
         String path = block.getId().getPath();
         ModelFile model = models().getBuilder(path)
                 .customLoader(ObjModelBuilder::begin)
                 .modelLocation(Constants.rl(Constants.MOD_ID_PLANETS, objPath))
                 .flipV(true)
                 .end()
-                .texture("particle", planetBlock(particleTex));
+                .texture("particle", planetBlock(particleTex))
+                .transforms()
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .translation(0, -2.0F, 0)
+                .scale(guiScale, guiScale, guiScale)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(75, 45, 0)
+                .translation(0, 2.5F, 0)
+                .scale(0.25F, 0.25F, 0.25F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(0.3F, 0.3F, 0.3F)
+                .end()
+                .transform(ItemDisplayContext.GROUND)
+                .translation(0, 2.0F, 0)
+                .scale(0.25F, 0.25F, 0.25F)
+                .end()
+                .end();
         simpleBlockWithItem(block.get(), model);
     }
 

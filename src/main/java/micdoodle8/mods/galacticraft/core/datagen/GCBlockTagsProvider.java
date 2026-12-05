@@ -149,6 +149,11 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(GCBlocks.TIN_SLAB_1.get(), GCBlocks.TIN_SLAB_2.get());
         tag(BlockTags.WALLS).add(GCBlocks.TIN_WALL_1.get(), GCBlocks.TIN_WALL_2.get());
 
+        tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
+                GCBlocks.MOON_STONE.get(),
+                GCBlocks.MOON_DIRT.get(),
+                GCBlocks.MOON_TURF.get());
+
         tag(GCTags.Blocks.ORES_COPPER).add(GCBlocks.ORE_COPPER_MOON.get());
         tag(GCTags.Blocks.ORES_TIN).add(GCBlocks.ORE_TIN.get(), GCBlocks.ORE_TIN_MOON.get());
         tag(GCTags.Blocks.ORES_ALUMINUM).add(GCBlocks.ORE_ALUMINUM.get());

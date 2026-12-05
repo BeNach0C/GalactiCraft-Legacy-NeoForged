@@ -123,8 +123,8 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.DUNGEON_KEY_T1, "dungeon_key_t1");
         generatedItem(GCItems.DUNGEON_FINDER, "dungeonfinder");
         generatedItem(GCItems.CHEESEBURGER, "cheeseburger");
-        objItem(GCItems.ROCKET_T1, "models/rocket_t1.obj", 0.25F, 0.0F, -6.0F);
-        objItem(GCItems.BUGGY, "models/buggy_inv.obj", 0.35F, 0.0F, 0.0F);
+        objItem(GCItems.ROCKET_T1, "models/rocket_t1.obj", 0.18F, 0.0F, -4.5F);
+        objItem(GCItems.BUGGY, "models/buggy_inv.obj", 0.15F, 0.0F, -1.0F);
 
         // Phase 6 Spawn Eggs
         spawnEggItem(GCItems.SPAWN_EGG_EVOLVED_ZOMBIE);

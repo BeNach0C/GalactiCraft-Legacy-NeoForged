@@ -93,9 +93,9 @@ public class PlanetsItemModelProvider extends ItemModelProvider {
         generatedItem(AsteroidsItems.TITANIUM_LEGGINGS, "titanium_leggings");
         generatedItem(AsteroidsItems.TITANIUM_BOOTS, "titanium_boots");
 
-        objItem(AsteroidsItems.ROCKET_T3, "models/tier3rocket.obj", 0.20F, 0.0F, -6.0F);
-        objItem(AsteroidsItems.ASTRO_MINER, "models/astro_miner_inv.obj", 0.35F, 0.0F, 0.0F);
-        objItem(AsteroidsItems.GRAPPLE_HOOK, "models/grapple.obj", 0.55F, 0.0F, 0.0F);
+        objItem(AsteroidsItems.ROCKET_T3, "models/tier3rocket.obj", 0.16F, 0.0F, -4.5F);
+        objItem(AsteroidsItems.ASTRO_MINER, "models/astro_miner_inv.obj", 0.18F, 0.0F, -1.0F);
+        objItem(AsteroidsItems.GRAPPLE_HOOK, "models/grapple.obj", 0.45F, 0.0F, 0.0F);
 
         // Venus Items, Endgame Tools, Thermal T2 Armor & Spawn Eggs
         generatedItem(VenusItems.SHIELD_CONTROLLER, "shield_controller");

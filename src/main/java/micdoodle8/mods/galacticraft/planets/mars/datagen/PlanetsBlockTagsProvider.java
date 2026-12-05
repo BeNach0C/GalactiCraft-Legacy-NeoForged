@@ -108,5 +108,15 @@ public class PlanetsBlockTagsProvider extends BlockTagsProvider {
                 VenusBlocks.BLOCK_LEAD.get());
 
         tag(BlockTags.CLIMBABLE).add(MarsBlocks.CAVERNOUS_VINE.get());
+
+        tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(
+                MarsBlocks.MARS_STONE.get(),
+                MarsBlocks.MARS_SUBSURFACE_ROCK.get(),
+                MarsBlocks.MARS_SURFACE_ROCK.get(),
+                VenusBlocks.VENUS_ROCK_0.get(),
+                VenusBlocks.VENUS_ROCK_1.get(),
+                VenusBlocks.VENUS_ROCK_2.get(),
+                VenusBlocks.VENUS_ROCK_3.get(),
+                VenusBlocks.VENUS_ROCK_SCORCHED.get());
     }
 }

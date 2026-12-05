@@ -8,13 +8,17 @@
 package micdoodle8.mods.galacticraft.core.client.gui;
 
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.inventory.NasaWorkbenchMenu;
+import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 
 public class NasaWorkbenchScreen extends AbstractContainerScreen<NasaWorkbenchMenu> {
     private static final ResourceLocation TEXTURE = Constants.rl("textures/gui/rocketbench.png");
@@ -48,12 +52,32 @@ public class NasaWorkbenchScreen extends AbstractContainerScreen<NasaWorkbenchMe
         }).bounds(this.leftPos + 156, this.topPos + 5, 14, 14).build());
     }
 
+    private boolean isPageUnlocked(int idx) {
+        if (idx == 0) {
+            return true;
+        }
+        var player = Minecraft.getInstance().player;
+        if (player == null || player.isCreative()) {
+            return true;
+        }
+        Item req = switch (idx) {
+            case 1 -> GCItems.SCHEMATIC_BUGGY.get();
+            case 2 -> GCItems.SCHEMATIC_ROCKET_T2.get();
+            case 3 -> MarsItems.SCHEMATIC_CARGO_ROCKET.get();
+            case 4 -> MarsItems.SCHEMATIC_ROCKET_T3.get();
+            case 5 -> MarsItems.SCHEMATIC_ASTRO_MINER.get();
+            default -> null;
+        };
+        return req != null && player.getInventory().contains(req.getDefaultInstance());
+    }
+
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
-        String pageTitle = SCHEMATIC_PAGES[pageIndex] + " (" + (pageIndex + 1) + "/" + SCHEMATIC_PAGES.length + ")";
+        boolean unlocked = isPageUnlocked(pageIndex);
+        String pageTitle = SCHEMATIC_PAGES[pageIndex] + (unlocked ? "" : " (Locked)");
         int w = this.font.width(pageTitle);
-        graphics.drawString(this.font, pageTitle, (this.imageWidth - w) / 2, 8, 0x404040, false);
+        graphics.drawString(this.font, pageTitle, (this.imageWidth - w) / 2, 8, unlocked ? 0x404040 : 0xAA0000, false);
     }
 
     @Override
