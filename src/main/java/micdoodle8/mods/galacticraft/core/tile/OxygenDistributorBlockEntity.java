@@ -28,11 +28,15 @@ import micdoodle8.mods.galacticraft.core.inventory.OxygenDistributorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -48,6 +52,7 @@ public class OxygenDistributorBlockEntity extends AbstractOxygenMachineBlockEnti
 
     private final Supplier<? extends MenuType<?>> menuTypeSupplier;
     private float bubbleRadius;
+    private float lastSyncedRadius = -1.0F;
     private int syncedRadiusTenths;
 
     public OxygenDistributorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, Supplier<? extends MenuType<?>> menuType) {
@@ -105,6 +110,23 @@ public class OxygenDistributorBlockEntity extends AbstractOxygenMachineBlockEnti
         }
         OxygenAtmosphereManager.setBubble(level, worldPosition, bubbleRadius);
         setLit(bubbleRadius > 0.0F);
+        if (!level.isClientSide && (Math.abs(bubbleRadius - lastSyncedRadius) >= 0.1F
+                || (bubbleRadius == 0.0F && lastSyncedRadius > 0.0F))) {
+            lastSyncedRadius = bubbleRadius;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+        CompoundTag tag = new CompoundTag();
+        tag.putFloat("BubbleRadius", bubbleRadius);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override

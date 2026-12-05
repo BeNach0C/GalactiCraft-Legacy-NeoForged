@@ -324,16 +324,7 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     private static void bootstrapNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {
-        // Legacy 1.12.2-style Moon terrain: rolling cratered hills without 1.18+ mega-caverns
-        DensityFunction terrainNoise = DensityFunctions.noise(
-                context.lookup(Registries.NOISE).getOrThrow(Noises.CONTINENTALNESS), 0.35, 0.25);
-        DensityFunction finalDensity = DensityFunctions.add(
-                DensityFunctions.yClampedGradient(48, 92, 1.0, -1.0),
-                DensityFunctions.mul(DensityFunctions.constant(0.45), terrainNoise));
-        DensityFunction zero = DensityFunctions.zero();
-        NoiseRouter router = new NoiseRouter(
-                zero, zero, zero, zero, zero, zero, zero, zero, zero, zero, zero,
-                finalDensity, zero, zero, zero);
+        NoiseRouter router = NoiseGeneratorSettings.overworld(context, false, false).noiseRouter();
 
         SurfaceRules.RuleSource moonSurface = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(
@@ -347,13 +338,13 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         SurfaceRules.state(GCBlocks.MOON_DIRT.get().defaultBlockState())));
 
         context.register(GCDimensions.MOON_NOISE_SETTINGS, new NoiseGeneratorSettings(
-                NoiseSettings.create(0, 128, 1, 2),
+                NoiseSettings.create(-32, 384, 1, 2),
                 GCBlocks.MOON_STONE.get().defaultBlockState(),
                 Blocks.AIR.defaultBlockState(),
                 router,
                 moonSurface,
                 List.of(),
-                0,
+                -32,
                 false,
                 false,
                 false,

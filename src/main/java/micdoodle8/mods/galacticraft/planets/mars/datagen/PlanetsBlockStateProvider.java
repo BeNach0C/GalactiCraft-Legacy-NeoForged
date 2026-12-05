@@ -95,7 +95,37 @@ public class PlanetsBlockStateProvider extends BlockStateProvider {
         simpleCube(VenusBlocks.BLOCK_LEAD, "block_lead");
         simpleCube(VenusBlocks.SPOUT, "spout");
         simpleCube(VenusBlocks.CRASHED_PROBE, "probe");
-        objBlock(VenusBlocks.LASER_TURRET, "models/laser.obj", "laser", 0.22F);
+        ModelFile laserModel = models().getBuilder("laser_turret")
+                .customLoader(ObjModelBuilder::begin)
+                .modelLocation(Constants.rl(Constants.MOD_ID_PLANETS, "models/laser.obj"))
+                .flipV(true)
+                .end()
+                .texture("particle", planetBlock("laser"))
+                .rootTransforms()
+                .translation(0.5F, 1.5F, 0.5F)
+                .scale(0.0625F)
+                .end()
+                .transforms()
+                .transform(ItemDisplayContext.GUI)
+                .rotation(30, 225, 0)
+                .translation(0, -2.5F, 0)
+                .scale(0.55F, 0.55F, 0.55F)
+                .end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                .rotation(75, 45, 0)
+                .translation(0, 2.5F, 0)
+                .scale(0.375F, 0.375F, 0.375F)
+                .end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                .rotation(0, 45, 0)
+                .scale(0.4F, 0.4F, 0.4F)
+                .end()
+                .transform(ItemDisplayContext.GROUND)
+                .translation(0, 2.0F, 0)
+                .scale(0.25F, 0.25F, 0.25F)
+                .end()
+                .end();
+        simpleBlockWithItem(VenusBlocks.LASER_TURRET.get(), laserModel);
         simpleCube(VenusBlocks.VENUS_DUNGEON_SPAWNER, "dungeon_brick_venus_1");
 
         ModelFile webTorchModel = models().cross("web_torch", planetBlock("web_torch_0")).renderType("cutout");

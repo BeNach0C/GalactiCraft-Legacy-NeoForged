@@ -16,6 +16,7 @@ import micdoodle8.mods.galacticraft.core.items.BuggyItem;
 import micdoodle8.mods.galacticraft.core.items.DungeonFinderItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteBatteryItem;
 import micdoodle8.mods.galacticraft.core.items.InfiniteOxygenCanisterItem;
+import micdoodle8.mods.galacticraft.core.items.LiquidCanisterItem;
 import micdoodle8.mods.galacticraft.core.items.OxygenTankItem;
 import micdoodle8.mods.galacticraft.core.items.ParachuteItem;
 import micdoodle8.mods.galacticraft.core.items.RocketItem;
@@ -89,10 +90,12 @@ public final class GCItems {
             () -> new Item(new Item.Properties().food(CHEESE_FOOD)));
     public static final DeferredItem<Item> CANISTER_TIN = registerBasic("canister_tin");
     public static final DeferredItem<Item> CANISTER_COPPER = registerBasic("canister_copper");
-    public static final DeferredItem<Item> OIL_CANISTER = registerItem("oil_canister",
-            () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> FUEL_CANISTER = registerItem("fuel_canister",
-            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<LiquidCanisterItem> EMPTY_LIQUID_CANISTER = registerItem("empty_liquid_canister",
+            () -> new LiquidCanisterItem(LiquidCanisterItem.CanisterType.EMPTY, new Item.Properties()));
+    public static final DeferredItem<LiquidCanisterItem> OIL_CANISTER = registerItem("oil_canister",
+            () -> new LiquidCanisterItem(LiquidCanisterItem.CanisterType.OIL, new Item.Properties()));
+    public static final DeferredItem<LiquidCanisterItem> FUEL_CANISTER = registerItem("fuel_canister",
+            () -> new LiquidCanisterItem(LiquidCanisterItem.CanisterType.FUEL, new Item.Properties()));
     public static final DeferredItem<Item> CANVAS = registerBasic("canvas");
     public static final DeferredItem<Item> FLAG_POLE = registerBasic("flag_pole");
     public static final DeferredItem<Item> WRENCH = registerItem("wrench",

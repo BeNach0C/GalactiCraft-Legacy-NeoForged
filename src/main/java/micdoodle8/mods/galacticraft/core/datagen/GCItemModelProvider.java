@@ -55,6 +55,7 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.CHEESE_SLICE, "cheese_slice");
         generatedItem(GCItems.CANISTER_TIN, "canister.tin");
         generatedItem(GCItems.CANISTER_COPPER, "canister.copper");
+        generatedItem(GCItems.EMPTY_LIQUID_CANISTER, "empty_liquid_canister");
         generatedItem(GCItems.OIL_CANISTER, "oil_canister_partial_6");
         generatedItem(GCItems.FUEL_CANISTER, "fuel_canister_partial_6");
         generatedItem(GCItems.CANVAS, "canvas");

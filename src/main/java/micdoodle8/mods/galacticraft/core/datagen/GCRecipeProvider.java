@@ -112,6 +112,16 @@ public class GCRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_copper_ingot", has(GCTags.Items.INGOTS_COPPER))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.EMPTY_LIQUID_CANISTER.get())
+                .pattern("W")
+                .pattern("D")
+                .pattern("C")
+                .define('W', Blocks.BLACK_WOOL)
+                .define('D', GCBlocks.DECO_BLOCK_0.get())
+                .define('C', GCItems.CANISTER_TIN.get())
+                .unlockedBy("has_canister_tin", has(GCItems.CANISTER_TIN.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCItems.CANVAS.get())
                 .pattern(" XY")
                 .pattern("XXX")

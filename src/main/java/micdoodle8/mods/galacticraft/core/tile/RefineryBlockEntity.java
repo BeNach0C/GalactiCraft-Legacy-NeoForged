@@ -84,7 +84,7 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
             case 1:
                 return stack.is(GCItems.OIL_CANISTER.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
             case 2:
-                return stack.is(GCItems.CANISTER_TIN.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
+                return stack.is(GCItems.EMPTY_LIQUID_CANISTER.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
             default:
                 return false;
         }
@@ -128,7 +128,7 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
                 if (oilTank.getSpace() >= 1000) {
                     int filled = oilTank.fill(new FluidStack(GCFluids.OIL_STILL.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
                     if (filled == 1000) {
-                        inventory.setStackInSlot(1, new ItemStack(GCItems.CANISTER_TIN.get()));
+                        inventory.setStackInSlot(1, new ItemStack(GCItems.EMPTY_LIQUID_CANISTER.get()));
                     }
                 }
             } else {
@@ -142,7 +142,7 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
         // Slot 2 (fuel output)
         ItemStack fuelItem = inventory.getStackInSlot(2);
         if (!fuelItem.isEmpty() && fuelTank.getFluidAmount() > 0) {
-            if (fuelItem.is(GCItems.CANISTER_TIN.get())) {
+            if (fuelItem.is(GCItems.EMPTY_LIQUID_CANISTER.get())) {
                 if (fuelTank.getFluidAmount() >= 1000) {
                     FluidStack drained = fuelTank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
                     if (drained.getAmount() == 1000) {

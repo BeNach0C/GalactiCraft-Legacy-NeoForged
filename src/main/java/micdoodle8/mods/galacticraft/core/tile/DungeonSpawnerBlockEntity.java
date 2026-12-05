@@ -32,7 +32,7 @@ public class DungeonSpawnerBlockEntity extends BlockEntity {
             return;
         }
         be.checkTicks = 0;
-        Player nearest = sl.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14.0, true);
+        Player nearest = sl.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14.0, e -> !e.isSpectator());
         if (nearest != null) {
             SkeletonBossEntity boss = GCEntities.SKELETON_BOSS.get().create(sl);
             if (boss != null) {

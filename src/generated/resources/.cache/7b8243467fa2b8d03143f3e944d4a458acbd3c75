@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-05T09:26:40.283992205	Block States: galacticraftplanets
+// 1.21.1	2026-12-05T10:07:15.038695814	Block States: galacticraftplanets
 5ecf4b585b22f93778590bfb40bbf6e01e199703 assets/galacticraftplanets/blockstates/asteroid_rock_0.json
 da9380dff4ed47839b8264c7c890d30223ec979a assets/galacticraftplanets/blockstates/asteroid_rock_1.json
 d8e2508f1cbdc6b298addb5c45a5779e8a47ab4a assets/galacticraftplanets/blockstates/asteroid_rock_2.json
@@ -77,7 +77,7 @@ e10ec91bbb9f745e312a052655a7438ef1f1305c assets/galacticraftplanets/models/block
 bf9bf4c274b918a5ee9fc3cfd33b36b6e769dfee assets/galacticraftplanets/models/block/dungeon_brick_venus_2.json
 d28b5a2963fea8892007778715c5de8dfa9b3810 assets/galacticraftplanets/models/block/gas_liquefier.json
 eb17babe37a69060053fcee426a83b31a56e55b4 assets/galacticraftplanets/models/block/geothermal_generator.json
-8a90cb9830cb5190f2420da52cbaa1c4b98fc5c9 assets/galacticraftplanets/models/block/laser_turret.json
+10647e5142d88616aba93350deb97510f9e8557b assets/galacticraftplanets/models/block/laser_turret.json
 8c6f0ed191e02f6510aa39f82968ef14bf68ab78 assets/galacticraftplanets/models/block/launch_controller.json
 4da14d4cf8ddedf7476f6d7b2d6422f3acb2d0b4 assets/galacticraftplanets/models/block/mars_brick_stairs.json
 f753cf0de972267e8e0b1ff8c8b33ce5007d265d assets/galacticraftplanets/models/block/mars_brick_stairs_inner.json

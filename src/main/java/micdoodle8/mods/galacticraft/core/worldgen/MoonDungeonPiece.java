@@ -136,6 +136,7 @@ public class MoonDungeonPiece extends StructurePiece {
         set(level, Blocks.SPAWNER.defaultBlockState(), spawnerPos.getX(), spawnerPos.getY(), spawnerPos.getZ(), chunkBB);
         if (chunkBB.isInside(spawnerPos) && level.getBlockEntity(spawnerPos) instanceof SpawnerBlockEntity spawner) {
             spawner.setEntityId(random.nextBoolean() ? GCEntities.EVOLVED_ZOMBIE.get() : GCEntities.EVOLVED_SKELETON.get(), random);
+            spawner.setChanged();
         }
         this.createChest(level, chunkBB, random, lx(this.originX + 3), ly(this.floorY + 1), lz(this.originZ - 13), BuiltInLootTables.SIMPLE_DUNGEON);
 

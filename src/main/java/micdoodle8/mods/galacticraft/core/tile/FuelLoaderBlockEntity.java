@@ -117,7 +117,7 @@ public class FuelLoaderBlockEntity extends AbstractMachineBlockEntity {
                 if (fuelTank.getSpace() >= 1000) {
                     int filled = fuelTank.fill(new FluidStack(GCFluids.FUEL_STILL.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
                     if (filled == 1000) {
-                        inventory.setStackInSlot(1, new ItemStack(GCItems.CANISTER_TIN.get()));
+                        inventory.setStackInSlot(1, new ItemStack(GCItems.EMPTY_LIQUID_CANISTER.get()));
                     }
                 }
             } else {

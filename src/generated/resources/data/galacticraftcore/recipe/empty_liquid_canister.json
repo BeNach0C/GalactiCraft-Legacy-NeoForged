@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "galacticraftcore:canister_tin"
+    },
+    "D": {
+      "item": "galacticraftcore:deco_block_0"
+    },
+    "W": {
+      "item": "minecraft:black_wool"
+    }
+  },
+  "pattern": [
+    "W",
+    "D",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "galacticraftcore:empty_liquid_canister"
+  }
+}

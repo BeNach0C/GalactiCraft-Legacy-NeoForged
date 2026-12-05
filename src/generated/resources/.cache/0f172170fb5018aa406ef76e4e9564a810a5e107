@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-05T09:26:40.286520694	Item Models: galacticraftcore
+// 1.21.1	2026-12-05T10:07:15.041833154	Item Models: galacticraftcore
 717969f2bd5cff2f404fc19b463cd44e0df44dec assets/galacticraftcore/models/item/air_fan.json
 0c6144912566303172bb1b239beaff3e4fe388f4 assets/galacticraftcore/models/item/air_vent.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/alien_villager_spawn_egg.json
@@ -29,6 +29,7 @@ b6ac15efe904608a648f84e9a31404f28a0ee1b3 assets/galacticraftcore/models/item/deh
 dc1088499aae6e45a769260b2b046260a09cca30 assets/galacticraftcore/models/item/dehydrated_potato.json
 9529628df0062e50d76aecebe6c5f856a335e5c9 assets/galacticraftcore/models/item/dungeon_finder.json
 65f11cc2c89b5e7b63ac93060f5e4ecbcc481ee1 assets/galacticraftcore/models/item/dungeon_key_t1.json
+cbd1eb4a3269355ebb46844b1200776e09df3450 assets/galacticraftcore/models/item/empty_liquid_canister.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/evolved_creeper_spawn_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/evolved_enderman_spawn_egg.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/evolved_skeleton_spawn_egg.json

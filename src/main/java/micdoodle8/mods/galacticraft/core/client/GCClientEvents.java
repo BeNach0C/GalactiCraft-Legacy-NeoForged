@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.core.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import micdoodle8.mods.galacticraft.core.Constants;
+import micdoodle8.mods.galacticraft.core.GCBlockEntities;
 import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.GCFluids;
 import micdoodle8.mods.galacticraft.core.GCMenus;
@@ -33,6 +34,7 @@ import micdoodle8.mods.galacticraft.core.client.render.AlienVillagerRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.BuggyRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedCreeperRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedEndermanRenderer;
+import micdoodle8.mods.galacticraft.core.client.render.OxygenDistributorRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedSkeletonRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedSpiderRenderer;
 import micdoodle8.mods.galacticraft.core.client.render.EvolvedZombieRenderer;
@@ -97,12 +99,14 @@ public final class GCClientEvents {
         event.registerEntityRenderer(GCEntities.ALIEN_VILLAGER.get(), AlienVillagerRenderer::new);
         event.registerEntityRenderer(GCEntities.SKELETON_BOSS.get(), SkeletonBossRenderer::new);
         event.registerEntityRenderer(GCEntities.METEOR.get(), MeteorRenderer::new);
+        event.registerBlockEntityRenderer(GCBlockEntities.OXYGEN_DISTRIBUTOR.get(), OxygenDistributorRenderer::new);
     }
 
     @SubscribeEvent
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(GCModelLayers.EVOLVED_CREEPER, GCModelLayers::createEvolvedCreeperLayer);
         event.registerLayerDefinition(GCModelLayers.EVOLVED_SKELETON, GCModelLayers::createEvolvedSkeletonLayer);
+        event.registerLayerDefinition(GCModelLayers.SKELETON_BOSS, GCModelLayers::createSkeletonBossLayer);
         event.registerLayerDefinition(GCModelLayers.EVOLVED_SPIDER, GCModelLayers::createEvolvedSpiderLayer);
         event.registerLayerDefinition(GCModelLayers.EVOLVED_ZOMBIE, GCModelLayers::createEvolvedZombieLayer);
         event.registerLayerDefinition(GCModelLayers.SPIDER_QUEEN, GCModelLayers::createSpiderQueenLayer);

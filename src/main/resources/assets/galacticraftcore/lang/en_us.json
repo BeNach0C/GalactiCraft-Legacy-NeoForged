@@ -861,6 +861,7 @@
   "block.galacticraftcore.fuel": "Fuel",
   "item.galacticraftcore.bucket_oil": "Oil Bucket",
   "item.galacticraftcore.bucket_fuel": "Fuel Bucket",
+  "item.galacticraftcore.empty_liquid_canister": "Empty Canister",
   "item.galacticraftcore.solar_module_0": "Single Solar Module",
   "item.galacticraftcore.solar_module_1": "Full Solar Panel",
   "item.galacticraftcore.raw_silicon": "Raw Silicon",

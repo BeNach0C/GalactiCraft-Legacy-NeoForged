@@ -19,7 +19,7 @@ public class SkeletonBossRenderer extends SkeletonRenderer<SkeletonBossEntity> {
     private static final ResourceLocation TEXTURE = Constants.rl("textures/model/skeletonboss.png");
 
     public SkeletonBossRenderer(EntityRendererProvider.Context context) {
-        super(context, GCModelLayers.EVOLVED_SKELETON, ModelLayers.SKELETON_INNER_ARMOR, ModelLayers.SKELETON_OUTER_ARMOR);
+        super(context, GCModelLayers.SKELETON_BOSS, ModelLayers.SKELETON_INNER_ARMOR, ModelLayers.SKELETON_OUTER_ARMOR);
         this.shadowRadius = 1.0F;
     }
 

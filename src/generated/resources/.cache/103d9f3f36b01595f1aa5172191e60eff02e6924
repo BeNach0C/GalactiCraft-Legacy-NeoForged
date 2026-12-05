@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-04T21:53:39.71213851	Registries
+// 1.21.1	2026-12-05T10:07:15.036095745	Registries
 eac0d44ab620a2787eb369f8236e65d6a916a6a6 data/galacticraftcore/dimension/moon.json
 b13d6c117b0615379cf96cbd2b604997344f7f1a data/galacticraftcore/dimension/overworld_orbit.json
 2dcbc2a4796d2f702f15b938afdb5de134e1e7f8 data/galacticraftcore/dimension_type/moon.json
@@ -16,7 +16,7 @@ a54d100966f55749528be96dbf6c39c087e3e251 data/galacticraftcore/worldgen/configur
 b5f151aebc7b830f0509d1be8d9a75998cbb9c34 data/galacticraftcore/worldgen/configured_feature/ore_silicon.json
 713acffe3c36e9ebb5b41f166e6e71e0d1cb36db data/galacticraftcore/worldgen/configured_feature/ore_tin_gc.json
 ef488239bd62bf6fcefe301724270041684a29fe data/galacticraftcore/worldgen/configured_feature/ore_tin_moon.json
-14fa38cc456670f4e4dd7702f1d20e5e33a6aedb data/galacticraftcore/worldgen/noise_settings/moon.json
+e8917355ce4e887bdb06e6758c075dd6a514e51e data/galacticraftcore/worldgen/noise_settings/moon.json
 c0b7026a1b6b39da1063711a829971d433e9e922 data/galacticraftcore/worldgen/placed_feature/lake_oil_surface.json
 e0c03dfec935cbb5d8fe98554fc83606151e263d data/galacticraftcore/worldgen/placed_feature/lake_oil_underground.json
 76cd4e55d3e4b643ff8e4ada20f4338cd970d20a data/galacticraftcore/worldgen/placed_feature/ore_aluminum_gc.json

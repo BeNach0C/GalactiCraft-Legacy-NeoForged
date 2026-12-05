@@ -34,7 +34,7 @@ public class MarsDungeonSpawnerBlockEntity extends BlockEntity {
             return;
         }
         be.checkTicks = 0;
-        Player nearest = sl.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14.0, true);
+        Player nearest = sl.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14.0, e -> !e.isSpectator());
         if (nearest != null) {
             EntityType<?> bossType = BuiltInRegistries.ENTITY_TYPE
                     .getOptional(Constants.rl(Constants.MOD_ID_PLANETS, "creeper_boss"))

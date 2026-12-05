@@ -25,6 +25,8 @@ public final class GCModelLayers {
             new ModelLayerLocation(Constants.rl("evolved_creeper"), "main");
     public static final ModelLayerLocation EVOLVED_SKELETON =
             new ModelLayerLocation(Constants.rl("evolved_skeleton"), "main");
+    public static final ModelLayerLocation SKELETON_BOSS =
+            new ModelLayerLocation(Constants.rl("skeleton_boss"), "main");
     public static final ModelLayerLocation EVOLVED_SPIDER =
             new ModelLayerLocation(Constants.rl("evolved_spider"), "main");
     public static final ModelLayerLocation EVOLVED_ZOMBIE =
@@ -48,14 +50,22 @@ public final class GCModelLayers {
         return LayerDefinition.create(mesh, 128, 64);
     }
 
-    public static LayerDefinition createEvolvedSkeletonLayer() {
+    private static MeshDefinition createSkeletonMesh() {
         MeshDefinition mesh = HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F);
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.offset(-5.0F, 2.0F, 0.0F));
         root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0F, -2.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.offset(5.0F, 2.0F, 0.0F));
         root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 16).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.offset(-2.0F, 12.0F, 0.0F));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-1.0F, 0.0F, -1.0F, 2.0F, 12.0F, 2.0F), PartPose.offset(2.0F, 12.0F, 0.0F));
-        return LayerDefinition.create(mesh, 128, 64);
+        return mesh;
+    }
+
+    public static LayerDefinition createEvolvedSkeletonLayer() {
+        return LayerDefinition.create(createSkeletonMesh(), 128, 64);
+    }
+
+    public static LayerDefinition createSkeletonBossLayer() {
+        return LayerDefinition.create(createSkeletonMesh(), 128, 128);
     }
 
     private static MeshDefinition createSpiderMesh() {

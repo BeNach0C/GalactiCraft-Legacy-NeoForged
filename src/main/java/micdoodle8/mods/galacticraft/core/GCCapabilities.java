@@ -50,6 +50,8 @@ public final class GCCapabilities {
 
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> BatteryItem.createEnergyStorage(stack), GCItems.BATTERY.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> InfiniteBatteryItem.createEnergyStorage(stack), GCItems.INFINITE_BATTERY.get());
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> micdoodle8.mods.galacticraft.core.items.LiquidCanisterItem.createFluidHandler(stack),
+                GCItems.EMPTY_LIQUID_CANISTER.get(), GCItems.OIL_CANISTER.get(), GCItems.FUEL_CANISTER.get());
     }
 
     private static <T extends AbstractMachineBlockEntity> void registerMachine(
