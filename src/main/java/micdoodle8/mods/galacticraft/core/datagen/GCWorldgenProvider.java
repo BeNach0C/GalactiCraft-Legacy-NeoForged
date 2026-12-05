@@ -27,6 +27,7 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.Carvers;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
@@ -40,9 +41,13 @@ import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.NoiseRouter;
+import net.minecraft.world.level.levelgen.Noises;
 import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.SurfaceRules;
@@ -273,6 +278,7 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
         BiomeGenerationSettings.Builder gen = new BiomeGenerationSettings.Builder(
                 context.lookup(Registries.PLACED_FEATURE),
                 context.lookup(Registries.CONFIGURED_CARVER));
+        gen.addCarver(GenerationStep.Carving.AIR, Carvers.CAVE);
         gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_COPPER_MOON_PF);
         gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_TIN_MOON_PF);
         gen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_CHEESE_MOON_PF);
@@ -318,7 +324,17 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
     }
 
     private static void bootstrapNoiseSettings(BootstrapContext<NoiseGeneratorSettings> context) {
-        NoiseRouter router = NoiseGeneratorSettings.overworld(context, false, false).noiseRouter();
+        // Legacy 1.12.2-style Moon terrain: rolling cratered hills without 1.18+ mega-caverns
+        DensityFunction terrainNoise = DensityFunctions.noise(
+                context.lookup(Registries.NOISE).getOrThrow(Noises.CONTINENTALNESS), 0.35, 0.25);
+        DensityFunction finalDensity = DensityFunctions.add(
+                DensityFunctions.yClampedGradient(48, 92, 1.0, -1.0),
+                DensityFunctions.mul(DensityFunctions.constant(0.45), terrainNoise));
+        DensityFunction zero = DensityFunctions.zero();
+        NoiseRouter router = new NoiseRouter(
+                zero, zero, zero, zero, zero, zero, zero, zero, zero, zero, zero,
+                finalDensity, zero, zero, zero);
+
         SurfaceRules.RuleSource moonSurface = SurfaceRules.sequence(
                 SurfaceRules.ifTrue(
                         SurfaceRules.verticalGradient("bedrock_floor", VerticalAnchor.bottom(), VerticalAnchor.aboveBottom(5)),
@@ -331,13 +347,13 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
                         SurfaceRules.state(GCBlocks.MOON_DIRT.get().defaultBlockState())));
 
         context.register(GCDimensions.MOON_NOISE_SETTINGS, new NoiseGeneratorSettings(
-                NoiseSettings.create(-32, 384, 1, 2),
+                NoiseSettings.create(0, 128, 1, 2),
                 GCBlocks.MOON_STONE.get().defaultBlockState(),
                 Blocks.AIR.defaultBlockState(),
                 router,
                 moonSurface,
                 List.of(),
-                -32,
+                0,
                 false,
                 false,
                 false,

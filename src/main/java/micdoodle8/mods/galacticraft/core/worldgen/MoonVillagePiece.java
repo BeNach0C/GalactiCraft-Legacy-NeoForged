@@ -31,8 +31,8 @@ public class MoonVillagePiece extends StructurePiece {
 
     public MoonVillagePiece(int originX, int surfaceY, int originZ) {
         super(GCStructures.MOON_VILLAGE_PIECE.get(), 0, new BoundingBox(
-                originX - 8, surfaceY - 4, originZ - 8,
-                originX + 8, surfaceY + 8, originZ + 8));
+                originX - 14, surfaceY - 4, originZ - 14,
+                originX + 14, surfaceY + 8, originZ + 14));
         this.originX = originX;
         this.surfaceY = surfaceY;
         this.originZ = originZ;
@@ -63,30 +63,58 @@ public class MoonVillagePiece extends StructurePiece {
             BlockPos pos) {
         BlockState deco0 = GCBlocks.DECO_BLOCK_0.get().defaultBlockState();
         BlockState deco1 = GCBlocks.DECO_BLOCK_1.get().defaultBlockState();
+        BlockState walkway = GCBlocks.DECO_BLOCK_1.get().defaultBlockState();
         BlockState glass = GCBlocks.SPACE_GLASS_CLEAR.get().defaultBlockState();
         BlockState torch = GCBlocks.GLOWSTONE_TORCH.get().defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
 
-        // Foundation & central colony plaza
+        // Foundation & colony plaza
         this.generateBox(level, chunkBB,
-                this.originX - 8, this.surfaceY - 4, this.originZ - 8,
-                this.originX + 8, this.surfaceY - 1, this.originZ + 8,
+                this.originX - 13, this.surfaceY - 4, this.originZ - 13,
+                this.originX + 13, this.surfaceY - 1, this.originZ + 13,
                 deco0, deco0, false);
         this.generateAirBox(level, chunkBB,
-                this.originX - 8, this.surfaceY, this.originZ - 8,
-                this.originX + 8, this.surfaceY + 7, this.originZ + 8);
+                this.originX - 13, this.surfaceY, this.originZ - 13,
+                this.originX + 13, this.surfaceY + 7, this.originZ + 13);
+
+        // Central walkway crossroad
+        this.generateBox(level, chunkBB,
+                this.originX - 1, this.surfaceY - 1, this.originZ - 12,
+                this.originX + 1, this.surfaceY - 1, this.originZ + 12,
+                walkway, walkway, false);
 
         // Two habitat cabins flanking the central path
-        buildCabin(level, chunkBB, this.originX - 7, this.surfaceY, this.originZ - 3, deco1, glass, torch, air, 1);
-        buildCabin(level, chunkBB, this.originX + 2, this.surfaceY, this.originZ - 3, deco1, glass, torch, air, -1);
+        buildCabin(level, chunkBB, this.originX - 9, this.surfaceY, this.originZ - 4, deco1, glass, torch, air, 1);
+        buildCabin(level, chunkBB, this.originX + 4, this.surfaceY, this.originZ - 4, deco1, glass, torch, air, -1);
 
-        // Center plaza glowstone light
-        this.placeBlock(level, deco1, this.originX, this.surfaceY, this.originZ + 5, chunkBB);
-        this.placeBlock(level, torch, this.originX, this.surfaceY + 1, this.originZ + 5, chunkBB);
+        // North Greenhouse & Workshop (7x5x7)
+        this.generateBox(level, chunkBB,
+                this.originX - 4, this.surfaceY - 1, this.originZ + 5,
+                this.originX + 4, this.surfaceY + 4, this.originZ + 11,
+                deco1, air, false);
+        this.generateBox(level, chunkBB,
+                this.originX - 3, this.surfaceY + 4, this.originZ + 6,
+                this.originX + 3, this.surfaceY + 4, this.originZ + 10,
+                glass, glass, false);
+        this.generateAirBox(level, chunkBB,
+                this.originX - 1, this.surfaceY, this.originZ + 5,
+                this.originX + 1, this.surfaceY + 2, this.originZ + 5);
+        this.placeBlock(level, Blocks.CRAFTING_TABLE.defaultBlockState(), this.originX - 3, this.surfaceY, this.originZ + 9, chunkBB);
+        this.placeBlock(level, Blocks.FURNACE.defaultBlockState(), this.originX + 3, this.surfaceY, this.originZ + 9, chunkBB);
+        this.placeBlock(level, Blocks.GLOWSTONE.defaultBlockState(), this.originX, this.surfaceY + 3, this.originZ + 8, chunkBB);
 
-        // Spawn 2 Alien Villagers inside the habitats
-        spawnVillager(level, chunkBB, new BlockPos(this.originX - 5, this.surfaceY, this.originZ));
-        spawnVillager(level, chunkBB, new BlockPos(this.originX + 4, this.surfaceY, this.originZ));
+        // Street lampposts
+        for (int z = -10; z <= 4; z += 7) {
+            this.placeBlock(level, deco1, this.originX - 2, this.surfaceY, this.originZ + z, chunkBB);
+            this.placeBlock(level, torch, this.originX - 2, this.surfaceY + 1, this.originZ + z, chunkBB);
+            this.placeBlock(level, deco1, this.originX + 2, this.surfaceY, this.originZ + z, chunkBB);
+            this.placeBlock(level, torch, this.originX + 2, this.surfaceY + 1, this.originZ + z, chunkBB);
+        }
+
+        // Spawn 3 Alien Villagers with distinct professions
+        spawnVillager(level, chunkBB, new BlockPos(this.originX - 6, this.surfaceY, this.originZ - 1), 0);
+        spawnVillager(level, chunkBB, new BlockPos(this.originX + 6, this.surfaceY, this.originZ - 1), 1);
+        spawnVillager(level, chunkBB, new BlockPos(this.originX, this.surfaceY, this.originZ + 8), 2);
     }
 
     private void buildCabin(
@@ -100,13 +128,14 @@ public class MoonVillagePiece extends StructurePiece {
         this.placeBlock(level, torch, minX + 2, y, minZ + 3, chunkBB);
     }
 
-    private void spawnVillager(WorldGenLevel level, BoundingBox chunkBB, BlockPos spawnPos) {
+    private void spawnVillager(WorldGenLevel level, BoundingBox chunkBB, BlockPos spawnPos, int profession) {
         if (!chunkBB.isInside(spawnPos)) {
             return;
         }
         AlienVillagerEntity villager = GCEntities.ALIEN_VILLAGER.get().create(level.getLevel());
         if (villager != null) {
             villager.setPersistenceRequired();
+            villager.setProfession(profession);
             villager.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0.0F, 0.0F);
             villager.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.STRUCTURE, null);
             level.addFreshEntityWithPassengers(villager);

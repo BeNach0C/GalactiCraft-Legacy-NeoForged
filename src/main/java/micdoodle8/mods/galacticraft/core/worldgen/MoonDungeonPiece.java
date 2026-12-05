@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core.worldgen;
 
 import micdoodle8.mods.galacticraft.core.GCBlocks;
+import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.blocks.TreasureChestBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,11 +18,13 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 public class MoonDungeonPiece extends StructurePiece {
     private final int originX;
@@ -31,8 +34,8 @@ public class MoonDungeonPiece extends StructurePiece {
 
     public MoonDungeonPiece(int originX, int floorY, int surfaceY, int originZ) {
         super(GCStructures.MOON_DUNGEON_PIECE.get(), 0, new BoundingBox(
-                originX - 8, floorY - 1, originZ - 14,
-                originX + 8, surfaceY + 4, originZ + 14));
+                originX - 8, floorY - 1, originZ - 24,
+                originX + 8, surfaceY + 8, originZ + 14));
         this.originX = originX;
         this.floorY = floorY;
         this.surfaceY = surfaceY;
@@ -67,32 +70,56 @@ public class MoonDungeonPiece extends StructurePiece {
         BlockState brick = GCBlocks.MOON_DUNGEON_BRICK.get().defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockState torch = GCBlocks.GLOWSTONE_TORCH.get().defaultBlockState();
+        BlockState cobweb = Blocks.COBWEB.defaultBlockState();
 
-        // Entrance shaft from surface down to corridor
+        // Exposed surface crater/shaft rim & stairway shaft down to dungeon level
         this.generateBox(level, chunkBB,
-                this.originX - 2, this.floorY, this.originZ - 13,
-                this.originX + 2, this.surfaceY + 1, this.originZ - 9,
+                this.originX - 2, this.floorY, this.originZ - 23,
+                this.originX + 2, this.surfaceY + 1, this.originZ - 19,
                 brick, air, false);
         this.generateAirBox(level, chunkBB,
-                this.originX - 1, this.surfaceY + 1, this.originZ - 12,
-                this.originX + 1, this.surfaceY + 1, this.originZ - 10);
+                this.originX - 1, this.surfaceY, this.originZ - 22,
+                this.originX + 1, this.surfaceY + 7, this.originZ - 20);
+        this.placeBlock(level, torch, this.originX - 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
+        this.placeBlock(level, torch, this.originX + 2, this.surfaceY + 2, this.originZ - 23, chunkBB);
 
-        // Entry corridor connecting shaft to Boss Room
+        // Entry corridor (Z -19..-15)
         this.generateBox(level, chunkBB,
-                this.originX - 2, this.floorY, this.originZ - 9,
-                this.originX + 2, this.floorY + 4, this.originZ - 6,
+                this.originX - 2, this.floorY, this.originZ - 19,
+                this.originX + 2, this.floorY + 4, this.originZ - 15,
                 brick, air, false);
         this.generateAirBox(level, chunkBB,
-                this.originX - 1, this.floorY + 1, this.originZ - 10,
-                this.originX + 1, this.floorY + 3, this.originZ - 5);
+                this.originX - 1, this.floorY + 1, this.originZ - 20,
+                this.originX + 1, this.floorY + 3, this.originZ - 14);
+        this.placeBlock(level, cobweb, this.originX - 1, this.floorY + 3, this.originZ - 17, chunkBB);
 
-        // Boss Room (13x7x13)
+        // Spawner & Loot Room (9x5x9, Z -15..-7)
+        this.generateBox(level, chunkBB,
+                this.originX - 4, this.floorY, this.originZ - 15,
+                this.originX + 4, this.floorY + 4, this.originZ - 7,
+                brick, air, false);
+        this.generateAirBox(level, chunkBB,
+                this.originX - 1, this.floorY + 1, this.originZ - 15,
+                this.originX + 1, this.floorY + 3, this.originZ - 15);
+        this.placeBlock(level, cobweb, this.originX - 3, this.floorY + 3, this.originZ - 14, chunkBB);
+        this.placeBlock(level, cobweb, this.originX + 3, this.floorY + 3, this.originZ - 8, chunkBB);
+        this.placeBlock(level, torch, this.originX - 3, this.floorY + 1, this.originZ - 11, chunkBB);
+        this.placeBlock(level, torch, this.originX + 3, this.floorY + 1, this.originZ - 11, chunkBB);
+
+        BlockPos spawnerPos = new BlockPos(this.originX, this.floorY + 1, this.originZ - 11);
+        this.placeBlock(level, Blocks.SPAWNER.defaultBlockState(), spawnerPos.getX(), spawnerPos.getY(), spawnerPos.getZ(), chunkBB);
+        if (chunkBB.isInside(spawnerPos) && level.getBlockEntity(spawnerPos) instanceof SpawnerBlockEntity spawner) {
+            spawner.setEntityId(random.nextBoolean() ? GCEntities.EVOLVED_ZOMBIE.get() : GCEntities.EVOLVED_SKELETON.get(), random);
+        }
+        this.createChest(level, chunkBB, random, this.originX + 3, this.floorY + 1, this.originZ - 13, BuiltInLootTables.SIMPLE_DUNGEON);
+
+        // Boss Room (13x7x13, Z -6..+6) + doorway
         this.generateBox(level, chunkBB,
                 this.originX - 6, this.floorY, this.originZ - 6,
                 this.originX + 6, this.floorY + 6, this.originZ + 6,
                 brick, air, false);
         this.generateAirBox(level, chunkBB,
-                this.originX - 1, this.floorY + 1, this.originZ - 6,
+                this.originX - 1, this.floorY + 1, this.originZ - 7,
                 this.originX + 1, this.floorY + 3, this.originZ - 6);
 
         // Corner glowstone torches & Skeleton Boss Spawner in center

@@ -53,7 +53,7 @@ public final class AsteroidFieldMath {
 
     public static AsteroidSpec specForCell(long worldSeed, int cellX, int cellZ) {
         long h = mixSeed(worldSeed, cellX, cellZ);
-        boolean present = Math.floorMod(h, 2) == 0;
+        boolean present = Math.floorMod(h, 3) != 0;
         if (!present) {
             return new AsteroidSpec(false, 0, 0, 0, 0, 0, 0, false, h);
         }

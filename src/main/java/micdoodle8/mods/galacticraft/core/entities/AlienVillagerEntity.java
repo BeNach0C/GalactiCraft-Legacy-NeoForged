@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core.entities;
 
 import micdoodle8.mods.galacticraft.core.GCItems;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -34,8 +35,21 @@ import org.jetbrains.annotations.Nullable;
  * Peaceful lunar colony inhabitant offering space exploration trades.
  */
 public class AlienVillagerEntity extends AbstractVillager implements IBreathableEntity {
+    private int profession = -1;
+
     public AlienVillagerEntity(EntityType<? extends AbstractVillager> type, Level level) {
         super(type, level);
+    }
+
+    public void setProfession(int profession) {
+        this.profession = Math.floorMod(profession, 3);
+    }
+
+    public int getProfession() {
+        if (this.profession < 0) {
+            this.profession = this.random.nextInt(3);
+        }
+        return this.profession;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -68,18 +82,56 @@ public class AlienVillagerEntity extends AbstractVillager implements IBreathable
     @Override
     protected void updateTrades() {
         MerchantOffers list = this.getOffers();
-        list.add(new MerchantOffer(new ItemCost(GCItems.CHEESE_CURD.get(), 8),
-                new ItemStack(Items.EMERALD, 1), 12, 2, 0.05F));
-        list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3),
-                new ItemStack(GCItems.DEHYDRATED_APPLE.get(), 4), 12, 2, 0.05F));
-        list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 6),
-                new ItemStack(GCItems.OXYGEN_MASK.get(), 1), 6, 4, 0.05F));
-        list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 10),
-                new ItemStack(GCItems.OXYGEN_TANK_LIGHT.get(), 1), 4, 5, 0.05F));
-        list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 8),
-                new ItemStack(GCItems.FUEL_CANISTER.get(), 1), 6, 5, 0.05F));
-        list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 12),
-                new ItemStack(GCItems.HEAVY_PLATING_T1.get(), 2), 6, 8, 0.05F));
+        int prof = getProfession();
+        switch (prof) {
+            case 0 -> {
+                // Colony Botanist & Provisioner
+                list.add(new MerchantOffer(new ItemCost(GCItems.CHEESE_CURD.get(), 6 + this.random.nextInt(4)),
+                        new ItemStack(Items.EMERALD, 1), 12, 2, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 2 + this.random.nextInt(2)),
+                        new ItemStack(GCItems.DEHYDRATED_APPLE.get(), 4), 12, 2, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 3),
+                        new ItemStack(GCItems.DEHYDRATED_CARROT.get(), 4), 12, 2, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 4),
+                        new ItemStack(GCItems.CHEESEBURGER.get(), 2), 8, 4, 0.05F));
+            }
+            case 1 -> {
+                // Oxygen Technician
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 5 + this.random.nextInt(3)),
+                        new ItemStack(GCItems.OXYGEN_MASK.get(), 1), 6, 4, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 7 + this.random.nextInt(3)),
+                        new ItemStack(GCItems.OXYGEN_GEAR.get(), 1), 6, 4, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 9 + this.random.nextInt(4)),
+                        new ItemStack(GCItems.OXYGEN_TANK_LIGHT.get(), 1), 4, 5, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 14),
+                        new ItemStack(GCItems.OXYGEN_TANK_MEDIUM.get(), 1), 3, 6, 0.05F));
+            }
+            default -> {
+                // Rocket Engineer
+                list.add(new MerchantOffer(new ItemCost(GCItems.COMPRESSED_TIN.get(), 4),
+                        new ItemStack(Items.EMERALD, 2), 12, 3, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 7 + this.random.nextInt(3)),
+                        new ItemStack(GCItems.FUEL_CANISTER.get(), 1), 6, 5, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 10 + this.random.nextInt(4)),
+                        new ItemStack(GCItems.HEAVY_PLATING_T1.get(), 2), 6, 8, 0.05F));
+                list.add(new MerchantOffer(new ItemCost(Items.EMERALD, 16),
+                        new ItemStack(GCItems.DUNGEON_FINDER.get(), 1), 2, 10, 0.05F));
+            }
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("VillagerProfession", getProfession());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("VillagerProfession")) {
+            setProfession(tag.getInt("VillagerProfession"));
+        }
     }
 
     @Override

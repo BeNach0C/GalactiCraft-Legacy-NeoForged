@@ -9,6 +9,7 @@ package micdoodle8.mods.galacticraft.planets.mars.entities;
 
 import micdoodle8.mods.galacticraft.core.entities.IBreathableEntity;
 import micdoodle8.mods.galacticraft.planets.mars.MarsItems;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,6 +94,19 @@ public class CreeperBossEntity extends Monster implements IBreathableEntity {
             double len = Math.max(1.0, delta.length());
             tnt.setDeltaMovement(delta.scale(0.65 / len).add(0.0, 0.25, 0.0));
             this.level().addFreshEntity(tnt);
+        }
+    }
+
+    @Override
+    protected void tickDeath() {
+        this.deathTime++;
+        if (this.level().isClientSide) {
+            this.level().addParticle(ParticleTypes.SMOKE, this.getRandomX(1.0), this.getRandomY(), this.getRandomZ(1.0), 0.0, 0.05, 0.0);
+        }
+        if (this.deathTime >= 40 && !this.level().isClientSide && !this.isRemoved()) {
+            this.level().explode(this, this.getX(), this.getY() + 1.0, this.getZ(), 2.5F, Level.ExplosionInteraction.NONE);
+            this.level().broadcastEntityEvent(this, (byte) 60);
+            this.remove(RemovalReason.KILLED);
         }
     }
 
