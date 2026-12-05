@@ -10,6 +10,7 @@ package micdoodle8.mods.galacticraft.planets.asteroids.worldgen;
 import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.planets.asteroids.AsteroidsBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -31,6 +32,7 @@ public class AbandonedBasePiece extends StructurePiece {
         super(AsteroidsStructures.ABANDONED_BASE_PIECE.get(), 0, new BoundingBox(
                 originX - 6, originY - 1, originZ - 6,
                 originX + 6, originY + 6, originZ + 6));
+        this.setOrientation(Direction.NORTH);
         this.originX = originX;
         this.originY = originY;
         this.originZ = originZ;
@@ -38,6 +40,7 @@ public class AbandonedBasePiece extends StructurePiece {
 
     public AbandonedBasePiece(CompoundTag tag) {
         super(AsteroidsStructures.ABANDONED_BASE_PIECE.get(), tag);
+        this.setOrientation(Direction.NORTH);
         this.originX = tag.getInt("OX");
         this.originY = tag.getInt("OY");
         this.originZ = tag.getInt("OZ");

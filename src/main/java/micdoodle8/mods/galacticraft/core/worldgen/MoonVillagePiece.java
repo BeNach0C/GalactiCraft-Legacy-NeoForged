@@ -11,6 +11,7 @@ import micdoodle8.mods.galacticraft.core.GCBlocks;
 import micdoodle8.mods.galacticraft.core.GCEntities;
 import micdoodle8.mods.galacticraft.core.entities.AlienVillagerEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobSpawnType;
@@ -33,6 +34,7 @@ public class MoonVillagePiece extends StructurePiece {
         super(GCStructures.MOON_VILLAGE_PIECE.get(), 0, new BoundingBox(
                 originX - 14, surfaceY - 4, originZ - 14,
                 originX + 14, surfaceY + 8, originZ + 14));
+        this.setOrientation(Direction.NORTH);
         this.originX = originX;
         this.surfaceY = surfaceY;
         this.originZ = originZ;
@@ -40,6 +42,7 @@ public class MoonVillagePiece extends StructurePiece {
 
     public MoonVillagePiece(CompoundTag tag) {
         super(GCStructures.MOON_VILLAGE_PIECE.get(), tag);
+        this.setOrientation(Direction.NORTH);
         this.originX = tag.getInt("OX");
         this.surfaceY = tag.getInt("SY");
         this.originZ = tag.getInt("OZ");

@@ -8,6 +8,7 @@
 package micdoodle8.mods.galacticraft.core.tile;
 
 import micdoodle8.mods.galacticraft.core.GCFluids;
+import micdoodle8.mods.galacticraft.core.GCItems;
 import micdoodle8.mods.galacticraft.core.GCTags;
 import micdoodle8.mods.galacticraft.core.inventory.RefineryMenu;
 import net.minecraft.core.BlockPos;
@@ -81,9 +82,9 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
             case 0:
                 return isEnergyItem(stack);
             case 1:
-                return stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
+                return stack.is(GCItems.OIL_CANISTER.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
             case 2:
-                return stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
+                return stack.is(GCItems.CANISTER_TIN.get()) || stack.getCapability(Capabilities.FluidHandler.ITEM) != null;
             default:
                 return false;
         }
@@ -123,18 +124,43 @@ public class RefineryBlockEntity extends AbstractMachineBlockEntity {
         // Slot 1 (oil input)
         ItemStack oilItem = inventory.getStackInSlot(1);
         if (!oilItem.isEmpty()) {
-            FluidActionResult res = FluidUtil.tryEmptyContainer(oilItem, oilTank, oilTank.getSpace(), null, true);
-            if (res.isSuccess()) {
-                inventory.setStackInSlot(1, res.getResult());
+            if (oilItem.is(GCItems.OIL_CANISTER.get())) {
+                if (oilTank.getSpace() >= 1000) {
+                    int filled = oilTank.fill(new FluidStack(GCFluids.OIL_STILL.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+                    if (filled == 1000) {
+                        inventory.setStackInSlot(1, new ItemStack(GCItems.CANISTER_TIN.get()));
+                    }
+                }
+            } else {
+                FluidActionResult res = FluidUtil.tryEmptyContainer(oilItem, oilTank, oilTank.getSpace(), null, true);
+                if (res.isSuccess()) {
+                    inventory.setStackInSlot(1, res.getResult());
+                }
             }
         }
 
         // Slot 2 (fuel output)
         ItemStack fuelItem = inventory.getStackInSlot(2);
         if (!fuelItem.isEmpty() && fuelTank.getFluidAmount() > 0) {
-            FluidActionResult res = FluidUtil.tryFillContainer(fuelItem, fuelTank, fuelTank.getFluidAmount(), null, true);
-            if (res.isSuccess()) {
-                inventory.setStackInSlot(2, res.getResult());
+            if (fuelItem.is(GCItems.CANISTER_TIN.get())) {
+                if (fuelTank.getFluidAmount() >= 1000) {
+                    FluidStack drained = fuelTank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+                    if (drained.getAmount() == 1000) {
+                        fuelItem.shrink(1);
+                        if (fuelItem.isEmpty()) {
+                            inventory.setStackInSlot(2, new ItemStack(GCItems.FUEL_CANISTER.get()));
+                        } else {
+                            // If stacked, only convert when slot becomes free
+                            fuelTank.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                            fuelItem.grow(1);
+                        }
+                    }
+                }
+            } else {
+                FluidActionResult res = FluidUtil.tryFillContainer(fuelItem, fuelTank, fuelTank.getFluidAmount(), null, true);
+                if (res.isSuccess()) {
+                    inventory.setStackInSlot(2, res.getResult());
+                }
             }
         }
     }

@@ -36,6 +36,7 @@ public class MoonDungeonPiece extends StructurePiece {
         super(GCStructures.MOON_DUNGEON_PIECE.get(), 0, new BoundingBox(
                 originX - 8, floorY - 1, originZ - 24,
                 originX + 8, surfaceY + 8, originZ + 14));
+        this.setOrientation(Direction.NORTH);
         this.originX = originX;
         this.floorY = floorY;
         this.surfaceY = surfaceY;
@@ -44,6 +45,7 @@ public class MoonDungeonPiece extends StructurePiece {
 
     public MoonDungeonPiece(CompoundTag tag) {
         super(GCStructures.MOON_DUNGEON_PIECE.get(), tag);
+        this.setOrientation(Direction.NORTH);
         this.originX = tag.getInt("OX");
         this.floorY = tag.getInt("FY");
         this.surfaceY = tag.getInt("SY");

@@ -113,17 +113,29 @@ public class ElectricCompressorBlockEntity extends AbstractMachineBlockEntity {
             return;
         }
         ItemStack out = recipe.getResultItem(level.registryAccess()).copy();
-        // Legacy Electric Ingot Compressor produces 2x output across both output slots when possible
-        insertIntoSlot(OUTPUT_SLOT_1, out.copy());
-        if (canSlotAccept(OUTPUT_SLOT_2, out)) {
-            insertIntoSlot(OUTPUT_SLOT_2, out.copy());
-        } else if (canSlotAccept(OUTPUT_SLOT_1, out)) {
-            insertIntoSlot(OUTPUT_SLOT_1, out.copy());
+        boolean canDoubleInput = true;
+        for (int i = 0; i < 9; i++) {
+            ItemStack slot = inventory.getStackInSlot(i);
+            if (!slot.isEmpty() && slot.getCount() < 2) {
+                canDoubleInput = false;
+                break;
+            }
+        }
+        boolean canDoubleOutput = (canSlotAccept(OUTPUT_SLOT_1, out) && canSlotAccept(OUTPUT_SLOT_2, out))
+                || (canSlotAccept(OUTPUT_SLOT_1, out.copyWithCount(out.getCount() * 2)));
+        int batches = (canDoubleInput && canDoubleOutput) ? 2 : 1;
+
+        for (int b = 0; b < batches; b++) {
+            if (canSlotAccept(OUTPUT_SLOT_1, out)) {
+                insertIntoSlot(OUTPUT_SLOT_1, out.copy());
+            } else if (canSlotAccept(OUTPUT_SLOT_2, out)) {
+                insertIntoSlot(OUTPUT_SLOT_2, out.copy());
+            }
         }
         for (int i = 0; i < 9; i++) {
             ItemStack slot = inventory.getStackInSlot(i);
             if (!slot.isEmpty()) {
-                slot.shrink(1);
+                slot.shrink(batches);
             }
         }
         setChanged();

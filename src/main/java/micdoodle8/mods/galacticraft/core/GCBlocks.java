@@ -23,6 +23,7 @@ import micdoodle8.mods.galacticraft.core.blocks.SpaceStationBaseBlock;
 import micdoodle8.mods.galacticraft.core.blocks.SpinThrusterBlock;
 import micdoodle8.mods.galacticraft.core.blocks.TreasureChestBlock;
 import micdoodle8.mods.galacticraft.core.blocks.machines.AbstractMachineBlock;
+import micdoodle8.mods.galacticraft.core.blocks.machines.SolarPanelBlock;
 import micdoodle8.mods.galacticraft.core.tile.CircuitFabricatorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.CoalGeneratorBlockEntity;
 import micdoodle8.mods.galacticraft.core.tile.ElectricCompressorBlockEntity;
@@ -231,11 +232,11 @@ public final class GCBlocks {
     public static final DeferredBlock<AbstractMachineBlock<ElectricCompressorBlockEntity>> ELECTRIC_COMPRESSOR =
             registerBlock("electric_compressor", () -> new AbstractMachineBlock<>(
                     machineProps(), ElectricCompressorBlockEntity::new, GCBlockEntities.ELECTRIC_COMPRESSOR));
-    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_BASIC =
-            registerBlock("solar_basic", () -> new AbstractMachineBlock<>(
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_BASIC =
+            registerBlock("solar_basic", () -> new SolarPanelBlock(
                     machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, false), GCBlockEntities.SOLAR_PANEL));
-    public static final DeferredBlock<AbstractMachineBlock<SolarPanelBlockEntity>> SOLAR_ADVANCED =
-            registerBlock("solar_advanced", () -> new AbstractMachineBlock<>(
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_ADVANCED =
+            registerBlock("solar_advanced", () -> new SolarPanelBlock(
                     machineProps(), (pos, state) -> new SolarPanelBlockEntity(pos, state, true), GCBlockEntities.SOLAR_PANEL));
     public static final DeferredBlock<AbstractMachineBlock<EnergyStorageModuleBlockEntity>> ENERGY_STORAGE_MODULE =
             registerBlock("energy_storage_module", () -> new AbstractMachineBlock<>(

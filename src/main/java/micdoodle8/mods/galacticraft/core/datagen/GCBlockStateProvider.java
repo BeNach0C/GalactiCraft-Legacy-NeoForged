@@ -151,12 +151,11 @@ public class GCBlockStateProvider extends BlockStateProvider {
     protected void solarPanelBlock(DeferredBlock<? extends Block> block, String sideTex, String topTex) {
         String path = block.getId().getPath();
         ResourceLocation side = Constants.rl("block/" + sideTex);
-        ResourceLocation top = Constants.rl("block/" + topTex);
         ResourceLocation frame = Constants.rl("block/machine_side");
         ModelFile model = models().getBuilder(path)
                 .parent(models().getExistingFile(mcLoc("block/block")))
                 .texture("side", side)
-                .texture("top", top)
+                .texture("top", side)
                 .texture("frame", frame)
                 .texture("particle", side)
                 .element().from(0, 0, 0).to(16, 16, 16)
@@ -221,7 +220,7 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("pipe", tex)
                 .texture("particle", tex)
                 .element().from(min, min, min).to(max, max, max)
-                .allFaces((dir, face) -> face.texture("#pipe").uvs(0, 0, 16, 16))
+                .allFaces((dir, face) -> face.texture("#pipe").uvs(4, 4, 12, 12))
                 .end();
 
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get())
@@ -250,7 +249,7 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("pipe", tex)
                 .texture("particle", tex)
                 .element().from(x1, y1, z1).to(x2, y2, z2)
-                .allFaces((faceDir, face) -> face.texture("#pipe").uvs(0, 0, 16, 16))
+                .allFaces((faceDir, face) -> face.texture("#pipe").uvs(4, 0, 12, 16))
                 .end();
         builder.part().modelFile(arm).addModel().condition(prop, true).end();
     }
@@ -277,7 +276,7 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("wire", tex)
                 .texture("particle", tex)
                 .element().from(min, min, min).to(max, max, max)
-                .allFaces((dir, face) -> face.texture("#wire").uvs(0, 0, 16, 16))
+                .allFaces((dir, face) -> face.texture("#wire").uvs(4, 4, 12, 12))
                 .end();
 
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get())
@@ -306,7 +305,7 @@ public class GCBlockStateProvider extends BlockStateProvider {
                 .texture("wire", tex)
                 .texture("particle", tex)
                 .element().from(x1, y1, z1).to(x2, y2, z2)
-                .allFaces((faceDir, face) -> face.texture("#wire").uvs(0, 0, 16, 16))
+                .allFaces((faceDir, face) -> face.texture("#wire").uvs(4, 0, 12, 16))
                 .end();
         builder.part().modelFile(arm).addModel().condition(prop, true).end();
     }

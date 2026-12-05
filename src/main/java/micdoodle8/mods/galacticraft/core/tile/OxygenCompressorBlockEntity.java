@@ -39,7 +39,7 @@ public class OxygenCompressorBlockEntity extends AbstractOxygenMachineBlockEntit
     public static final int CAPACITY = 1_200;
     public static final int ENERGY_PER_TICK = 15;
     public static final int OXYGEN_CAPACITY = 1_200;
-    public static final int FILL_RATE = 2;
+    public static final int FILL_RATE = 20;
 
     private final Supplier<? extends MenuType<?>> menuTypeSupplier;
 

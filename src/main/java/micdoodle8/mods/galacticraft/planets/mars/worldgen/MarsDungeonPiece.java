@@ -34,6 +34,7 @@ public class MarsDungeonPiece extends StructurePiece {
         super(MarsStructures.MARS_DUNGEON_PIECE.get(), 0, new BoundingBox(
                 originX - 9, floorY - 1, originZ - 14,
                 originX + 9, surfaceY + 4, originZ + 16));
+        this.setOrientation(Direction.NORTH);
         this.originX = originX;
         this.floorY = floorY;
         this.surfaceY = surfaceY;
@@ -42,6 +43,7 @@ public class MarsDungeonPiece extends StructurePiece {
 
     public MarsDungeonPiece(CompoundTag tag) {
         super(MarsStructures.MARS_DUNGEON_PIECE.get(), tag);
+        this.setOrientation(Direction.NORTH);
         this.originX = tag.getInt("OX");
         this.floorY = tag.getInt("FY");
         this.surfaceY = tag.getInt("SY");

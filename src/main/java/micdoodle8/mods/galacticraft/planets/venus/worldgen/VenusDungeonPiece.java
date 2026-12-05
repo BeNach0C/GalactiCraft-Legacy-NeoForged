@@ -33,6 +33,7 @@ public class VenusDungeonPiece extends StructurePiece {
         super(VenusStructures.VENUS_DUNGEON_PIECE.get(), 0, new BoundingBox(
                 originX - 9, floorY - 1, originZ - 14,
                 originX + 9, surfaceY + 4, originZ + 16));
+        this.setOrientation(Direction.NORTH);
         this.originX = originX;
         this.floorY = floorY;
         this.surfaceY = surfaceY;
@@ -41,6 +42,7 @@ public class VenusDungeonPiece extends StructurePiece {
 
     public VenusDungeonPiece(CompoundTag tag) {
         super(VenusStructures.VENUS_DUNGEON_PIECE.get(), tag);
+        this.setOrientation(Direction.NORTH);
         this.originX = tag.getInt("OX");
         this.floorY = tag.getInt("FY");
         this.surfaceY = tag.getInt("SY");

@@ -70,6 +70,6 @@
     "frame": "galacticraftcore:block/machine_side",
     "particle": "galacticraftcore:block/solar_advanced_0",
     "side": "galacticraftcore:block/solar_advanced_0",
-    "top": "galacticraftcore:block/solar_advanced_1"
+    "top": "galacticraftcore:block/solar_advanced_0"
   }
 }
