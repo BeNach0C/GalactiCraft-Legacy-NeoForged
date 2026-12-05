@@ -46,12 +46,11 @@ public class GCItemTagsProvider extends ItemTagsProvider {
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
 
         // Keep GC Copper tagged alongside vanilla Copper under c: tags
-        tag(GCTags.Items.INGOTS_COPPER).add(GCItems.INGOT_COPPER.get(), Items.COPPER_INGOT);
+        tag(GCTags.Items.INGOTS_COPPER).add(Items.COPPER_INGOT);
         tag(GCTags.Items.INGOTS_TIN).add(GCItems.INGOT_TIN.get());
         tag(GCTags.Items.INGOTS_ALUMINUM).add(GCItems.INGOT_ALUMINUM.get());
         tag(GCTags.Items.INGOTS_METEORIC_IRON).add(GCItems.METEORIC_IRON_INGOT.get());
         tag(Tags.Items.INGOTS).add(
-                GCItems.INGOT_COPPER.get(),
                 GCItems.INGOT_TIN.get(),
                 GCItems.INGOT_ALUMINUM.get(),
                 GCItems.METEORIC_IRON_INGOT.get());

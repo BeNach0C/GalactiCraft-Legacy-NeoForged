@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-04T18:57:33.498351704	Item Models: galacticraftcore
+// 1.21.1	2026-12-04T21:53:39.714913444	Item Models: galacticraftcore
 717969f2bd5cff2f404fc19b463cd44e0df44dec assets/galacticraftcore/models/item/air_fan.json
 0c6144912566303172bb1b239beaff3e4fe388f4 assets/galacticraftcore/models/item/air_vent.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets/galacticraftcore/models/item/alien_villager_spawn_egg.json
@@ -41,7 +41,6 @@ be70b1436ced27a3497e809fd460239eaa4448ca assets/galacticraftcore/models/item/fla
 a7682be5083fb41007cb5dfac64aa397b51de16c assets/galacticraftcore/models/item/infinite_battery.json
 a58bb306238a4295a42bbf7bee6a58c161623722 assets/galacticraftcore/models/item/infinite_oxygen_canister.json
 cac8b1c2861f5fc92bbff9653647f877afcdb501 assets/galacticraftcore/models/item/ingot_aluminum.json
-3c680a24d1f1e9fbfbdd99d4a6271b3b224ce23f assets/galacticraftcore/models/item/ingot_copper.json
 3de4d02360caea93078ede734f14c8ecbb3b584a assets/galacticraftcore/models/item/ingot_tin.json
 f4118b56dd52bda0e2d0df4ac6fd1ab2b93a6e66 assets/galacticraftcore/models/item/meteoric_iron_ingot.json
 fc8aad7b1c2b4dcd3992b9c17d4d1a8aa770e3ab assets/galacticraftcore/models/item/meteoric_iron_raw.json

@@ -48,7 +48,7 @@ public class PlanetsRecipeProvider extends RecipeProvider {
         oreSmeltingAndBlasting(output, List.of(MarsItems.DESH_RAW.get(), MarsBlocks.ORE_DESH_MARS.get()),
                 MarsItems.DESH_INGOT.get(), 0.2F, "desh_ingot");
         oreSmeltingAndBlasting(output, List.of(MarsBlocks.ORE_COPPER_MARS.get()),
-                GCItems.INGOT_COPPER.get(), 1.0F, "ingot_copper_mars");
+                Items.COPPER_INGOT, 1.0F, "ingot_copper_mars");
         oreSmeltingAndBlasting(output, List.of(MarsBlocks.ORE_TIN_MARS.get()),
                 GCItems.INGOT_TIN.get(), 1.0F, "ingot_tin_mars");
         oreSmeltingAndBlasting(output, List.of(MarsBlocks.ORE_IRON_MARS.get()),
@@ -431,7 +431,7 @@ public class PlanetsRecipeProvider extends RecipeProvider {
         oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_ALUMINUM_VENUS.get()),
                 GCItems.INGOT_ALUMINUM.get(), 0.5F, "ingot_aluminum_venus");
         oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_COPPER_VENUS.get()),
-                GCItems.INGOT_COPPER.get(), 0.5F, "ingot_copper_venus");
+                Items.COPPER_INGOT, 0.5F, "ingot_copper_venus");
         oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_GALENA.get()),
                 VenusItems.INGOT_LEAD.get(), 1.0F, "ingot_lead_venus");
         oreSmeltingAndBlasting(output, List.of(VenusBlocks.ORE_QUARTZ_VENUS.get()),

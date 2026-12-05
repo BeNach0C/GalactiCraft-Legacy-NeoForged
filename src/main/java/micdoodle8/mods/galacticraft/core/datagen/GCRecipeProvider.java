@@ -41,14 +41,12 @@ public class GCRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // Smelting + Blasting
-        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_COPPER.get(), GCBlocks.ORE_COPPER_MOON.get()), GCItems.INGOT_COPPER.get(), 0.7F, "ingot_copper");
+        oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_COPPER_MOON.get()), Items.COPPER_INGOT, 0.7F, "ingot_copper");
         oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_TIN.get(), GCBlocks.ORE_TIN_MOON.get()), GCItems.INGOT_TIN.get(), 0.7F, "ingot_tin");
         oreSmeltingAndBlasting(output, List.of(GCBlocks.ORE_ALUMINUM.get()), GCItems.INGOT_ALUMINUM.get(), 0.7F, "ingot_aluminum");
         oreSmeltingAndBlasting(output, List.of(GCItems.METEORIC_IRON_RAW.get()), GCItems.METEORIC_IRON_INGOT.get(), 1.0F, "meteoric_iron_ingot");
 
         // 9 <-> 1 Storage Blocks
-        nineBlockStorageRecipes(output, RecipeCategory.MISC, GCItems.INGOT_COPPER.get(), RecipeCategory.BUILDING_BLOCKS, GCBlocks.BLOCK_COPPER.get(),
-                Constants.MOD_ID_CORE + ":block_copper_gc", null, Constants.MOD_ID_CORE + ":ingot_copper_from_block", null);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, GCItems.INGOT_TIN.get(), RecipeCategory.BUILDING_BLOCKS, GCBlocks.BLOCK_TIN.get(),
                 Constants.MOD_ID_CORE + ":block_tin_gc", null, Constants.MOD_ID_CORE + ":ingot_tin_from_block", null);
         nineBlockStorageRecipes(output, RecipeCategory.MISC, GCItems.INGOT_ALUMINUM.get(), RecipeCategory.BUILDING_BLOCKS, GCBlocks.BLOCK_ALUMINUM.get(),

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_block_copper_gc": {
+    "has_ore_copper_mars": {
       "conditions": {
         "items": [
           {
-            "items": "galacticraftcore:block_copper_gc"
+            "items": "galacticraftplanets:ore_copper_mars"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "galacticraftcore:ingot_copper_from_block"
+        "recipe": "galacticraftplanets:copper_ingot_from_smelting_ore_copper_mars"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_block_copper_gc"
+      "has_ore_copper_mars"
     ]
   ],
   "rewards": {
     "recipes": [
-      "galacticraftcore:ingot_copper_from_block"
+      "galacticraftplanets:copper_ingot_from_smelting_ore_copper_mars"
     ]
   }
 }

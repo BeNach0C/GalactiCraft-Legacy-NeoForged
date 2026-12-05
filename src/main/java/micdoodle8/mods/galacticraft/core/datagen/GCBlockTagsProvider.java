@@ -32,11 +32,9 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
                 GCBlocks.DECO_BLOCK_0.get(),
                 GCBlocks.DECO_BLOCK_1.get(),
-                GCBlocks.ORE_COPPER.get(),
                 GCBlocks.ORE_TIN.get(),
                 GCBlocks.ORE_ALUMINUM.get(),
                 GCBlocks.ORE_SILICON.get(),
-                GCBlocks.BLOCK_COPPER.get(),
                 GCBlocks.BLOCK_TIN.get(),
                 GCBlocks.BLOCK_ALUMINUM.get(),
                 GCBlocks.BLOCK_METEORIC_IRON.get(),
@@ -98,11 +96,9 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.PARACHEST.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL).add(
-                GCBlocks.ORE_COPPER.get(),
                 GCBlocks.ORE_TIN.get(),
                 GCBlocks.ORE_ALUMINUM.get(),
                 GCBlocks.ORE_SILICON.get(),
-                GCBlocks.BLOCK_COPPER.get(),
                 GCBlocks.BLOCK_TIN.get(),
                 GCBlocks.BLOCK_ALUMINUM.get(),
                 GCBlocks.BLOCK_SILICON.get(),
@@ -153,12 +149,11 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.SLABS).add(GCBlocks.TIN_SLAB_1.get(), GCBlocks.TIN_SLAB_2.get());
         tag(BlockTags.WALLS).add(GCBlocks.TIN_WALL_1.get(), GCBlocks.TIN_WALL_2.get());
 
-        tag(GCTags.Blocks.ORES_COPPER).add(GCBlocks.ORE_COPPER.get(), GCBlocks.ORE_COPPER_MOON.get());
+        tag(GCTags.Blocks.ORES_COPPER).add(GCBlocks.ORE_COPPER_MOON.get());
         tag(GCTags.Blocks.ORES_TIN).add(GCBlocks.ORE_TIN.get(), GCBlocks.ORE_TIN_MOON.get());
         tag(GCTags.Blocks.ORES_ALUMINUM).add(GCBlocks.ORE_ALUMINUM.get());
         tag(GCTags.Blocks.ORES_SILICON).add(GCBlocks.ORE_SILICON.get());
         tag(Tags.Blocks.ORES).add(
-                GCBlocks.ORE_COPPER.get(),
                 GCBlocks.ORE_TIN.get(),
                 GCBlocks.ORE_ALUMINUM.get(),
                 GCBlocks.ORE_SILICON.get(),
@@ -167,13 +162,12 @@ public class GCBlockTagsProvider extends BlockTagsProvider {
                 GCBlocks.ORE_CHEESE_MOON.get(),
                 GCBlocks.ORE_SAPPHIRE_MOON.get());
 
-        tag(GCTags.Blocks.STORAGE_BLOCKS_COPPER).add(GCBlocks.BLOCK_COPPER.get());
+        tag(GCTags.Blocks.STORAGE_BLOCKS_COPPER).add(net.minecraft.world.level.block.Blocks.COPPER_BLOCK);
         tag(GCTags.Blocks.STORAGE_BLOCKS_TIN).add(GCBlocks.BLOCK_TIN.get());
         tag(GCTags.Blocks.STORAGE_BLOCKS_ALUMINUM).add(GCBlocks.BLOCK_ALUMINUM.get());
         tag(GCTags.Blocks.STORAGE_BLOCKS_METEORIC_IRON).add(GCBlocks.BLOCK_METEORIC_IRON.get());
         tag(GCTags.Blocks.STORAGE_BLOCKS_SILICON).add(GCBlocks.BLOCK_SILICON.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).add(
-                GCBlocks.BLOCK_COPPER.get(),
                 GCBlocks.BLOCK_TIN.get(),
                 GCBlocks.BLOCK_ALUMINUM.get(),
                 GCBlocks.BLOCK_METEORIC_IRON.get(),

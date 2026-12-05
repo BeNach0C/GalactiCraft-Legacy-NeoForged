@@ -1,7 +1,7 @@
 {
-  "type": "minecraft:blasting",
+  "type": "minecraft:smelting",
   "category": "misc",
-  "cookingtime": 100,
+  "cookingtime": 200,
   "experience": 0.5,
   "group": "ingot_copper_venus",
   "ingredient": {
@@ -9,6 +9,6 @@
   },
   "result": {
     "count": 1,
-    "id": "galacticraftcore:ingot_copper"
+    "id": "minecraft:copper_ingot"
   }
 }

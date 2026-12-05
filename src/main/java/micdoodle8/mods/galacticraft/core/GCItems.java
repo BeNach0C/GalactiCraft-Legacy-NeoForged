@@ -55,7 +55,6 @@ public final class GCItems {
     public static final DeferredItem<Item> SOLAR_MODULE_0 = registerBasic("solar_module_0");
     public static final DeferredItem<Item> SOLAR_MODULE_1 = registerBasic("solar_module_1");
     public static final DeferredItem<Item> RAW_SILICON = registerBasic("raw_silicon");
-    public static final DeferredItem<Item> INGOT_COPPER = registerBasic("ingot_copper");
     public static final DeferredItem<Item> INGOT_TIN = registerBasic("ingot_tin");
     public static final DeferredItem<Item> INGOT_ALUMINUM = registerBasic("ingot_aluminum");
     public static final DeferredItem<Item> COMPRESSED_COPPER = registerBasic("compressed_copper");

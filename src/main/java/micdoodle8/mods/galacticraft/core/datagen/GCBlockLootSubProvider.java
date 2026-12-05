@@ -28,12 +28,10 @@ public class GCBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(GCBlocks.DECO_BLOCK_0.get());
         dropSelf(GCBlocks.DECO_BLOCK_1.get());
 
-        dropSelf(GCBlocks.ORE_COPPER.get());
         dropSelf(GCBlocks.ORE_TIN.get());
         dropSelf(GCBlocks.ORE_ALUMINUM.get());
         add(GCBlocks.ORE_SILICON.get(), block -> createOreDrop(block, GCItems.RAW_SILICON.get()));
 
-        dropSelf(GCBlocks.BLOCK_COPPER.get());
         dropSelf(GCBlocks.BLOCK_TIN.get());
         dropSelf(GCBlocks.BLOCK_ALUMINUM.get());
         dropSelf(GCBlocks.BLOCK_METEORIC_IRON.get());

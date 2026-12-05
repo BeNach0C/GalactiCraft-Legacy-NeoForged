@@ -31,7 +31,7 @@ public final class GCCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.galacticraftcore.items"))
                     .withTabsBefore(BLOCKS_TAB.getKey())
-                    .icon(() -> new ItemStack(GCItems.INGOT_COPPER.get()))
+                    .icon(() -> new ItemStack(GCItems.ROCKET_T1.get()))
                     .displayItems((parameters, output) -> {
                         GCItems.getTabItems().forEach(item -> output.accept(item.get()));
                         for (var tank : java.util.List.of(

@@ -145,7 +145,7 @@ public class GCWorldgenProvider extends DatapackBuiltinEntriesProvider {
         BlockMatchTest moonStone = new BlockMatchTest(GCBlocks.MOON_STONE.get());
 
         context.register(ORE_COPPER_CF, new ConfiguredFeature<>(
-                Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_COPPER.get().defaultBlockState(), 7)));
+                Feature.ORE, new OreConfiguration(stoneReplaceable, Blocks.COPPER_ORE.defaultBlockState(), 7)));
         context.register(ORE_TIN_CF, new ConfiguredFeature<>(
                 Feature.ORE, new OreConfiguration(stoneReplaceable, GCBlocks.ORE_TIN.get().defaultBlockState(), 7)));
         context.register(ORE_ALUMINUM_CF, new ConfiguredFeature<>(

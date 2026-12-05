@@ -36,12 +36,10 @@ public class GCBlockStateProvider extends BlockStateProvider {
         simpleCube(GCBlocks.DECO_BLOCK_0, "deco_block");
         cubeBottomTopBlock(GCBlocks.DECO_BLOCK_1, "deco_block_side", "deco_block", "deco_block_up");
 
-        simpleCube(GCBlocks.ORE_COPPER, "ore_copper");
         simpleCube(GCBlocks.ORE_TIN, "ore_tin");
         simpleCube(GCBlocks.ORE_ALUMINUM, "ore_aluminum");
         simpleCube(GCBlocks.ORE_SILICON, "ore_silicon");
 
-        simpleCube(GCBlocks.BLOCK_COPPER, "block_copper");
         simpleCube(GCBlocks.BLOCK_TIN, "block_tin");
         simpleCube(GCBlocks.BLOCK_ALUMINUM, "block_aluminum");
         simpleCube(GCBlocks.BLOCK_METEORIC_IRON, "block_meteoric_iron");

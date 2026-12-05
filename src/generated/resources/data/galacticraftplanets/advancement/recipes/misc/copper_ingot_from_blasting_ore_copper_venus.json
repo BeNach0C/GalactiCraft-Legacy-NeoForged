@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_ore_copper_mars": {
+    "has_ore_copper_venus": {
       "conditions": {
         "items": [
           {
-            "items": "galacticraftplanets:ore_copper_mars"
+            "items": "galacticraftplanets:ore_copper_venus"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "galacticraftplanets:ingot_copper_from_smelting_ore_copper_mars"
+        "recipe": "galacticraftplanets:copper_ingot_from_blasting_ore_copper_venus"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_ore_copper_mars"
+      "has_ore_copper_venus"
     ]
   ],
   "rewards": {
     "recipes": [
-      "galacticraftplanets:ingot_copper_from_smelting_ore_copper_mars"
+      "galacticraftplanets:copper_ingot_from_blasting_ore_copper_venus"
     ]
   }
 }

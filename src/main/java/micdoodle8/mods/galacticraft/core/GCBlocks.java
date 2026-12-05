@@ -79,13 +79,6 @@ public final class GCBlocks {
                     .strength(1.0F, 2.0F)
                     .requiresCorrectToolForDrops()));
 
-    public static final DeferredBlock<Block> ORE_COPPER = registerBlock("ore_copper_gc",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
-                    .strength(5.0F, 15.0F)
-                    .requiresCorrectToolForDrops()));
-
     public static final DeferredBlock<Block> ORE_TIN = registerBlock("ore_tin_gc",
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)
@@ -105,13 +98,6 @@ public final class GCBlocks {
                     .mapColor(MapColor.STONE)
                     .sound(SoundType.STONE)
                     .strength(3.0F, 15.0F)
-                    .requiresCorrectToolForDrops()));
-
-    public static final DeferredBlock<Block> BLOCK_COPPER = registerBlock("block_copper_gc",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL)
-                    .sound(SoundType.METAL)
-                    .strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BLOCK_TIN = registerBlock("block_tin_gc",

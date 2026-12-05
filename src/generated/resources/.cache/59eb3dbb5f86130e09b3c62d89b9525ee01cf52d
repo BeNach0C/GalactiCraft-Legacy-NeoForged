@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-03T18:28:52.765876655	Loot Tables
+// 1.21.1	2026-12-04T21:53:39.702637837	Loot Tables
 b303b5bd324e1a631d3dff8e0ae283ea9f01a868 data/galacticraftcore/loot_table/blocks/air_lock_controller.json
 f941ce888e1646561be0898b20e72eac5b1ba87b data/galacticraftcore/loot_table/blocks/air_lock_frame.json
 265be42666579af08382639f63399750f878170c data/galacticraftcore/loot_table/blocks/aluminum_wire.json
@@ -6,7 +6,6 @@ f941ce888e1646561be0898b20e72eac5b1ba87b data/galacticraftcore/loot_table/blocks
 5021202b731bba8e120c782404154f8ba95bdf60 data/galacticraftcore/loot_table/blocks/aluminum_wire_switch.json
 9e7c4588f9f5c3e82034b4d1a64e775f215b8e41 data/galacticraftcore/loot_table/blocks/aluminum_wire_switch_heavy.json
 a33697b48e89f574c52db3b5208902061a133f5a data/galacticraftcore/loot_table/blocks/block_aluminum_gc.json
-883a3c3dd0ad68ca75c801d821f64c6d27692046 data/galacticraftcore/loot_table/blocks/block_copper_gc.json
 78eb5661e295edb50346907aa0df8650a9fc6778 data/galacticraftcore/loot_table/blocks/block_meteoric_iron_gc.json
 d4735fd56aa2b0d06af35cfee7b8cdf9a0f9d622 data/galacticraftcore/loot_table/blocks/block_silicon_gc.json
 65223ab7d910c617437e382af956f91fb4014872 data/galacticraftcore/loot_table/blocks/block_tin_gc.json
@@ -33,7 +32,6 @@ c5b42d55c607efa452c60774595862362ee89163 data/galacticraftcore/loot_table/blocks
 20cc175e331e680942aee4d656f16e42e98f731f data/galacticraftcore/loot_table/blocks/nasa_workbench.json
 e00d91467388754ea1bf40c0b9d75e2c0d0b8bc4 data/galacticraftcore/loot_table/blocks/ore_aluminum_gc.json
 f428ddd103a868195757b1cd1fb054156c416b9f data/galacticraftcore/loot_table/blocks/ore_cheese_moon.json
-3101fde4ee9a38e1c54f2b25f04987e603c9b6bc data/galacticraftcore/loot_table/blocks/ore_copper_gc.json
 713a784a7e25dee53aa07992a0b107f9892b2467 data/galacticraftcore/loot_table/blocks/ore_copper_moon.json
 2f633a6b5235f9588812047e307bcacd284b8ed3 data/galacticraftcore/loot_table/blocks/ore_sapphire_moon.json
 eda59a4a5bfc4cbeb3dbc28e6e6f90ae116a912f data/galacticraftcore/loot_table/blocks/ore_silicon.json

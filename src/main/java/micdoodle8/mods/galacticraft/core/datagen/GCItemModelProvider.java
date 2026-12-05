@@ -28,7 +28,6 @@ public class GCItemModelProvider extends ItemModelProvider {
         generatedItem(GCItems.SOLAR_MODULE_0, "basic_item.solar_module_0");
         generatedItem(GCItems.SOLAR_MODULE_1, "basic_item.solar_module_1");
         generatedItem(GCItems.RAW_SILICON, "basic_item.raw_silicon");
-        generatedItem(GCItems.INGOT_COPPER, "basic_item.ingot_copper");
         generatedItem(GCItems.INGOT_TIN, "basic_item.ingot_tin");
         generatedItem(GCItems.INGOT_ALUMINUM, "basic_item.ingot_aluminum");
         generatedItem(GCItems.COMPRESSED_COPPER, "basic_item.compressed_copper");
