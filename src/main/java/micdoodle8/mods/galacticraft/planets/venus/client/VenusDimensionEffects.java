@@ -56,6 +56,7 @@ public class VenusDimensionEffects extends DimensionSpecialEffects {
         poseStack.mulPose(modelViewMatrix);
         float skyAngle = level.getTimeOfDay(partialTick) * 360.0F;
         MoonDimensionEffects.renderStarfieldAndSun(poseStack, skyAngle);
+        RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
         return true;
     }

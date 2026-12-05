@@ -7,6 +7,7 @@
 
 package micdoodle8.mods.galacticraft.core.client.render;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -122,6 +123,11 @@ public class MoonDimensionEffects extends DimensionSpecialEffects {
         }
 
         RenderSystem.enableBlend();
+        RenderSystem.blendFuncSeparate(
+                GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE,
+                GlStateManager.SourceFactor.ONE,
+                GlStateManager.DestFactor.ZERO);
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, SUN_TEXTURE);
         BufferBuilder sunBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
@@ -132,6 +138,7 @@ public class MoonDimensionEffects extends DimensionSpecialEffects {
         sunBuilder.addVertex(starMatrix, sunSize, sunDist, sunSize).setUv(1.0F, 1.0F);
         sunBuilder.addVertex(starMatrix, -sunSize, sunDist, sunSize).setUv(0.0F, 1.0F);
         BufferUploader.drawWithShader(sunBuilder.buildOrThrow());
+        RenderSystem.defaultBlendFunc();
         poseStack.popPose();
     }
 
