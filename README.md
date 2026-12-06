@@ -1,6 +1,6 @@
 # Galacticraft Legacy (NeoForge 1.21.1)
 
-A faithful port/remake of **Galacticraft Legacy (MC 1.12.2 / Forge 4.0.7)** targeting **Minecraft 1.21.1 / NeoForge (`21.1.238`)** on **Java 21**.
+Unofficial 1.21.1 NeoForge Port of Galacticraft Legacy, expect bugs
 
 ## Build & Run
 

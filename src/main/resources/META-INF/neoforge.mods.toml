@@ -8,7 +8,7 @@ license="${mod_license}"
     displayName="${mod_name}"
     authors="${mod_authors}"
     description='''
-A faithful NeoForge 1.21.1 port of Galacticraft Legacy (1.12.2).
+Unofficial 1.21.1 NeoForge Port of Galacticraft Legacy, expect bugs
     '''
 
 [[dependencies.${mod_id}]]

@@ -1,9 +1,0 @@
--Electric compressor outputs 2 plates, but only uses 2 ingots instead of 4, essentially "duplicating" them
--Oxygen compressor does not fill the oxygen canister.
--Still can't use fuel/oil canisters.
--There ins't an empty canister recipe.
--Places Pipes have a broken texture.
--Solar panels have broken textures, and they don't prevent you from 2 of them colliding the actual solar cells.
--I have to check if Moon meteorites work!!!
--Lag is intense in the moon (unplayable), chunks and the game load extremely slowly (fps is fine), like gamemode not changing, tp not doing anything, chat messages not getting sent, etc. This is probably because of the new generation of the terrain, spark profiler is installed, so see if you can get some useful info from it. It's at the point that even after a while the moon has not generated like more than a 6x6 chunk area (CPU at 100%), not even exiting the world, had to kill the game.
--Electric and fluid pipes have broken textures.
