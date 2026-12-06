@@ -1,6 +1,7 @@
 # Galacticraft Legacy (NeoForge 1.21.1)
 
-Unofficial 1.21.1 NeoForge Port of Galacticraft Legacy, expect bugs
+Unofficial 1.21.1 NeoForge Port of Galacticraft Legacy, expect bugs.
+There are a bunch (but not that many) graphical bugs, but most of the mod is perfectly playable, made for my own consumption, just wanted to share it :)
 
 ## Build & Run
 
@@ -29,5 +30,3 @@ The Gradle daemon is kept enabled (`org.gradle.daemon=true`) for fast `./gradlew
 - `../Legacy Source/` — Galacticraft-Legacy 1.12.2 (`acec4429`, MIT): primary source of truth for gameplay, blocks/items/entities/machines/planets, and original textures, models, sounds, and lang files.
 - `../Newest Fabric Source/` — Official Galacticraft 5 Fabric 1.21.1 (`6b96e89f`, MIT): reference for modernized 1.21.1 patterns (chunk-section `BitSet` breathability, `Codec` registries, Moon worldgen/sky).
 - `../Newest BoobCat Port Source/` — Galacticraft 1.21.1 Neo/Fabric (`94675f5f`, MIT): reference for NeoForge capability/wire/pipe/client adapters.
-- `../Tinkers/` — Mantle & Tinkers' Construct 1.21.1 NeoForge: reference for clean native ModDevGradle (`2.0.74`) patterns.
-- `../PORT_PLAN.md` — Master port plan and milestone roadmap.
