@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "A": {
-      "tag": "c:plates/aluminum"
+      "tag": "c:ingots/aluminum"
     },
     "B": {
       "item": "minecraft:stone_button"

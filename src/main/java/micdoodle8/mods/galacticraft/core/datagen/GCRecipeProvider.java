@@ -343,13 +343,13 @@ public class GCRecipeProvider extends RecipeProvider {
                 .pattern("ABA")
                 .pattern("SLS")
                 .pattern("TWT")
-                .define('A', GCTags.Items.PLATES_ALUMINUM)
+                .define('A', GCTags.Items.INGOTS_ALUMINUM)
                 .define('B', Items.STONE_BUTTON)
                 .define('S', Blocks.FURNACE)
                 .define('L', Items.LEVER)
                 .define('T', Items.REDSTONE_TORCH)
                 .define('W', GCBlocks.ALUMINUM_WIRE.get())
-                .unlockedBy("has_aluminum_plate", has(GCTags.Items.PLATES_ALUMINUM))
+                .unlockedBy("has_aluminum_ingot", has(GCTags.Items.INGOTS_ALUMINUM))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GCBlocks.REFINERY.get())

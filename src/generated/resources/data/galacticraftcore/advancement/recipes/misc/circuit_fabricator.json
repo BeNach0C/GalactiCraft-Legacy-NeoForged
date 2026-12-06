@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_aluminum_plate": {
+    "has_aluminum_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "#c:plates/aluminum"
+            "items": "#c:ingots/aluminum"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_aluminum_plate"
+      "has_aluminum_ingot"
     ]
   ],
   "rewards": {
